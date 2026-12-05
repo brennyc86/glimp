@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glimp: vraag je eigen AI naar wat je bekijkt</title>
+  <meta name="description" content="Glimp is een browserextensie: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <style>
+    :root { --tekst:#1c2833; --zacht:#5b6b7a; --rand:#d6dee6; --vlak:#fff; --achter:#f6f8fa; --accent:#1f4a72; --licht:#e3eef8; --warm:#f6c445; color-scheme: light dark;
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --tekst:#e3e8ed; --zacht:#9aa8b5; --rand:#33404c; --vlak:#1d242c; --achter:#14191f; --accent:#8cbbe6; --licht:#22323f; } }
+    body { margin:0; background:var(--achter); color:var(--tekst); }
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+    header { display:flex; gap:1rem; align-items:center; }
+    header img { width:96px; height:96px; }
+    h1 { margin:0; font-size:2.2rem; }
+    .ondertitel { margin:.2rem 0 0; color:var(--zacht); font-size:1.1rem; }
+    h2 { margin-top:2.2rem; font-size:1.3rem; }
+    a { color:var(--accent); }
+    :focus-visible { outline:3px solid var(--warm); outline-offset:2px; border-radius:4px; }
+    .knop { display:inline-block; background:var(--accent); color:var(--vlak); padding:.6rem 1.2rem; border-radius:10px; text-decoration:none; font-weight:600; margin:1rem 0 .3rem; }
+    .klein { font-size:.88rem; color:var(--zacht); }
+    .kaarten { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin-top:1.2rem; }
+    .kaart { background:var(--vlak); border:1px solid var(--rand); border-radius:12px; padding:.2rem 1rem; }
+    .kaart h3 { font-size:1rem; margin:.8rem 0 .2rem; }
+    .kaart p { margin:.2rem 0 .8rem; font-size:.95rem; }
+    ol li { margin:.3rem 0; }
+    code { background:var(--licht); padding:.05em .35em; border-radius:5px; font-size:.92em; }
+    table { border-collapse:collapse; width:100%; font-size:.93rem; background:var(--vlak); }
+    th, td { border:1px solid var(--rand); padding:.4rem .6rem; text-align:left; vertical-align:top; }
+    .tabel { overflow-x:auto; }
+    .let-op { background:var(--licht); border-radius:10px; padding:.6rem 1rem; }
+    footer { margin-top:3rem; font-size:.88rem; color:var(--zacht); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" alt="Glimp-logo: een zeppelin die van bovenaf meekijkt">
+    <div>
+      <h1>Glimp</h1>
+      <p class="ondertitel">Vraag je eigen AI naar wat er op je scherm staat.</p>
+    </div>
+  </header>
+
+  <p>Glimp is een extensie voor Chrome, Edge en Brave met een zijpaneel. Je stelt een vraag over de pagina die je bekijkt, en Glimp stuurt (als jij dat wilt) het adres, de geselecteerde tekst, de paginatekst of een schermafbeelding mee naar de AI die jij kiest.</p>
+
+  <a class="knop" href="glimp.zip" download>Download Glimp 0.1 (zip)</a>
+  <p class="klein">Experiment. Voor de computer: Windows, Mac, Linux, ChromeOS. Niet voor telefoons. <a href="https://github.com/brennyc86/glimp">Broncode op GitHub</a>.</p>
+
+  <div class="kaarten">
+    <div class="kaart"><h3>Jij kiest de AI</h3><p>Gemini (ook gratis), Claude, OpenAI of Grok met je eigen sleutel. Of zonder sleutel: Glimp opent je eigen chat met de vraag erin.</p></div>
+    <div class="kaart"><h3>Jouw sleutel blijft van jou</h3><p>Glimp heeft geen server. Je sleutel blijft op je eigen computer en gaat alleen naar de dienst die je kiest.</p></div>
+    <div class="kaart"><h3>Alleen na een klik</h3><p>Glimp leest niets op de achtergrond en stuurt alleen wat jij aanvinkt. Je ziet altijd wat er meeging.</p></div>
+  </div>
+
+  <h2>Installeren</h2>
+  <ol>
+    <li>Download <a href="glimp.zip">glimp.zip</a> en pak hem uit. Laat de map staan waar hij staat.</li>
+    <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
+    <li>Zet rechtsboven <strong>Ontwikkelaarsmodus</strong> aan.</li>
+    <li>Klik <strong>Uitgepakte extensie laden</strong> en kies de uitgepakte map (daarin staat <code>manifest.json</code>).</li>
+    <li>Zet Glimp vast via het puzzelstukje in de werkbalk. Klik op de zeppelin, of druk <strong>Alt+Shift+G</strong>.</li>
+  </ol>
+
+  <h2>Gratis Gemini-sleutel koppelen</h2>
+  <ol>
+    <li>Ga naar <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> en log in met je Google-account.</li>
+    <li>Klik <strong>Create API key</strong> en kopieer de sleutel.</li>
+    <li>Open Glimp, klik op het tandwiel, kies <strong>Google Gemini</strong> en plak de sleutel.</li>
+    <li>Klik <strong>Modellen ophalen</strong> (test of de sleutel werkt) en <strong>Opslaan</strong>.</li>
+  </ol>
+  <p class="let-op">Gratis betekent: een beperkt aantal vragen per minuut en per dag, en Google mag invoer van de gratis laag gebruiken om zijn diensten te verbeteren. Een abonnement zoals ChatGPT Plus of Claude Pro geeft géén sleutel: kies dan <em>Geen sleutel: open mijn eigen chat</em>.</p>
+
+  <h2>Wat kan het per koppeling</h2>
+  <div class="tabel">
+  <table>
+    <thead><tr><th></th><th>Eigen chat (geen sleutel)</th><th>Gemini gratis</th><th>Betaalde sleutel</th></tr></thead>
+    <tbody>
+      <tr><th>Vraag met adres, selectie, paginatekst</th><td>ja, tot ~12.000 tekens</td><td>ja, tot 30.000</td><td>ja, tot 150.000</td></tr>
+      <tr><th>Antwoord in het zijpaneel, doorvragen</th><td>nee, in je chat-tabblad</td><td>ja</td><td>ja</td></tr>
+      <tr><th>Schermafbeelding meesturen</th><td>nee</td><td>ja</td><td>ja (als het model beelden ziet)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>Geen tracking, geen eigen server, gesprekken worden niet bewaard. Lees de <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacyverklaring</a> en het <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">ontwerp</a>.</p>
+
+  <footer>Glimp is een experiment van Brendan, gebouwd door Claude.</footer>
+</main>
+</body>
+</html>

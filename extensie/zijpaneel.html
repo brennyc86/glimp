@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glimp</title>
+  <link rel="stylesheet" href="zijpaneel.css">
+  <script type="module" src="zijpaneel.js"></script>
+</head>
+<body>
+  <header class="kop">
+    <img src="iconen/zeppelin.svg" alt="" class="logo" width="32" height="32">
+    <div class="kop-tekst">
+      <h1>Glimp</h1>
+      <p id="pagina" class="pagina" aria-live="polite">Even kijken welke pagina openstaat…</p>
+    </div>
+    <button id="knop-nieuw" class="ikoonknop" type="button" title="Nieuw gesprek" aria-label="Nieuw gesprek">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button id="knop-instellingen" class="ikoonknop" type="button" title="Instellingen" aria-label="Instellingen" aria-expanded="false" aria-controls="instellingen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- Gesprek -->
+  <main id="gespreksdeel" class="gespreksdeel">
+    <section id="welkom" class="welkom" aria-labelledby="welkom-kop">
+      <h2 id="welkom-kop">Vraag iets over wat je bekijkt</h2>
+      <p>Glimp stuurt je vraag samen met de pagina naar <strong id="welkom-dienst">je eigen chat</strong>. Pas als jij op <em>Vraag</em> klikt, en alleen wat je hieronder aanvinkt.</p>
+      <p class="klein">Liever het antwoord hier in het paneel? <button type="button" class="linkknop" id="welkom-koppel">Koppel je eigen AI-sleutel</button> (Gemini kan gratis).</p>
+    </section>
+    <ol id="gesprek" class="gesprek" aria-live="polite" aria-label="Gesprek"></ol>
+  </main>
+
+  <form id="vraagformulier" class="vraagdeel" autocomplete="off">
+    <fieldset class="meesturen">
+      <legend>Meesturen</legend>
+      <label class="keuze"><input type="checkbox" id="mee-adres"> Adres</label>
+      <label class="keuze"><input type="checkbox" id="mee-selectie"> Selectie</label>
+      <label class="keuze"><input type="checkbox" id="mee-tekst"> Paginatekst</label>
+      <label class="keuze" id="keuze-beeld"><input type="checkbox" id="mee-beeld"> Schermafbeelding</label>
+      <button type="button" id="knop-voorbeeld" class="linkknop klein">Bekijk wat er meegaat</button>
+    </fieldset>
+    <p id="beeld-uitleg" class="hint" hidden></p>
+    <div id="melding" class="melding" role="alert" hidden></div>
+    <label for="vraag" class="verborgen">Je vraag</label>
+    <div class="invoerrij">
+      <textarea id="vraag" rows="2" placeholder="Wat wil je weten over deze pagina?" required></textarea>
+      <button id="knop-vraag" class="hoofdknop" type="submit">Vraag</button>
+    </div>
+    <p class="hint klein">Enter = versturen, Shift+Enter = nieuwe regel. <span id="dienst-label"></span></p>
+  </form>
+
+  <!-- Instellingen -->
+  <section id="instellingen" class="instellingen" hidden aria-labelledby="inst-kop">
+    <div class="inst-kop">
+      <h2 id="inst-kop">Koppel je eigen AI</h2>
+      <button type="button" id="knop-sluit-inst" class="ikoonknop" aria-label="Instellingen sluiten" title="Sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="klein">Glimp heeft zelf geen AI en geen server. Jij kiest een dienst en gebruikt je eigen account of sleutel. Hoe meer jouw koppeling kan, hoe meer Glimp kan.</p>
+
+    <fieldset class="diensten">
+      <legend>Dienst</legend>
+      <div id="dienstenlijst"></div>
+    </fieldset>
+
+    <div id="inst-vangnet">
+      <label for="kies-chat">Welke chat openen?</label>
+      <select id="kies-chat"></select>
+    </div>
+
+    <div id="inst-api" hidden>
+      <p id="sleutel-hulp" class="hint"></p>
+      <p><a id="sleutel-link" href="#" target="_blank" rel="noopener noreferrer">Sleutel aanmaken</a></p>
+      <label for="sleutel">Sleutel</label>
+      <div class="invoerrij">
+        <input id="sleutel" type="password" spellcheck="false" autocomplete="off" placeholder="Plak hier je sleutel">
+        <button type="button" id="knop-toon-sleutel" class="tweedeknop" aria-pressed="false">Toon</button>
+      </div>
+
+      <div id="inst-gemini-laag">
+        <label for="gemini-laag">Soort Gemini-sleutel</label>
+        <select id="gemini-laag">
+          <option value="gratis">Gratis (AI Studio, zonder betaalgegevens)</option>
+          <option value="betaald">Betaald (facturering aan in Google Cloud)</option>
+        </select>
+      </div>
+
+      <label for="model">Model</label>
+      <div class="invoerrij">
+        <input id="model" list="modellijst" spellcheck="false" autocomplete="off">
+        <button type="button" id="knop-modellen" class="tweedeknop">Modellen ophalen</button>
+      </div>
+      <datalist id="modellijst"></datalist>
+      <p id="modellen-status" class="hint" aria-live="polite"></p>
+
+      <label for="beelden">Kan dit model beelden bekijken?</label>
+      <select id="beelden">
+        <option value="auto">Automatisch (Glimp raadt het aan de modelnaam)</option>
+        <option value="ja">Ja, schermafbeeldingen meesturen mag</option>
+        <option value="nee">Nee, nooit beelden meesturen</option>
+      </select>
+    </div>
+
+    <div class="kan" aria-live="polite">
+      <h3>Wat kan Glimp met deze keuze</h3>
+      <ul id="kan-lijst"></ul>
+    </div>
+
+    <div class="knoppenrij">
+      <button type="button" id="knop-opslaan" class="hoofdknop">Opslaan</button>
+      <button type="button" id="knop-wis-sleutel" class="tweedeknop">Sleutel wissen</button>
+    </div>
+    <p id="opslaan-status" class="hint" aria-live="polite"></p>
+
+    <details class="uitleg">
+      <summary>Ik heb ChatGPT Plus, Claude Pro of Gemini (Google AI Pro). Werkt dat?</summary>
+      <p>Ja, via <em>Geen sleutel: open mijn eigen chat</em>. Glimp opent dan jouw chat met de vraag en de pagina erin. Een abonnement geeft geen API-sleutel: Glimp kan het antwoord dan niet zelf ophalen. Een sleutel is een losse dienst met eigen tegoed (behalve Gemini, die heeft een gratis laag).</p>
+    </details>
+    <details class="uitleg">
+      <summary>Privacy: wat gebeurt er met mijn sleutel en de pagina?</summary>
+      <ul>
+        <li>Je sleutel blijft op dit apparaat (opslag van de extensie) en gaat alleen naar de dienst die je kiest.</li>
+        <li>Glimp leest een pagina pas als jij op <em>Vraag</em> of <em>Bekijk wat er meegaat</em> klikt, en alleen wat je aanvinkt.</li>
+        <li>Er is geen server van Glimp: niets gaat naar de maker.</li>
+        <li>Wat je meestuurt valt onder de voorwaarden van de dienst die je kiest.</li>
+      </ul>
+      <p><a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Volledige privacyverklaring</a></p>
+    </details>
+  </section>
+
+  <template id="sjabloon-bericht">
+    <li class="bericht">
+      <div class="bericht-wie"></div>
+      <div class="bericht-inhoud"></div>
+      <details class="bericht-mee" hidden>
+        <summary></summary>
+        <img class="bericht-beeld" alt="Meegestuurde schermafbeelding" hidden>
+        <pre class="bericht-ruw"></pre>
+      </details>
+      <div class="bericht-acties"></div>
+    </li>
+  </template>
+</body>
+</html>
