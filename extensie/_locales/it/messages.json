@@ -478,5 +478,20 @@
   },
   "meldingVan": {
     "message": "Messaggio da $1: $2"
+  },
+  "modelVervangen": {
+    "message": "Il modello $1 non esiste (più) su $2. Glimp ora usa $3 (puoi cambiarlo nelle impostazioni)."
+  },
+  "modelAangepast": {
+    "message": "Questo servizio non conosce il modello $1; Glimp ha inserito $2."
+  },
+  "chatNietGeopend": {
+    "message": "Il browser ha bloccato l’apertura di $1. Apri la chat con il pulsante qui sotto."
+  },
+  "openChat": {
+    "message": "Apri $1"
+  },
+  "opslaanMislukt": {
+    "message": "Salvataggio non riuscito: il browser non consente di memorizzare dati (ad esempio nella navigazione privata)."
   }
 }

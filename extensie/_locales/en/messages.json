@@ -478,5 +478,20 @@
   },
   "meldingVan": {
     "message": "Message from $1: $2"
+  },
+  "modelVervangen": {
+    "message": "Model $1 no longer exists at $2. Glimp is now using $3 (you can change this in the settings)."
+  },
+  "modelAangepast": {
+    "message": "This service does not know the model $1; Glimp has filled in $2."
+  },
+  "chatNietGeopend": {
+    "message": "Your browser blocked opening $1. Open the chat with the button below."
+  },
+  "openChat": {
+    "message": "Open $1"
+  },
+  "opslaanMislukt": {
+    "message": "Saving did not work: the browser does not allow storage (for example in private browsing)."
   }
 }

@@ -4,12 +4,11 @@
 // geen horizontale scrollbalk, en de downloadlink wijst naar een bestaand zip-bestand.
 //
 // Gebruik:  node test/test-pagina.mjs      (SCHERMAFBEELDINGEN=map bewaart plaatjes; BASIS=https://... test een live site)
-import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { startWebserver } from './webserver.mjs';
 
 const require = createRequire(import.meta.url);
 const pw = require(process.env.PLAYWRIGHT_CORE || '/mnt/claude-data/home-data/node-test/node_modules/playwright-core');
@@ -17,22 +16,9 @@ const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const plaatjes = process.env.SCHERMAFBEELDINGEN || '';
 if (plaatjes) mkdirSync(plaatjes, { recursive: true });
 
-const SOORTEN = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.zip': 'application/zip', '.png': 'image/png' };
 let server = null;
 let basis = process.env.BASIS || '';
-if (!basis) {
-  server = createServer(async (req, res) => {
-    const pad = path.join(repo, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-    if (!pad.startsWith(repo)) { res.writeHead(403).end(); return; }
-    try {
-      const doel = (await stat(pad)).isDirectory() ? path.join(pad, 'index.html') : pad;
-      const inhoud = await readFile(doel);
-      res.writeHead(200, { 'content-type': SOORTEN[path.extname(doel)] || 'application/octet-stream' }).end(inhoud);
-    } catch { res.writeHead(404).end('niet gevonden'); }
-  });
-  await new Promise((klaar) => server.listen(0, '127.0.0.1', klaar));
-  basis = `http://127.0.0.1:${server.address().port}/`;
-}
+if (!basis) ({ server, basis } = await startWebserver(repo));
 
 let geslaagd = 0;
 let mislukt = 0;
@@ -73,6 +59,18 @@ try {
     check(opbouw.length === 6 && new Set(opbouw.map((o) => o.vorm)).size === 1, 'alle talen hebben dezelfde opbouw', JSON.stringify(opbouw));
     check(opbouw.every((o) => o.leeg === 0), 'geen lege teksten');
 
+    // Keuze per apparaat: drie kaarten die naar een kop in hetzelfde taalblok wijzen, en de web-app-knoppen.
+    const apparaten = await p.$$eval('.taalblok', (blokken) => blokken.map((b) => {
+      const links = [...b.querySelectorAll('.apparaat')].map((a) => a.getAttribute('href'));
+      return {
+        taal: b.dataset.taal,
+        goed: links.length === 3 && links.every((h) => h.startsWith('#') && b.querySelector(h)?.tagName === 'H2'),
+        app: [...b.querySelectorAll('a.knop.app')].every((a) => a.getAttribute('href') === 'app/') && b.querySelectorAll('a.knop.app').length === 2,
+        hulp: !!b.querySelector('a[href="app/?hulp"]'),
+      };
+    }));
+    check(apparaten.every((a) => a.goed && a.app && a.hulp), 'elke taal: keuze computer / iPhone / Android, knoppen naar de web-app en de uitleg van de Glimp-knop', JSON.stringify(apparaten));
+
     for (const [taal, lang] of Object.entries(TALEN)) {
       await p.click(`.vlag[data-kies="${taal}"]`);
       const staat = await p.evaluate(() => ({
@@ -103,6 +101,8 @@ try {
     const antwoord = await p.request.get(new URL(href, basis).href);
     const lijf = await antwoord.body();
     check(antwoord.ok() && lijf.length > 10000 && lijf[0] === 0x50 && lijf[1] === 0x4b, 'download werkt (zip, ' + lijf.length + ' bytes)');
+    const app = await p.request.get(new URL('app/', basis).href);
+    check(app.ok() && (await app.text()).includes('app.js'), 'web-app bereikbaar via de knop (app/)');
     check(fouten.length === 0, 'geen JavaScript-fouten', fouten.join(' | '));
     await ctx.close();
   }

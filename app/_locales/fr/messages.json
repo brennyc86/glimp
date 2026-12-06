@@ -1,0 +1,194 @@
+{
+  "appGeenPagina": {
+    "message": "Aucune page ajoutée pour l’instant"
+  },
+  "appPaginaKnop": {
+    "message": "Page"
+  },
+  "appPaginaKop": {
+    "message": "Sur quoi porte votre question ?"
+  },
+  "appPaginaUitleg": {
+    "message": "Glimp ne peut pas lire lui-même les autres onglets. Touchez votre signet Glimp dans Safari et la page apparaîtra ici. Ou collez un lien ou un texte ci-dessous."
+  },
+  "appAdresLabel": {
+    "message": "Adresse (lien)"
+  },
+  "appTekstPlaatshouder": {
+    "message": "Collez le texte ici"
+  },
+  "appKlaar": {
+    "message": "Terminé"
+  },
+  "appPlakKlembord": {
+    "message": "Coller depuis le presse-papiers"
+  },
+  "appWis": {
+    "message": "Effacer"
+  },
+  "appKnopInstalleren": {
+    "message": "Installer le bouton Glimp pour Safari"
+  },
+  "appWelkomKop": {
+    "message": "Posez une question sur une page"
+  },
+  "appWelkomPagina": {
+    "message": "Pour ajouter une page ici : touchez votre $1 dans Safari, ou collez un lien ou un texte via $2."
+  },
+  "appGlimpKnop": {
+    "message": "bouton Glimp"
+  },
+  "appHulpKop": {
+    "message": "Bouton Glimp pour Safari"
+  },
+  "appHulpUitleg": {
+    "message": "Un signet qui envoie à Glimp la page que vous regardez : adresse, titre, texte sélectionné et texte de la page. Tout passe par la partie après le # dans l’adresse de Glimp ; un navigateur n’envoie jamais cette partie à un serveur."
+  },
+  "appStap1": {
+    "message": "Copiez le bouton Glimp :"
+  },
+  "appKopieerKnop": {
+    "message": "Copier le bouton Glimp"
+  },
+  "appStap2": {
+    "message": "Dans Safari, ajoutez un signet pour n’importe quelle page, par exemple celle-ci : touchez l’icône de partage (carré avec une flèche vers le haut, parfois d’abord via •••) et choisissez Ajouter un signet. Nommez-le Glimp et enregistrez."
+  },
+  "appStap3": {
+    "message": "Ouvrez vos signets (icône de livre), touchez Modifier puis le signet Glimp."
+  },
+  "appStap4": {
+    "message": "Effacez l’adresse, maintenez le doigt dans le champ vide, choisissez Coller et touchez OK."
+  },
+  "appStap5": {
+    "message": "C’est prêt. Sur une page qui vous intéresse : ouvrez vos signets et touchez Glimp. Plus rapide : tapez Glimp dans la barre d’adresse et touchez le signet."
+  },
+  "appCodeZelf": {
+    "message": "La copie ne fonctionne pas ? Sélectionnez le code vous-même"
+  },
+  "appCodeLabel": {
+    "message": "Code du bouton Glimp"
+  },
+  "appComputer": {
+    "message": "Sur un ordinateur : faites glisser ce bouton dans votre barre de favoris :"
+  },
+  "appLetOp1": {
+    "message": "Certains sites bloquent les boutons de signet. Copiez alors le lien ou le texte et collez-le dans Page."
+  },
+  "appLetOp2": {
+    "message": "Le bouton Glimp ouvre Glimp dans Safari. Safari et une icône Glimp sur l’écran d’accueil gardent leurs données séparément : collez votre clé à l’endroit que vous utilisez."
+  },
+  "appLetOp3": {
+    "message": "Safari peut effacer les données d’un site que vous n’avez pas utilisé depuis une semaine. Si votre clé a disparu, collez-la à nouveau."
+  },
+  "appBeginschermKop": {
+    "message": "Glimp sur l’écran d’accueil"
+  },
+  "appBeginscherm": {
+    "message": "iPhone et iPad : touchez l’icône de partage dans Safari et choisissez Sur l’écran d’accueil. Android : menu (trois points), puis Installer l’application ou Ajouter à l’écran d’accueil."
+  },
+  "appMeeBeeld": {
+    "message": "Image"
+  },
+  "appKiesBeeld": {
+    "message": "Choisir une image"
+  },
+  "appGekozenBeeld": {
+    "message": "Image choisie"
+  },
+  "appBeeldWeg": {
+    "message": "Retirer l’image"
+  },
+  "appTaal": {
+    "message": "Langue"
+  },
+  "appPrivacy1": {
+    "message": "Votre clé reste dans le stockage de ce navigateur sur cet appareil et ne va qu’au service que vous choisissez."
+  },
+  "appPrivacy2": {
+    "message": "Glimp ne reçoit une page que si vous touchez le bouton Glimp ou collez vous-même quelque chose, et n’envoie que ce que vous cochez quand vous touchez Demander."
+  },
+  "appPrivacy4": {
+    "message": "La page que vous ajoutez reste seulement dans cet onglet tant qu’il est ouvert ; la conversation n’est pas conservée."
+  },
+  "appPrivacy5": {
+    "message": "En toute honnêteté : cette application web est hébergée sur brennyc86.github.io. D’autres applications à cette adresse pourraient lire le même stockage. Sur un appareil partagé, utilisez plutôt Supprimer la clé."
+  },
+  "appUitlegpagina": {
+    "message": "Aide, plugin pour ordinateur et téléchargements"
+  },
+  "appVanKnop": {
+    "message": "Depuis le bouton Glimp"
+  },
+  "appBeeldFout": {
+    "message": "Glimp n’a pas pu ouvrir cette image. Essayez une capture d’écran ou un fichier JPEG ou PNG."
+  },
+  "appKiesEerst": {
+    "message": "Choisissez d’abord une image"
+  },
+  "appNogGeenPagina": {
+    "message": "Aucune page n’a encore été ajoutée."
+  },
+  "appGekopieerdKnop": {
+    "message": "Copié. Passez à l’étape 2."
+  },
+  "appSleepMij": {
+    "message": "Faites glisser ce bouton dans votre barre de favoris (cliquer ici ne fait rien)."
+  },
+  "appPlakZelf": {
+    "message": "Glimp n’a pas pu lire votre presse-papiers. Maintenez le doigt dans la zone de texte et choisissez Coller."
+  },
+  "toegangUitleg": {
+    "message": "Ajoutez une page, ou touchez encore une fois Demander pour poser votre question sans page."
+  },
+  "welkomSleutel": {
+    "message": "Vous préférez la réponse ici ? $1 (Gemini peut être gratuit)."
+  },
+  "kanInPaneel": {
+    "message": "Réponse directement ici dans Glimp"
+  },
+  "kanBeeld": {
+    "message": "Envoyer une image (par exemple une capture d’écran de vos photos)"
+  },
+  "kanGeenBeeld": {
+    "message": "Pas d’image"
+  },
+  "kanGeenBeeldModel": {
+    "message": "Pas d’image (ce modèle ne peut pas voir les images)"
+  },
+  "ctxBeeld": {
+    "message": "(Une image est jointe, par exemple une capture d’écran de ce que je vois.)"
+  },
+  "samenBeeld": {
+    "message": "image"
+  },
+  "welkomApi": {
+    "message": "$1 (réponse ici dans Glimp)"
+  },
+  "gekoppeld": {
+    "message": "Connecté : $1 ($2). Les réponses s’affichent maintenant ici dans Glimp."
+  },
+  "chatKlembord": {
+    "message": "J’ai ouvert $1. Votre question et la page sont dans le presse-papiers : touchez le champ de saisie et choisissez Coller (ordinateur : Ctrl+V ou Cmd+V)."
+  },
+  "kanKlembord": {
+    "message": "La question est dans le presse-papiers : à coller vous-même"
+  },
+  "kanEigenTabblad": {
+    "message": "Réponse dans votre propre $1 (nouvel onglet ou l’application)"
+  },
+  "beeldUitleg": {
+    "message": "Image : $1"
+  },
+  "beeldTitel": {
+    "message": "Une image de vos photos ou fichiers, par exemple une capture d’écran"
+  },
+  "beeldenJa": {
+    "message": "Oui, les images peuvent être envoyées"
+  },
+  "meegestuurdBeeld": {
+    "message": "Image envoyée"
+  },
+  "nietBereikt": {
+    "message": "Impossible de joindre $1 ($2). Vérifiez votre connexion internet et réessayez."
+  }
+}

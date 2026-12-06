@@ -478,5 +478,20 @@
   },
   "meldingVan": {
     "message": "Meldung von $1: $2"
+  },
+  "modelVervangen": {
+    "message": "Das Modell $1 gibt es bei $2 nicht (mehr). Glimp nutzt jetzt $3 (änderbar in den Einstellungen)."
+  },
+  "modelAangepast": {
+    "message": "Dieser Dienst kennt das Modell $1 nicht; Glimp hat $2 eingetragen."
+  },
+  "chatNietGeopend": {
+    "message": "Dein Browser hat das Öffnen von $1 blockiert. Öffne den Chat mit der Schaltfläche unten."
+  },
+  "openChat": {
+    "message": "$1 öffnen"
+  },
+  "opslaanMislukt": {
+    "message": "Speichern hat nicht geklappt: Der Browser erlaubt keine Speicherung (zum Beispiel im privaten Modus)."
   }
 }

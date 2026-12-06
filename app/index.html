@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glimp</title>
+  <meta name="description" content="Glimp: vraag je eigen AI (Gemini, Claude, OpenAI, Grok) naar een pagina. Werkt op iPhone, iPad, Android en de computer.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="glimp-teksten" content="./_locales/">
+  <meta name="theme-color" content="#1f4a72">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Glimp">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconen/apple-touch-icon.png">
+  <link rel="stylesheet" href="../extensie/zijpaneel.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="laden">
+  <header class="kop">
+    <img src="../extensie/iconen/zeppelin.svg" alt="" class="logo" width="32" height="32">
+    <div class="kop-tekst">
+      <h1>Glimp</h1>
+      <p id="pagina" class="pagina" aria-live="polite" data-t="appGeenPagina">Nog geen pagina</p>
+    </div>
+    <button id="knop-pagina" class="ikoonknop" type="button" title="Pagina" aria-label="Pagina" data-t-title="appPaginaKnop" data-t-aria-label="appPaginaKnop" aria-expanded="false" aria-controls="paginadeel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+    </button>
+    <button id="knop-nieuw" class="ikoonknop" type="button" title="Nieuw gesprek" aria-label="Nieuw gesprek" data-t-title="nieuwGesprek" data-t-aria-label="nieuwGesprek">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button id="knop-instellingen" class="ikoonknop" type="button" title="Instellingen" aria-label="Instellingen" data-t-title="instellingen" data-t-aria-label="instellingen" aria-expanded="false" aria-controls="instellingen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main id="gespreksdeel" class="gespreksdeel">
+    <!-- De pagina waar de vraag over gaat: komt van de Glimp-knop in Safari, of je plakt hem zelf. -->
+    <section id="paginadeel" class="paginadeel" hidden aria-labelledby="pagina-kop">
+      <h2 id="pagina-kop" data-t="appPaginaKop">Waar gaat je vraag over?</h2>
+      <p class="hint klein" data-t="appPaginaUitleg">Glimp kan zelf geen andere tabbladen lezen. Tik in Safari op je Glimp-bladwijzer: dan staat de pagina hier vanzelf. Of plak hieronder een link of tekst.</p>
+      <label for="ctx-adres" data-t="appAdresLabel">Adres (link)</label>
+      <input id="ctx-adres" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…">
+      <label for="ctx-selectie" data-t="ctxSelectie">Geselecteerde tekst</label>
+      <textarea id="ctx-selectie" rows="2"></textarea>
+      <label for="ctx-tekst" data-t="ctxTekst">Tekst van de pagina</label>
+      <textarea id="ctx-tekst" rows="6" placeholder="Plak hier de tekst" data-t-placeholder="appTekstPlaatshouder"></textarea>
+      <p id="ctx-info" class="hint klein" aria-live="polite"></p>
+      <div class="knoppenrij">
+        <button type="button" id="knop-pagina-klaar" class="hoofdknop" data-t="appKlaar">Klaar</button>
+        <button type="button" id="knop-pagina-plak" class="tweedeknop" data-t="appPlakKlembord">Plak van klembord</button>
+        <button type="button" id="knop-pagina-wis" class="tweedeknop" data-t="appWis">Wissen</button>
+      </div>
+      <p class="klein"><button type="button" class="linkknop" data-toon-hulp data-t="appKnopInstalleren">Glimp-knop voor Safari installeren</button></p>
+    </section>
+
+    <section id="welkom" class="welkom" aria-labelledby="welkom-kop">
+      <h2 id="welkom-kop" data-t="appWelkomKop">Vraag iets over een pagina</h2>
+      <p data-t="welkomTekst">Glimp stuurt je vraag samen met de pagina naar <strong id="welkom-dienst" data-deel>je eigen chat</strong>. Pas als jij op <em data-deel data-t="knopVraag">Vraag</em> klikt, en alleen wat je hieronder aanvinkt.</p>
+      <p data-t="appWelkomPagina">Zo komt de pagina hier: tik in Safari op je <button type="button" class="linkknop" data-toon-hulp data-deel data-t="appGlimpKnop">Glimp-knop</button>, of plak een adres of tekst via <button type="button" class="linkknop" id="welkom-pagina" data-deel data-t="appPaginaKnop">Pagina</button>.</p>
+      <p class="klein" data-t="welkomSleutel">Liever het antwoord hier? <button type="button" class="linkknop" id="welkom-koppel" data-deel data-t="welkomKoppel">Koppel je eigen AI-sleutel</button> (Gemini kan gratis).</p>
+    </section>
+
+    <!-- Hulp: de Glimp-knop (bladwijzer) installeren -->
+    <section id="hulp" class="hulp" hidden aria-labelledby="hulp-kop">
+      <div class="inst-kop">
+        <h2 id="hulp-kop" data-t="appHulpKop">Glimp-knop voor Safari</h2>
+        <button type="button" id="knop-sluit-hulp" class="ikoonknop" aria-label="Sluiten" title="Sluiten" data-t-aria-label="sluiten" data-t-title="sluiten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p data-t="appHulpUitleg">Een bladwijzer die de pagina die je bekijkt naar Glimp stuurt: adres, titel, geselecteerde tekst en de tekst van de pagina. Dat gaat via het stuk achter de # in het adres van Glimp; dat deel stuurt een browser nooit naar een server.</p>
+      <ol class="stappen">
+        <li><span data-t="appStap1">Kopieer de Glimp-knop:</span> <button type="button" id="knop-kopieer-bladwijzer" class="hoofdknop klein" data-t="appKopieerKnop">Kopieer de Glimp-knop</button> <span id="kopieer-status" class="hint klein" aria-live="polite"></span></li>
+        <li data-t="appStap2">Maak in Safari een bladwijzer van een willekeurige pagina (bijvoorbeeld deze): tik op het deelsymbool (vierkant met pijl omhoog) en kies Voeg bladwijzer toe. Noem hem Glimp en bewaar.</li>
+        <li data-t="appStap3">Open je bladwijzers (boeksymbool), tik op Wijzig en dan op de bladwijzer Glimp.</li>
+        <li data-t="appStap4">Wis het adres, houd je vinger in het lege veld, kies Plak en tik op Gereed.</li>
+        <li data-t="appStap5">Klaar. Op een pagina waar je iets over wilt vragen: open je bladwijzers en tik op Glimp. Sneller: typ Glimp in de adresbalk en tik op de bladwijzer.</li>
+      </ol>
+      <details class="uitleg">
+        <summary data-t="appCodeZelf">Kopiëren lukt niet? Selecteer de code zelf</summary>
+        <label for="bladwijzer-code" class="verborgen" data-t="appCodeLabel">Code van de Glimp-knop</label>
+        <textarea id="bladwijzer-code" rows="4" readonly spellcheck="false"></textarea>
+      </details>
+      <p class="klein"><span data-t="appComputer">Op een computer (Safari, Firefox, Chrome): sleep deze knop naar je bladwijzerbalk:</span> <a id="bladwijzer-link" class="bladwijzerlink" href="#" data-t="extNaam">Glimp</a></p>
+      <ul class="klein">
+        <li data-t="appLetOp1">Sommige sites blokkeren bladwijzerknoppen. Kopieer dan de link of tekst en plak hem bij Pagina.</li>
+        <li data-t="appLetOp2">De Glimp-knop opent Glimp in Safari. Safari en een Glimp-icoon op je beginscherm bewaren hun gegevens apart: plak je sleutel op de plek die je gebruikt.</li>
+        <li data-t="appLetOp3">Safari kan gegevens van een site wissen als je die een week niet gebruikt. Is je sleutel weg, plak hem dan opnieuw.</li>
+      </ul>
+      <h3 data-t="appBeginschermKop">Glimp op je beginscherm</h3>
+      <p class="klein" data-t="appBeginscherm">iPhone en iPad: tik in Safari op het deelsymbool en kies Zet op beginscherm. Android: menu (drie puntjes) en dan App installeren of Toevoegen aan startscherm.</p>
+    </section>
+
+    <ol id="gesprek" class="gesprek" aria-live="polite" aria-label="Gesprek" data-t-aria-label="gesprekLabel"></ol>
+  </main>
+
+  <form id="vraagformulier" class="vraagdeel" autocomplete="off">
+    <fieldset class="meesturen">
+      <legend data-t="meesturen">Meesturen</legend>
+      <label class="keuze"><input type="checkbox" id="mee-adres"> <span data-t="meeAdres">Adres</span></label>
+      <label class="keuze"><input type="checkbox" id="mee-selectie"> <span data-t="meeSelectie">Selectie</span></label>
+      <label class="keuze"><input type="checkbox" id="mee-tekst"> <span data-t="meeTekst">Paginatekst</span></label>
+      <label class="keuze" id="keuze-beeld"><input type="checkbox" id="mee-beeld"> <span data-t="appMeeBeeld">Afbeelding</span></label>
+      <label class="tweedeknop klein kies-beeld" id="kies-beeld-label" for="kies-beeld" data-t="appKiesBeeld">Afbeelding kiezen</label>
+      <input type="file" id="kies-beeld" class="verborgen" accept="image/*">
+      <button type="button" id="knop-voorbeeld" class="linkknop klein" data-t="bekijkMee">Bekijk wat er meegaat</button>
+    </fieldset>
+    <p id="beeld-uitleg" class="hint" hidden></p>
+    <div id="beeld-gekozen" class="beeld-gekozen" hidden>
+      <img id="beeld-klein" alt="Gekozen afbeelding" data-t-alt="appGekozenBeeld">
+      <button type="button" id="knop-beeld-weg" class="linkknop klein" data-t="appBeeldWeg">Afbeelding weghalen</button>
+    </div>
+    <div id="melding" class="melding" role="alert" hidden></div>
+    <label for="vraag" class="verborgen" data-t="jeVraag">Je vraag</label>
+    <div class="invoerrij">
+      <textarea id="vraag" rows="2" placeholder="Wat wil je weten over deze pagina?" data-t-placeholder="vraagPlaatshouder" required></textarea>
+      <button id="knop-vraag" class="hoofdknop" type="submit" data-t="knopVraag">Vraag</button>
+    </div>
+    <p class="hint klein"><span id="toetsen-hint" data-t="toetsenHint">Enter = versturen, Shift+Enter = nieuwe regel.</span> <span id="dienst-label"></span></p>
+  </form>
+
+  <!-- Instellingen (zelfde opbouw als in de extensie) -->
+  <section id="instellingen" class="instellingen" hidden aria-labelledby="inst-kop">
+    <div class="inst-kop">
+      <h2 id="inst-kop" data-t="instKop">Koppel je eigen AI</h2>
+      <button type="button" id="knop-sluit-inst" class="ikoonknop" aria-label="Instellingen sluiten" title="Sluiten" data-t-aria-label="instSluiten" data-t-title="sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="klein" data-t="instUitleg">Glimp heeft zelf geen AI en geen server. Jij kiest een dienst en gebruikt je eigen account of sleutel. Hoe meer jouw koppeling kan, hoe meer Glimp kan.</p>
+
+    <fieldset class="diensten">
+      <legend data-t="dienst">Dienst</legend>
+      <div id="dienstenlijst"></div>
+    </fieldset>
+
+    <div id="inst-vangnet">
+      <label for="kies-chat" data-t="welkeChat">Welke chat openen?</label>
+      <select id="kies-chat"></select>
+    </div>
+
+    <div id="inst-api" hidden>
+      <p id="sleutel-hulp" class="hint"></p>
+      <p><a id="sleutel-link" href="#" target="_blank" rel="noopener noreferrer" data-t="sleutelAanmaken">Sleutel aanmaken</a></p>
+      <label for="sleutel" data-t="sleutel">Sleutel</label>
+      <div class="invoerrij">
+        <input id="sleutel" type="password" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Plak hier je sleutel" data-t-placeholder="sleutelPlaatshouder">
+        <button type="button" id="knop-toon-sleutel" class="tweedeknop" aria-pressed="false" data-t="toon">Toon</button>
+      </div>
+
+      <div id="inst-gemini-laag">
+        <label for="gemini-laag" data-t="geminiLaag">Soort Gemini-sleutel</label>
+        <select id="gemini-laag">
+          <option value="gratis" data-t="geminiGratis">Gratis (AI Studio, zonder betaalgegevens)</option>
+          <option value="betaald" data-t="geminiBetaald">Betaald (facturering aan in Google Cloud)</option>
+        </select>
+      </div>
+
+      <label for="model" data-t="model">Model</label>
+      <div class="invoerrij">
+        <input id="model" list="modellijst" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <button type="button" id="knop-modellen" class="tweedeknop" data-t="modellenOphalen">Modellen ophalen</button>
+      </div>
+      <datalist id="modellijst"></datalist>
+      <p id="modellen-status" class="hint" aria-live="polite"></p>
+
+      <label for="beelden" data-t="beeldenLabel">Kan dit model beelden bekijken?</label>
+      <select id="beelden">
+        <option value="auto" data-t="beeldenAuto">Automatisch (Glimp raadt het aan de modelnaam)</option>
+        <option value="ja" data-t="beeldenJa">Ja, afbeeldingen meesturen mag</option>
+        <option value="nee" data-t="beeldenNee">Nee, nooit beelden meesturen</option>
+      </select>
+    </div>
+
+    <div class="kan" aria-live="polite">
+      <h3 data-t="kanKop">Wat kan Glimp met deze keuze</h3>
+      <ul id="kan-lijst"></ul>
+    </div>
+
+    <div class="knoppenrij">
+      <button type="button" id="knop-opslaan" class="hoofdknop" data-t="opslaan">Opslaan</button>
+      <button type="button" id="knop-wis-sleutel" class="tweedeknop" data-t="wisSleutel">Sleutel wissen</button>
+    </div>
+    <p id="opslaan-status" class="hint" aria-live="polite"></p>
+
+    <label for="kies-taal" data-t="appTaal">Taal</label>
+    <select id="kies-taal"></select>
+
+    <details class="uitleg">
+      <summary data-t="abonnementVraag">Ik heb ChatGPT Plus, Claude Pro of Gemini (Google AI Pro). Werkt dat?</summary>
+      <p data-t="abonnementAntwoord">Ja, via <em data-deel data-t="vangnetNaam">Geen sleutel: open mijn eigen chat</em>. Glimp opent dan jouw chat met de vraag en de pagina erin.</p>
+    </details>
+    <details class="uitleg">
+      <summary data-t="privacyVraag">Privacy: wat gebeurt er met mijn sleutel en de pagina?</summary>
+      <ul>
+        <li data-t="appPrivacy1">Je sleutel blijft in de opslag van deze browser op dit apparaat en gaat alleen naar de dienst die je kiest.</li>
+        <li data-t="appPrivacy2">Glimp krijgt een pagina alleen als jij op de Glimp-knop tikt of zelf iets plakt, en stuurt alleen wat je aanvinkt als jij op Vraag tikt.</li>
+        <li data-t="privacy3">Er is geen server van Glimp: niets gaat naar de maker.</li>
+        <li data-t="appPrivacy4">De pagina die je meegeeft blijft alleen in dit tabblad zolang het openstaat; het gesprek wordt niet bewaard.</li>
+        <li data-t="privacy4">Wat je meestuurt valt onder de voorwaarden van de dienst die je kiest.</li>
+        <li data-t="appPrivacy5">Eerlijk: deze web-app staat op brennyc86.github.io. Andere apps op dat adres zouden de opslag kunnen lezen. Gebruik op een gedeeld toestel liever Sleutel wissen.</li>
+      </ul>
+      <p><a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-t="privacyLink">Volledige privacyverklaring</a></p>
+    </details>
+    <p class="klein"><a href="../" data-t="appUitlegpagina">Uitleg en downloads</a></p>
+  </section>
+
+  <template id="sjabloon-bericht">
+    <li class="bericht">
+      <div class="bericht-wie"></div>
+      <div class="bericht-inhoud"></div>
+      <details class="bericht-mee" hidden>
+        <summary></summary>
+        <img class="bericht-beeld" alt="Meegestuurde afbeelding" data-t-alt="meegestuurdBeeld" hidden>
+        <pre class="bericht-ruw"></pre>
+      </details>
+      <div class="bericht-acties"></div>
+    </li>
+  </template>
+</body>
+</html>

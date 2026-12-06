@@ -1,0 +1,67 @@
+/* Glimp, web-app: aanvulling op ../extensie/zijpaneel.css (zelfde uiterlijk als het zijpaneel). */
+
+/* iPhone zoomt in op invoervelden met tekst kleiner dan 16px; daarom hier 16px. */
+:root { font-size: 16px; }
+
+html, body { height: 100%; }
+body {
+  height: 100dvh;
+  max-width: 760px;
+  margin: 0 auto;
+  /* Ruimte voor de inkeping en de balk onderin (als app op het beginscherm). */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+@media (min-width: 800px) {
+  body { border-left: 1px solid var(--rand); border-right: 1px solid var(--rand); }
+}
+body.laden .gespreksdeel, body.laden .vraagdeel { visibility: hidden; }
+
+.vraagdeel { padding-bottom: calc(.4em + env(safe-area-inset-bottom)); }
+.instellingen { padding-bottom: calc(2em + env(safe-area-inset-bottom)); }
+
+/* Grotere tikvlakken op een telefoon */
+@media (pointer: coarse) {
+  .ikoonknop { width: 42px; height: 42px; }
+  .keuze { padding: .3em .7em .3em .45em; }
+  .tweedeknop.klein { padding: .35em .75em; }
+}
+
+.paginadeel, .hulp {
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: var(--rond);
+  padding: .3em 1em .8em;
+  margin-bottom: .8em;
+}
+.paginadeel h2, .hulp h2 { font-size: 1em; margin: .6em 0 .3em; }
+.hulp h3 { font-size: .95em; margin: 1em 0 .2em; }
+.paginadeel label { display: block; font-weight: 600; font-size: .9em; margin: .7em 0 .25em; }
+.paginadeel input, .paginadeel textarea, .hulp textarea { width: 100%; }
+.paginadeel .knoppenrij { margin-top: .6em; }
+
+.stappen { padding-left: 1.3em; }
+.stappen li { margin: .45em 0; }
+.hoofdknop.klein { padding: .25em .8em; font-size: .9em; }
+#bladwijzer-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8em; word-break: break-all; }
+.bladwijzerlink {
+  display: inline-block;
+  padding: .1em .7em;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: grab;
+}
+
+.kies-beeld { cursor: pointer; display: inline-block; }
+.kies-beeld[hidden] { display: none; }
+.beeld-gekozen { display: flex; align-items: center; gap: .6em; margin: 0 0 .4em; }
+.beeld-gekozen[hidden] { display: none; }
+.beeld-gekozen img { max-height: 56px; max-width: 96px; border-radius: 6px; border: 1px solid var(--rand); }
+
+.welkom p[hidden] { display: none; }
+.hulp ul { padding-left: 1.2em; }
+
+/* Vaste hoogte: anders verspringen de knoppen eronder op het moment dat je het tekstvak verlaat
+   (dan verschijnt deze regel), en mist je tik de knop Klaar. */
+#ctx-info { min-height: 1.5em; }

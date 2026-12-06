@@ -1,0 +1,194 @@
+{
+  "appGeenPagina": {
+    "message": "Todavía no hay ninguna página"
+  },
+  "appPaginaKnop": {
+    "message": "Página"
+  },
+  "appPaginaKop": {
+    "message": "¿Sobre qué es tu pregunta?"
+  },
+  "appPaginaUitleg": {
+    "message": "Glimp no puede leer otras pestañas por sí solo. Toca tu marcador de Glimp en Safari y la página aparecerá aquí. O pega abajo un enlace o un texto."
+  },
+  "appAdresLabel": {
+    "message": "Dirección (enlace)"
+  },
+  "appTekstPlaatshouder": {
+    "message": "Pega aquí el texto"
+  },
+  "appKlaar": {
+    "message": "Listo"
+  },
+  "appPlakKlembord": {
+    "message": "Pegar del portapapeles"
+  },
+  "appWis": {
+    "message": "Borrar"
+  },
+  "appKnopInstalleren": {
+    "message": "Instalar el botón de Glimp para Safari"
+  },
+  "appWelkomKop": {
+    "message": "Pregunta algo sobre una página"
+  },
+  "appWelkomPagina": {
+    "message": "Así llega la página aquí: toca tu $1 en Safari, o pega un enlace o un texto con $2."
+  },
+  "appGlimpKnop": {
+    "message": "botón de Glimp"
+  },
+  "appHulpKop": {
+    "message": "Botón de Glimp para Safari"
+  },
+  "appHulpUitleg": {
+    "message": "Un marcador que envía a Glimp la página que estás viendo: dirección, título, texto seleccionado y el texto de la página. Va en la parte que sigue al # en la dirección de Glimp; un navegador nunca envía esa parte a un servidor."
+  },
+  "appStap1": {
+    "message": "Copia el botón de Glimp:"
+  },
+  "appKopieerKnop": {
+    "message": "Copiar el botón de Glimp"
+  },
+  "appStap2": {
+    "message": "En Safari, crea un marcador de cualquier página, por ejemplo esta: toca el icono de compartir (cuadrado con una flecha hacia arriba, a veces primero en •••) y elige Añadir marcador. Llámalo Glimp y guárdalo."
+  },
+  "appStap3": {
+    "message": "Abre tus marcadores (icono de libro), toca Editar y luego el marcador Glimp."
+  },
+  "appStap4": {
+    "message": "Borra la dirección, mantén el dedo en el campo vacío, elige Pegar y toca OK."
+  },
+  "appStap5": {
+    "message": "Listo. En una página sobre la que quieras preguntar: abre tus marcadores y toca Glimp. Más rápido: escribe Glimp en la barra de direcciones y toca el marcador."
+  },
+  "appCodeZelf": {
+    "message": "¿No se puede copiar? Selecciona tú el código"
+  },
+  "appCodeLabel": {
+    "message": "Código del botón de Glimp"
+  },
+  "appComputer": {
+    "message": "En un ordenador: arrastra este botón a tu barra de marcadores:"
+  },
+  "appLetOp1": {
+    "message": "Algunos sitios bloquean los botones de marcador. En ese caso, copia el enlace o el texto y pégalo en Página."
+  },
+  "appLetOp2": {
+    "message": "El botón de Glimp abre Glimp en Safari. Safari y un icono de Glimp en la pantalla de inicio guardan sus datos por separado: pega tu clave en el sitio que uses."
+  },
+  "appLetOp3": {
+    "message": "Safari puede borrar los datos de un sitio si no lo usas durante una semana. Si tu clave ha desaparecido, vuelve a pegarla."
+  },
+  "appBeginschermKop": {
+    "message": "Glimp en la pantalla de inicio"
+  },
+  "appBeginscherm": {
+    "message": "iPhone y iPad: toca el icono de compartir en Safari y elige Añadir a pantalla de inicio. Android: menú (tres puntos) y luego Instalar aplicación o Añadir a pantalla de inicio."
+  },
+  "appMeeBeeld": {
+    "message": "Imagen"
+  },
+  "appKiesBeeld": {
+    "message": "Elegir imagen"
+  },
+  "appGekozenBeeld": {
+    "message": "Imagen elegida"
+  },
+  "appBeeldWeg": {
+    "message": "Quitar imagen"
+  },
+  "appTaal": {
+    "message": "Idioma"
+  },
+  "appPrivacy1": {
+    "message": "Tu clave se queda en el almacenamiento de este navegador en este dispositivo y solo va al servicio que elijas."
+  },
+  "appPrivacy2": {
+    "message": "Glimp solo recibe una página si tocas el botón de Glimp o pegas algo tú, y solo envía lo que marques cuando tocas Preguntar."
+  },
+  "appPrivacy4": {
+    "message": "La página que añades solo se queda en esta pestaña mientras esté abierta; la conversación no se guarda."
+  },
+  "appPrivacy5": {
+    "message": "Con sinceridad: esta aplicación web está en brennyc86.github.io. Otras aplicaciones en esa dirección podrían leer el mismo almacenamiento. En un dispositivo compartido, usa mejor Borrar clave."
+  },
+  "appUitlegpagina": {
+    "message": "Ayuda, plugin para ordenador y descargas"
+  },
+  "appVanKnop": {
+    "message": "Desde el botón de Glimp"
+  },
+  "appBeeldFout": {
+    "message": "Glimp no ha podido abrir esta imagen. Prueba con una captura de pantalla o un archivo JPEG o PNG."
+  },
+  "appKiesEerst": {
+    "message": "Primero elige una imagen"
+  },
+  "appNogGeenPagina": {
+    "message": "Todavía no se ha añadido ninguna página."
+  },
+  "appGekopieerdKnop": {
+    "message": "Copiado. Sigue con el paso 2."
+  },
+  "appSleepMij": {
+    "message": "Arrastra este botón a tu barra de marcadores (hacer clic aquí no hace nada)."
+  },
+  "appPlakZelf": {
+    "message": "Glimp no ha podido leer tu portapapeles. Mantén el dedo en el cuadro de texto y elige Pegar."
+  },
+  "toegangUitleg": {
+    "message": "Añade una página, o toca otra vez Preguntar para hacer tu pregunta sin página."
+  },
+  "welkomSleutel": {
+    "message": "¿Prefieres la respuesta aquí? $1 (Gemini puede ser gratis)."
+  },
+  "kanInPaneel": {
+    "message": "Respuesta directamente aquí en Glimp"
+  },
+  "kanBeeld": {
+    "message": "Enviar una imagen (por ejemplo una captura de pantalla de tus fotos)"
+  },
+  "kanGeenBeeld": {
+    "message": "Sin imagen"
+  },
+  "kanGeenBeeldModel": {
+    "message": "Sin imagen (este modelo no puede ver imágenes)"
+  },
+  "ctxBeeld": {
+    "message": "(Se adjunta una imagen, por ejemplo una captura de pantalla de lo que veo.)"
+  },
+  "samenBeeld": {
+    "message": "imagen"
+  },
+  "welkomApi": {
+    "message": "$1 (respuesta aquí en Glimp)"
+  },
+  "gekoppeld": {
+    "message": "Conectado: $1 ($2). Las respuestas aparecerán ahora aquí en Glimp."
+  },
+  "chatKlembord": {
+    "message": "He abierto $1. Tu pregunta con la página está en el portapapeles: toca el campo de texto y elige Pegar (ordenador: Ctrl+V o Cmd+V)."
+  },
+  "kanKlembord": {
+    "message": "La pregunta está en el portapapeles: pégala tú"
+  },
+  "kanEigenTabblad": {
+    "message": "Respuesta en tu propio $1 (pestaña nueva o la aplicación)"
+  },
+  "beeldUitleg": {
+    "message": "Imagen: $1"
+  },
+  "beeldTitel": {
+    "message": "Una imagen de tus fotos o archivos, por ejemplo una captura de pantalla"
+  },
+  "beeldenJa": {
+    "message": "Sí, se pueden enviar imágenes"
+  },
+  "meegestuurdBeeld": {
+    "message": "Imagen enviada"
+  },
+  "nietBereikt": {
+    "message": "No se ha podido conectar con $1 ($2). Comprueba tu conexión a internet y vuelve a intentarlo."
+  }
+}

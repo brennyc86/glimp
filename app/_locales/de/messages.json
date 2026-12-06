@@ -1,0 +1,194 @@
+{
+  "appGeenPagina": {
+    "message": "Noch keine Seite mitgegeben"
+  },
+  "appPaginaKnop": {
+    "message": "Seite"
+  },
+  "appPaginaKop": {
+    "message": "Worum geht es in deiner Frage?"
+  },
+  "appPaginaUitleg": {
+    "message": "Glimp kann andere Tabs nicht selbst lesen. Tippe in Safari auf dein Glimp-Lesezeichen, dann steht die Seite automatisch hier. Oder füge unten einen Link oder Text ein."
+  },
+  "appAdresLabel": {
+    "message": "Adresse (Link)"
+  },
+  "appTekstPlaatshouder": {
+    "message": "Text hier einfügen"
+  },
+  "appKlaar": {
+    "message": "Fertig"
+  },
+  "appPlakKlembord": {
+    "message": "Aus der Zwischenablage einfügen"
+  },
+  "appWis": {
+    "message": "Leeren"
+  },
+  "appKnopInstalleren": {
+    "message": "Glimp-Taste für Safari einrichten"
+  },
+  "appWelkomKop": {
+    "message": "Frag etwas zu einer Seite"
+  },
+  "appWelkomPagina": {
+    "message": "So kommt die Seite hierher: Tippe in Safari auf deine $1 oder füge über $2 einen Link oder Text ein."
+  },
+  "appGlimpKnop": {
+    "message": "Glimp-Taste"
+  },
+  "appHulpKop": {
+    "message": "Glimp-Taste für Safari"
+  },
+  "appHulpUitleg": {
+    "message": "Ein Lesezeichen, das die Seite, die du dir ansiehst, an Glimp schickt: Adresse, Titel, markierten Text und den Text der Seite. Das läuft über den Teil hinter dem # in der Adresse von Glimp; diesen Teil schickt ein Browser nie an einen Server."
+  },
+  "appStap1": {
+    "message": "Kopiere die Glimp-Taste:"
+  },
+  "appKopieerKnop": {
+    "message": "Glimp-Taste kopieren"
+  },
+  "appStap2": {
+    "message": "Lege in Safari ein Lesezeichen für eine beliebige Seite an, zum Beispiel diese: Tippe auf das Teilen-Symbol (Quadrat mit Pfeil nach oben, manchmal erst über •••) und wähle Lesezeichen hinzufügen. Nenne es Glimp und sichere es."
+  },
+  "appStap3": {
+    "message": "Öffne deine Lesezeichen (Buchsymbol), tippe auf Bearbeiten und dann auf das Lesezeichen Glimp."
+  },
+  "appStap4": {
+    "message": "Lösche die Adresse, halte den Finger in das leere Feld, wähle Einsetzen und tippe auf Fertig."
+  },
+  "appStap5": {
+    "message": "Fertig. Auf einer Seite, zu der du etwas fragen willst: Öffne deine Lesezeichen und tippe auf Glimp. Schneller: Tippe Glimp in die Adressleiste und wähle das Lesezeichen."
+  },
+  "appCodeZelf": {
+    "message": "Kopieren klappt nicht? Markiere den Code selbst"
+  },
+  "appCodeLabel": {
+    "message": "Code der Glimp-Taste"
+  },
+  "appComputer": {
+    "message": "Am Computer: Ziehe diese Taste in deine Lesezeichenleiste:"
+  },
+  "appLetOp1": {
+    "message": "Manche Websites blockieren Lesezeichen-Tasten. Kopiere dann den Link oder Text und füge ihn bei Seite ein."
+  },
+  "appLetOp2": {
+    "message": "Die Glimp-Taste öffnet Glimp in Safari. Safari und ein Glimp-Symbol auf dem Home-Bildschirm speichern ihre Daten getrennt: Füge deinen Schlüssel dort ein, wo du Glimp benutzt."
+  },
+  "appLetOp3": {
+    "message": "Safari kann Daten einer Website löschen, wenn du sie eine Woche nicht benutzt. Ist dein Schlüssel weg, füge ihn einfach erneut ein."
+  },
+  "appBeginschermKop": {
+    "message": "Glimp auf dem Home-Bildschirm"
+  },
+  "appBeginscherm": {
+    "message": "iPhone und iPad: Tippe in Safari auf das Teilen-Symbol und wähle Zum Home-Bildschirm. Android: Menü (drei Punkte), dann App installieren oder Zum Startbildschirm hinzufügen."
+  },
+  "appMeeBeeld": {
+    "message": "Bild"
+  },
+  "appKiesBeeld": {
+    "message": "Bild auswählen"
+  },
+  "appGekozenBeeld": {
+    "message": "Ausgewähltes Bild"
+  },
+  "appBeeldWeg": {
+    "message": "Bild entfernen"
+  },
+  "appTaal": {
+    "message": "Sprache"
+  },
+  "appPrivacy1": {
+    "message": "Dein Schlüssel bleibt im Speicher dieses Browsers auf diesem Gerät und geht nur an den Dienst, den du wählst."
+  },
+  "appPrivacy2": {
+    "message": "Glimp bekommt eine Seite nur, wenn du auf die Glimp-Taste tippst oder selbst etwas einfügst, und schickt nur, was du ankreuzt, wenn du auf Fragen tippst."
+  },
+  "appPrivacy4": {
+    "message": "Die Seite, die du mitgibst, bleibt nur in diesem Tab, solange er offen ist; das Gespräch wird nicht gespeichert."
+  },
+  "appPrivacy5": {
+    "message": "Ehrlich gesagt: Diese Web-App liegt auf brennyc86.github.io. Andere Apps unter dieser Adresse könnten denselben Speicher lesen. Nutze auf einem geteilten Gerät lieber Schlüssel löschen."
+  },
+  "appUitlegpagina": {
+    "message": "Anleitung, Plugin für den Computer und Downloads"
+  },
+  "appVanKnop": {
+    "message": "Von der Glimp-Taste"
+  },
+  "appBeeldFout": {
+    "message": "Glimp konnte dieses Bild nicht öffnen. Versuche einen Screenshot oder eine JPEG- oder PNG-Datei."
+  },
+  "appKiesEerst": {
+    "message": "Wähle zuerst ein Bild"
+  },
+  "appNogGeenPagina": {
+    "message": "Es wurde noch keine Seite mitgegeben."
+  },
+  "appGekopieerdKnop": {
+    "message": "Kopiert. Weiter mit Schritt 2."
+  },
+  "appSleepMij": {
+    "message": "Ziehe diese Taste in deine Lesezeichenleiste (Klicken bewirkt hier nichts)."
+  },
+  "appPlakZelf": {
+    "message": "Glimp durfte deine Zwischenablage nicht lesen. Halte den Finger in das Textfeld und wähle Einsetzen."
+  },
+  "toegangUitleg": {
+    "message": "Gib eine Seite mit oder tippe noch einmal auf Fragen, um deine Frage ohne Seite zu stellen."
+  },
+  "welkomSleutel": {
+    "message": "Lieber die Antwort hier? $1 (Gemini geht kostenlos)."
+  },
+  "kanInPaneel": {
+    "message": "Antwort direkt hier in Glimp"
+  },
+  "kanBeeld": {
+    "message": "Bild mitschicken (zum Beispiel einen Screenshot aus deinen Fotos)"
+  },
+  "kanGeenBeeld": {
+    "message": "Kein Bild"
+  },
+  "kanGeenBeeldModel": {
+    "message": "Kein Bild (dieses Modell kann keine Bilder ansehen)"
+  },
+  "ctxBeeld": {
+    "message": "(Ein Bild ist angehängt, zum Beispiel ein Screenshot von dem, was ich sehe.)"
+  },
+  "samenBeeld": {
+    "message": "Bild"
+  },
+  "welkomApi": {
+    "message": "$1 (Antwort hier in Glimp)"
+  },
+  "gekoppeld": {
+    "message": "Verbunden: $1 ($2). Antworten erscheinen jetzt hier in Glimp."
+  },
+  "chatKlembord": {
+    "message": "Ich habe $1 geöffnet. Deine Frage mit der Seite liegt in der Zwischenablage: Tippe ins Eingabefeld und wähle Einsetzen (Computer: Strg+V oder Cmd+V)."
+  },
+  "kanKlembord": {
+    "message": "Frage liegt in der Zwischenablage: selbst einfügen"
+  },
+  "kanEigenTabblad": {
+    "message": "Antwort in deinem eigenen $1 (neuer Tab oder die App)"
+  },
+  "beeldUitleg": {
+    "message": "Bild: $1"
+  },
+  "beeldTitel": {
+    "message": "Ein Bild aus deinen Fotos oder Dateien, zum Beispiel ein Screenshot"
+  },
+  "beeldenJa": {
+    "message": "Ja, Bilder dürfen mitgeschickt werden"
+  },
+  "meegestuurdBeeld": {
+    "message": "Mitgeschicktes Bild"
+  },
+  "nietBereikt": {
+    "message": "$1 ist nicht erreichbar ($2). Prüfe deine Internetverbindung und versuche es erneut."
+  }
+}

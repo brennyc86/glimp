@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Glimp: vraag je eigen AI naar wat je bekijkt</title>
-  <meta name="description" content="Glimp is een browserplugin voor Chrome, Edge en Brave: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt.">
+  <meta name="description" content="Glimp: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt. Plugin voor Chrome, Edge en Brave; web-app voor iPhone, iPad en Android.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <style>
     :root { --tekst:#1c2833; --zacht:#5b6b7a; --rand:#d6dee6; --vlak:#fff; --achter:#f6f8fa; --accent:#1f4a72; --licht:#e3eef8; --warm:#f6c445; color-scheme: light dark;
@@ -40,6 +40,15 @@
     .tabel { overflow-x:auto; }
     .let-op { background:var(--licht); border-radius:10px; padding:.6rem 1rem; }
     footer { margin-top:3rem; font-size:.88rem; color:var(--zacht); }
+    .apparaten { display:grid; grid-template-columns:1fr; gap:.6rem; margin:1rem 0 .4rem; }
+    @media (min-width: 560px) { .apparaten { grid-template-columns:repeat(3, 1fr); } }
+    .apparaat { display:block; background:var(--vlak); border:2px solid var(--accent); border-radius:12px; padding:.6rem .9rem; text-decoration:none; color:var(--tekst); }
+    .apparaat:hover { background:var(--licht); }
+    .apparaat strong { display:block; color:var(--accent); font-size:1.05rem; }
+    .apparaat span { font-size:.9rem; color:var(--zacht); }
+    .knop.app { background:var(--vlak); color:var(--accent); border:2px solid var(--accent); }
+    h3 { font-size:1.05rem; margin:1.4rem 0 .3rem; }
+    h2[id] { scroll-margin-top:1rem; }
   </style>
 </head>
 <body>
@@ -66,19 +75,25 @@
   </header>
 
   <div class="taalblok" data-taal="nl" lang="nl">
-    <p>Glimp is een plugin (browserextensie) voor Chrome, Edge en Brave met een zijpaneel. Je stelt een vraag over de pagina die je bekijkt, en Glimp stuurt (als jij dat wilt) het adres, de geselecteerde tekst, de paginatekst of een schermafbeelding mee naar de AI die jij kiest.</p>
-
-    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Download Glimp <span class="versie">0.1.1</span> voor Chrome, Edge en Brave</a>
-    <p class="klein">Bestand: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experiment. Voor de computer: Windows, Mac, Linux, ChromeOS. Niet voor telefoons. <a href="https://github.com/brennyc86/glimp">Broncode op GitHub</a>.</p>
+    <p>Glimp stelt jouw eigen AI (Gemini, Claude, OpenAI of Grok) een vraag over de pagina die je bekijkt, en stuurt als jij dat wilt het adres, de geselecteerde tekst, de paginatekst of een afbeelding mee. Kies je apparaat:</p>
+    <nav class="apparaten" aria-label="Kies je apparaat">
+      <a class="apparaat" href="#computer-nl"><strong>Computer</strong><span>Plugin voor Chrome, Edge en Brave (Windows, Mac, Linux, ChromeOS)</span></a>
+      <a class="apparaat" href="#iphone-nl"><strong>iPhone en iPad</strong><span>Web-app met de Glimp-knop voor Safari</span></a>
+      <a class="apparaat" href="#android-nl"><strong>Android</strong><span>Web-app (een Firefox-plugin volgt later)</span></a>
+    </nav>
 
     <div class="kaarten">
       <div class="kaart"><h3>Jij kiest de AI</h3><p>Gemini (ook gratis), Claude, OpenAI of Grok met je eigen sleutel. Of zonder sleutel: Glimp opent je eigen chat met de vraag erin.</p></div>
-      <div class="kaart"><h3>Jouw sleutel blijft van jou</h3><p>Glimp heeft geen server. Je sleutel blijft op je eigen computer en gaat alleen naar de dienst die je kiest.</p></div>
+      <div class="kaart"><h3>Jouw sleutel blijft van jou</h3><p>Glimp heeft geen server. Je sleutel blijft op je eigen apparaat en gaat alleen naar de dienst die je kiest.</p></div>
       <div class="kaart"><h3>Alleen na een klik</h3><p>Glimp leest niets op de achtergrond en stuurt alleen wat jij aanvinkt. Je ziet altijd wat er meeging.</p></div>
       <div class="kaart"><h3>Spreekt jouw taal</h3><p>Glimp volgt de taal van je browser: Nederlands, Engels, Duits, Frans, Spaans of Italiaans.</p></div>
     </div>
 
-    <h2>Installeren</h2>
+    <h2 id="computer-nl">Computer: de plugin</h2>
+    <p>Glimp is een plugin (browserextensie) voor Chrome, Edge en Brave met een zijpaneel. Je stelt een vraag over de pagina die je bekijkt, en Glimp stuurt (als jij dat wilt) het adres, de geselecteerde tekst, de paginatekst of een schermafbeelding mee naar de AI die jij kiest.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.2.0.zip" download>Download Glimp <span class="versie">0.2.0</span> voor Chrome, Edge en Brave</a>
+    <p class="klein">Bestand: <code>glimp-plugin-chrome-edge-brave-0.2.0.zip</code>. Experiment. Voor Windows, Mac, Linux en ChromeOS. <a href="https://github.com/brennyc86/glimp">Broncode op GitHub</a>.</p>
+    <h3>Installeren</h3>
     <ol>
       <li>Download het zip-bestand hierboven en pak het uit. Laat de map staan waar hij staat.</li>
       <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
@@ -86,6 +101,22 @@
       <li>Klik <strong>Uitgepakte extensie laden</strong> en kies de uitgepakte map (daarin staat <code>manifest.json</code>).</li>
       <li>Zet Glimp vast via het puzzelstukje in de werkbalk. Klik op de zeppelin, of druk <strong>Alt+Shift+G</strong>.</li>
     </ol>
+    <p class="let-op">Gebeurt er niets als je op de zeppelin klikt, of zegt Glimp dat een model niet bestaat? Haal dan deze nieuwste versie op, pak hem uit over de oude map heen en klik op <code>chrome://extensions</code> bij Glimp op het ronde pijltje. Mag Glimp een pagina niet lezen: klik op de zeppelin terwijl die pagina openstaat, of geef Glimp één keer blijvend toegang.</p>
+
+    <h2 id="iphone-nl">iPhone en iPad: web-app en Glimp-knop</h2>
+    <p>Op iPhone en iPad kunnen Chrome, Edge en Firefox geen plugins draaien, en een plugin voor Safari kan alleen via de App Store. Daarom is er een web-app: dezelfde Glimp, maar als website. Een bladwijzer, de Glimp-knop, geeft de pagina die je in Safari bekijkt aan Glimp door.</p>
+    <a class="knop app" href="app/">Open de Glimp-app</a>
+    <ol>
+      <li>Open de Glimp-app in Safari (knop hierboven). Een icoon erbij? Tik op het deelsymbool en kies <strong>Zet op beginscherm</strong>.</li>
+      <li>Tik in de app op het tandwiel en koppel je AI, of kies <em>Geen sleutel: open mijn eigen chat</em>.</li>
+      <li>Installeer de Glimp-knop: open <a href="app/?hulp">de uitleg in de app</a>, tik op <strong>Kopieer de Glimp-knop</strong> en volg de stappen (een bladwijzer maken en het adres vervangen).</li>
+      <li>Op een pagina in Safari: open je bladwijzers en tik op <strong>Glimp</strong>. Glimp opent met die pagina erin; stel je vraag.</li>
+    </ol>
+    <p class="let-op">Anders dan op de computer: op de iPhone kan Glimp zelf geen schermafbeelding maken; maak er zelf een en kies hem bij Afbeelding. Sommige sites blokkeren de Glimp-knop; kopieer dan de link of tekst en plak die bij Pagina. Safari en het icoon op je beginscherm bewaren hun gegevens apart, en de Glimp-knop opent Glimp in Safari: plak je sleutel dus in Safari.</p>
+
+    <h2 id="android-nl">Android: web-app</h2>
+    <p>Chrome op Android kent geen plugins. Gebruik de web-app: open hem in Chrome en kies in het menu (drie puntjes) <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>. Een pagina meegeven: kopieer de link of tekst en plak die bij Pagina in Glimp. De Glimp-knop werkt in Chrome op Android meestal ook: maak de bladwijzer zoals bij de iPhone en start hem door Glimp in de adresbalk te typen. Een plugin voor Firefox op Android komt later.</p>
+    <a class="knop app" href="app/">Open de Glimp-app</a>
 
     <h2>Gratis Gemini-sleutel koppelen</h2>
     <ol>
@@ -102,31 +133,38 @@
       <thead><tr><td></td><th scope="col">Eigen chat (geen sleutel)</th><th scope="col">Gemini gratis</th><th scope="col">Betaalde sleutel</th></tr></thead>
       <tbody>
         <tr><th scope="row">Vraag met adres, selectie, paginatekst</th><td>ja, tot ~12.000 tekens</td><td>ja, tot 30.000</td><td>ja, tot 150.000</td></tr>
-        <tr><th scope="row">Antwoord in het zijpaneel, doorvragen</th><td>nee, in je chat-tabblad</td><td>ja</td><td>ja</td></tr>
-        <tr><th scope="row">Schermafbeelding meesturen</th><td>nee</td><td>ja</td><td>ja (als het model beelden ziet)</td></tr>
+        <tr><th scope="row">Antwoord in Glimp, doorvragen</th><td>nee, in je chat-tabblad</td><td>ja</td><td>ja</td></tr>
+        <tr><th scope="row">Schermafbeelding (computer) of afbeelding (telefoon)</th><td>nee</td><td>ja</td><td>ja (als het model beelden ziet)</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="klein">Alle vier diensten staan verzoeken rechtstreeks vanuit de browser toe, dus ook vanuit de web-app (gecontroleerd op 6 december 2026).</p>
 
     <h2>Privacy</h2>
-    <p>Geen tracking, geen eigen server, gesprekken worden niet bewaard. Lees de <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacyverklaring</a> en het <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">ontwerp</a>.</p>
+    <p>Geen tracking, geen eigen server, gesprekken worden niet bewaard. Lees de <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacyverklaring</a> en het <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">ontwerp</a>. In de web-app blijft je sleutel in de opslag van de browser op je eigen toestel.</p>
 
     <footer>Glimp is een experiment van Brendan, gebouwd door Claude.</footer>
   </div>
   <div class="taalblok" data-taal="en" lang="en-GB" hidden>
-    <p>Glimp is a plugin (browser extension) for Chrome, Edge and Brave with a side panel. You ask a question about the page you are looking at, and Glimp sends (if you want it to) the address, the selected text, the page text or a screenshot to the AI of your choice.</p>
-
-    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Download Glimp <span class="versie">0.1.1</span> for Chrome, Edge and Brave</a>
-    <p class="klein">File: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experimental. For computers: Windows, Mac, Linux, ChromeOS. Not for phones. <a href="https://github.com/brennyc86/glimp">Source code on GitHub</a>.</p>
+    <p>Glimp asks your own AI (Gemini, Claude, OpenAI or Grok) a question about the page you are looking at and, if you want it to, sends the address, the selected text, the page text or an image along with it. Choose your device:</p>
+    <nav class="apparaten" aria-label="Choose your device">
+      <a class="apparaat" href="#computer-en"><strong>Computer</strong><span>Plugin for Chrome, Edge and Brave (Windows, Mac, Linux, ChromeOS)</span></a>
+      <a class="apparaat" href="#iphone-en"><strong>iPhone and iPad</strong><span>Web app with the Glimp button for Safari</span></a>
+      <a class="apparaat" href="#android-en"><strong>Android</strong><span>Web app (a Firefox plugin will follow later)</span></a>
+    </nav>
 
     <div class="kaarten">
       <div class="kaart"><h3>You choose the AI</h3><p>Gemini (free as well), Claude, OpenAI or Grok with your own key. Or without a key: Glimp opens your own chat with the question already in it.</p></div>
-      <div class="kaart"><h3>Your key stays yours</h3><p>Glimp has no server. Your key stays on your own computer and only goes to the service you choose.</p></div>
+      <div class="kaart"><h3>Your key stays yours</h3><p>Glimp has no server. Your key stays on your own device and only goes to the service you choose.</p></div>
       <div class="kaart"><h3>Only after a click</h3><p>Glimp reads nothing in the background and only sends what you tick. You can always see what was sent.</p></div>
       <div class="kaart"><h3>Speaks your language</h3><p>Glimp follows the language of your browser: Dutch, English, German, French, Spanish or Italian.</p></div>
     </div>
 
-    <h2>Installing</h2>
+    <h2 id="computer-en">Computer: the plugin</h2>
+    <p>Glimp is a plugin (browser extension) for Chrome, Edge and Brave with a side panel. You ask a question about the page you are looking at, and Glimp sends (if you want it to) the address, the selected text, the page text or a screenshot to the AI of your choice.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.2.0.zip" download>Download Glimp <span class="versie">0.2.0</span> for Chrome, Edge and Brave</a>
+    <p class="klein">File: <code>glimp-plugin-chrome-edge-brave-0.2.0.zip</code>. Experimental. For Windows, Mac, Linux and ChromeOS. <a href="https://github.com/brennyc86/glimp">Source code on GitHub</a>.</p>
+    <h3>Installing</h3>
     <ol>
       <li>Download the zip file above and unzip it. Leave the folder where it is.</li>
       <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
@@ -134,6 +172,22 @@
       <li>Click <strong>Load unpacked</strong> and choose the unzipped folder (the one containing <code>manifest.json</code>).</li>
       <li>Pin Glimp using the puzzle-piece icon in the toolbar. Click the airship, or press <strong>Alt+Shift+G</strong>.</li>
     </ol>
+    <p class="let-op">Nothing happens when you click the airship, or Glimp says a model does not exist? Get this latest version, unzip it over the old folder and click the round arrow next to Glimp on <code>chrome://extensions</code>. Glimp is not allowed to read a page? Click the airship while that page is open, or give Glimp permanent access once.</p>
+
+    <h2 id="iphone-en">iPhone and iPad: web app and Glimp button</h2>
+    <p>On iPhone and iPad, Chrome, Edge and Firefox cannot run plugins, and a Safari plugin can only come through the App Store. That is why there is a web app: the same Glimp, as a website. A bookmark, the Glimp button, passes the page you are viewing in Safari to Glimp.</p>
+    <a class="knop app" href="app/">Open the Glimp app</a>
+    <ol>
+      <li>Open the Glimp app in Safari (button above). Want an icon? Tap the share icon and choose <strong>Add to Home Screen</strong>.</li>
+      <li>In the app, tap the cog and connect your AI, or choose <em>No key: open my own chat</em>.</li>
+      <li>Install the Glimp button: open <a href="app/?hulp">the instructions in the app</a>, tap <strong>Copy the Glimp button</strong> and follow the steps (make a bookmark and replace its address).</li>
+      <li>On a page in Safari: open your bookmarks and tap <strong>Glimp</strong>. Glimp opens with that page in it; ask your question.</li>
+    </ol>
+    <p class="let-op">Unlike on a computer, Glimp cannot take a screenshot by itself on an iPhone; take one yourself and choose it under Image. Some sites block the Glimp button; in that case copy the link or text and paste it under Page. Safari and the icon on your Home Screen keep their data separately, and the Glimp button opens Glimp in Safari, so paste your key in Safari.</p>
+
+    <h2 id="android-en">Android: web app</h2>
+    <p>Chrome on Android has no plugins. Use the web app: open it in Chrome and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> in the menu (three dots). To add a page: copy the link or text and paste it under Page in Glimp. The Glimp button usually works in Chrome on Android too: make the bookmark as on the iPhone and start it by typing Glimp in the address bar. A plugin for Firefox on Android will come later.</p>
+    <a class="knop app" href="app/">Open the Glimp app</a>
 
     <h2>Connecting a free Gemini key</h2>
     <ol>
@@ -150,31 +204,38 @@
       <thead><tr><td></td><th scope="col">Own chat (no key)</th><th scope="col">Gemini free</th><th scope="col">Paid key</th></tr></thead>
       <tbody>
         <tr><th scope="row">Question with address, selection, page text</th><td>yes, up to ~12,000 characters</td><td>yes, up to 30,000</td><td>yes, up to 150,000</td></tr>
-        <tr><th scope="row">Answer in the side panel, follow-up questions</th><td>no, in your chat tab</td><td>yes</td><td>yes</td></tr>
-        <tr><th scope="row">Send a screenshot</th><td>no</td><td>yes</td><td>yes (if the model can see images)</td></tr>
+        <tr><th scope="row">Answer in Glimp, follow-up questions</th><td>no, in your chat tab</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">Screenshot (computer) or image (phone)</th><td>no</td><td>yes</td><td>yes (if the model can see images)</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="klein">All four services allow requests straight from the browser, so from the web app too (checked on 6 December 2026).</p>
 
     <h2>Privacy</h2>
-    <p>No tracking, no server of our own, conversations are not stored. Read the <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacy statement</a> and the <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">design notes</a> (both in Dutch).</p>
+    <p>No tracking, no server of our own, conversations are not stored. Read the <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacy statement</a> and the <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">design notes</a> (both in Dutch). In the web app, your key stays in the browser storage on your own device.</p>
 
     <footer>Glimp is an experiment by Brendan, built by Claude.</footer>
   </div>
   <div class="taalblok" data-taal="de" lang="de" hidden>
-    <p>Glimp ist ein Plugin (Browsererweiterung) für Chrome, Edge und Brave mit einer Seitenleiste. Du stellst eine Frage zu der Seite, die du dir ansiehst, und Glimp schickt (wenn du willst) die Adresse, den markierten Text, den Seitentext oder einen Screenshot an die KI deiner Wahl.</p>
-
-    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Glimp <span class="versie">0.1.1</span> für Chrome, Edge und Brave herunterladen</a>
-    <p class="klein">Datei: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experiment. Für den Computer: Windows, Mac, Linux, ChromeOS. Nicht für Smartphones. <a href="https://github.com/brennyc86/glimp">Quellcode auf GitHub</a>.</p>
+    <p>Glimp stellt deiner eigenen KI (Gemini, Claude, OpenAI oder Grok) eine Frage zu der Seite, die du dir ansiehst, und schickt auf Wunsch die Adresse, den markierten Text, den Seitentext oder ein Bild mit. Wähle dein Gerät:</p>
+    <nav class="apparaten" aria-label="Wähle dein Gerät">
+      <a class="apparaat" href="#computer-de"><strong>Computer</strong><span>Plugin für Chrome, Edge und Brave (Windows, Mac, Linux, ChromeOS)</span></a>
+      <a class="apparaat" href="#iphone-de"><strong>iPhone und iPad</strong><span>Web-App mit der Glimp-Taste für Safari</span></a>
+      <a class="apparaat" href="#android-de"><strong>Android</strong><span>Web-App (ein Firefox-Plugin folgt später)</span></a>
+    </nav>
 
     <div class="kaarten">
       <div class="kaart"><h3>Du wählst die KI</h3><p>Gemini (auch kostenlos), Claude, OpenAI oder Grok mit deinem eigenen Schlüssel. Oder ohne Schlüssel: Glimp öffnet deinen eigenen Chat mit der Frage darin.</p></div>
-      <div class="kaart"><h3>Dein Schlüssel bleibt deiner</h3><p>Glimp hat keinen Server. Dein Schlüssel bleibt auf deinem eigenen Computer und geht nur an den Dienst, den du wählst.</p></div>
+      <div class="kaart"><h3>Dein Schlüssel bleibt deiner</h3><p>Glimp hat keinen Server. Dein Schlüssel bleibt auf deinem eigenen Gerät und geht nur an den Dienst, den du wählst.</p></div>
       <div class="kaart"><h3>Nur nach einem Klick</h3><p>Glimp liest nichts im Hintergrund und schickt nur, was du ankreuzt. Du siehst immer, was mitgeschickt wurde.</p></div>
       <div class="kaart"><h3>Spricht deine Sprache</h3><p>Glimp folgt der Sprache deines Browsers: Niederländisch, Englisch, Deutsch, Französisch, Spanisch oder Italienisch.</p></div>
     </div>
 
-    <h2>Installieren</h2>
+    <h2 id="computer-de">Computer: das Plugin</h2>
+    <p>Glimp ist ein Plugin (Browsererweiterung) für Chrome, Edge und Brave mit einer Seitenleiste. Du stellst eine Frage zu der Seite, die du dir ansiehst, und Glimp schickt (wenn du willst) die Adresse, den markierten Text, den Seitentext oder einen Screenshot an die KI deiner Wahl.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.2.0.zip" download>Glimp <span class="versie">0.2.0</span> für Chrome, Edge und Brave herunterladen</a>
+    <p class="klein">Datei: <code>glimp-plugin-chrome-edge-brave-0.2.0.zip</code>. Experiment. Für Windows, Mac, Linux und ChromeOS. <a href="https://github.com/brennyc86/glimp">Quellcode auf GitHub</a>.</p>
+    <h3>Installieren</h3>
     <ol>
       <li>Lade die ZIP-Datei oben herunter und entpacke sie. Lass den Ordner dort, wo er ist.</li>
       <li>Öffne <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
@@ -182,6 +243,22 @@
       <li>Klicke auf <strong>Entpackte Erweiterung laden</strong> und wähle den entpackten Ordner (darin liegt <code>manifest.json</code>).</li>
       <li>Hefte Glimp über das Puzzleteil in der Symbolleiste an. Klicke auf den Zeppelin oder drücke <strong>Alt+Umschalt+G</strong>.</li>
     </ol>
+    <p class="let-op">Passiert nichts, wenn du auf den Zeppelin klickst, oder meldet Glimp, dass ein Modell nicht existiert? Hol dir diese neueste Version, entpacke sie über den alten Ordner und klicke auf <code>chrome://extensions</code> bei Glimp auf den runden Pfeil. Darf Glimp eine Seite nicht lesen? Klicke auf den Zeppelin, während die Seite offen ist, oder gib Glimp einmal dauerhaften Zugriff.</p>
+
+    <h2 id="iphone-de">iPhone und iPad: Web-App und Glimp-Taste</h2>
+    <p>Auf iPhone und iPad können Chrome, Edge und Firefox keine Plugins ausführen, und ein Safari-Plugin geht nur über den App Store. Deshalb gibt es eine Web-App: dasselbe Glimp, als Website. Ein Lesezeichen, die Glimp-Taste, gibt die Seite, die du in Safari ansiehst, an Glimp weiter.</p>
+    <a class="knop app" href="app/">Glimp-App öffnen</a>
+    <ol>
+      <li>Öffne die Glimp-App in Safari (Schaltfläche oben). Ein Symbol dazu? Tippe auf das Teilen-Symbol und wähle <strong>Zum Home-Bildschirm</strong>.</li>
+      <li>Tippe in der App auf das Zahnrad und verbinde deine KI, oder wähle <em>Kein Schlüssel: meinen eigenen Chat öffnen</em>.</li>
+      <li>Richte die Glimp-Taste ein: Öffne <a href="app/?hulp">die Anleitung in der App</a>, tippe auf <strong>Glimp-Taste kopieren</strong> und folge den Schritten (Lesezeichen anlegen und die Adresse ersetzen).</li>
+      <li>Auf einer Seite in Safari: Öffne deine Lesezeichen und tippe auf <strong>Glimp</strong>. Glimp öffnet sich mit dieser Seite; stell deine Frage.</li>
+    </ol>
+    <p class="let-op">Anders als am Computer kann Glimp auf dem iPhone selbst keinen Screenshot machen; mach selbst einen und wähle ihn bei Bild. Manche Websites blockieren die Glimp-Taste; kopiere dann den Link oder Text und füge ihn bei Seite ein. Safari und das Symbol auf dem Home-Bildschirm speichern ihre Daten getrennt, und die Glimp-Taste öffnet Glimp in Safari: Füge deinen Schlüssel also in Safari ein.</p>
+
+    <h2 id="android-de">Android: Web-App</h2>
+    <p>Chrome auf Android kennt keine Plugins. Nutze die Web-App: Öffne sie in Chrome und wähle im Menü (drei Punkte) <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong>. Eine Seite mitgeben: Kopiere den Link oder Text und füge ihn in Glimp bei Seite ein. Die Glimp-Taste funktioniert meist auch in Chrome auf Android: Lege das Lesezeichen wie beim iPhone an und starte es, indem du Glimp in die Adressleiste tippst. Ein Plugin für Firefox auf Android kommt später.</p>
+    <a class="knop app" href="app/">Glimp-App öffnen</a>
 
     <h2>Kostenlosen Gemini-Schlüssel verbinden</h2>
     <ol>
@@ -198,31 +275,38 @@
       <thead><tr><td></td><th scope="col">Eigener Chat (kein Schlüssel)</th><th scope="col">Gemini kostenlos</th><th scope="col">Kostenpflichtiger Schlüssel</th></tr></thead>
       <tbody>
         <tr><th scope="row">Frage mit Adresse, Auswahl, Seitentext</th><td>ja, bis ca. 12.000 Zeichen</td><td>ja, bis 30.000</td><td>ja, bis 150.000</td></tr>
-        <tr><th scope="row">Antwort in der Seitenleiste, Nachfragen</th><td>nein, im Chat-Tab</td><td>ja</td><td>ja</td></tr>
-        <tr><th scope="row">Screenshot mitschicken</th><td>nein</td><td>ja</td><td>ja (wenn das Modell Bilder sieht)</td></tr>
+        <tr><th scope="row">Antwort in Glimp, Nachfragen</th><td>nein, im Chat-Tab</td><td>ja</td><td>ja</td></tr>
+        <tr><th scope="row">Screenshot (Computer) oder Bild (Smartphone)</th><td>nein</td><td>ja</td><td>ja (wenn das Modell Bilder sieht)</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="klein">Alle vier Dienste erlauben Anfragen direkt aus dem Browser, also auch aus der Web-App (geprüft am 6. Dezember 2026).</p>
 
     <h2>Datenschutz</h2>
-    <p>Kein Tracking, kein eigener Server, Gespräche werden nicht gespeichert. Lies die <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">Datenschutzerklärung</a> und das <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">Konzept</a> (beide auf Niederländisch).</p>
+    <p>Kein Tracking, kein eigener Server, Gespräche werden nicht gespeichert. Lies die <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">Datenschutzerklärung</a> und das <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">Konzept</a> (beide auf Niederländisch). In der Web-App bleibt dein Schlüssel im Speicher des Browsers auf deinem eigenen Gerät.</p>
 
     <footer>Glimp ist ein Experiment von Brendan, gebaut von Claude.</footer>
   </div>
   <div class="taalblok" data-taal="fr" lang="fr" hidden>
-    <p>Glimp est un plugin (extension de navigateur) pour Chrome, Edge et Brave, avec un panneau latéral. Vous posez une question sur la page que vous regardez, et Glimp envoie (si vous le souhaitez) l’adresse, le texte sélectionné, le texte de la page ou une capture d’écran à l’IA de votre choix.</p>
-
-    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Télécharger Glimp <span class="versie">0.1.1</span> pour Chrome, Edge et Brave</a>
-    <p class="klein">Fichier&nbsp;: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Expérimental. Pour ordinateur&nbsp;: Windows, Mac, Linux, ChromeOS. Pas pour les téléphones. <a href="https://github.com/brennyc86/glimp">Code source sur GitHub</a>.</p>
+    <p>Glimp pose à votre propre IA (Gemini, Claude, OpenAI ou Grok) une question sur la page que vous regardez et, si vous le souhaitez, envoie l’adresse, le texte sélectionné, le texte de la page ou une image. Choisissez votre appareil :</p>
+    <nav class="apparaten" aria-label="Choisissez votre appareil">
+      <a class="apparaat" href="#computer-fr"><strong>Ordinateur</strong><span>Plugin pour Chrome, Edge et Brave (Windows, Mac, Linux, ChromeOS)</span></a>
+      <a class="apparaat" href="#iphone-fr"><strong>iPhone et iPad</strong><span>Application web avec le bouton Glimp pour Safari</span></a>
+      <a class="apparaat" href="#android-fr"><strong>Android</strong><span>Application web (un plugin Firefox suivra)</span></a>
+    </nav>
 
     <div class="kaarten">
       <div class="kaart"><h3>Vous choisissez l’IA</h3><p>Gemini (gratuit aussi), Claude, OpenAI ou Grok avec votre propre clé. Ou sans clé&nbsp;: Glimp ouvre votre propre chat avec la question déjà dedans.</p></div>
-      <div class="kaart"><h3>Votre clé reste à vous</h3><p>Glimp n’a pas de serveur. Votre clé reste sur votre ordinateur et ne va qu’au service que vous choisissez.</p></div>
+      <div class="kaart"><h3>Votre clé reste à vous</h3><p>Glimp n’a pas de serveur. Votre clé reste sur votre appareil et ne va qu’au service que vous choisissez.</p></div>
       <div class="kaart"><h3>Seulement après un clic</h3><p>Glimp ne lit rien en arrière-plan et n’envoie que ce que vous cochez. Vous voyez toujours ce qui a été envoyé.</p></div>
       <div class="kaart"><h3>Parle votre langue</h3><p>Glimp suit la langue de votre navigateur&nbsp;: néerlandais, anglais, allemand, français, espagnol ou italien.</p></div>
     </div>
 
-    <h2>Installation</h2>
+    <h2 id="computer-fr">Ordinateur : le plugin</h2>
+    <p>Glimp est un plugin (extension de navigateur) pour Chrome, Edge et Brave, avec un panneau latéral. Vous posez une question sur la page que vous regardez, et Glimp envoie (si vous le souhaitez) l’adresse, le texte sélectionné, le texte de la page ou une capture d’écran à l’IA de votre choix.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.2.0.zip" download>Télécharger Glimp <span class="versie">0.2.0</span> pour Chrome, Edge et Brave</a>
+    <p class="klein">Fichier : <code>glimp-plugin-chrome-edge-brave-0.2.0.zip</code>. Expérimental. Pour Windows, Mac, Linux et ChromeOS. <a href="https://github.com/brennyc86/glimp">Code source sur GitHub</a>.</p>
+    <h3>Installation</h3>
     <ol>
       <li>Téléchargez le fichier zip ci-dessus et décompressez-le. Laissez le dossier là où il est.</li>
       <li>Ouvrez <code>chrome://extensions</code> (Edge&nbsp;: <code>edge://extensions</code>, Brave&nbsp;: <code>brave://extensions</code>).</li>
@@ -230,6 +314,22 @@
       <li>Cliquez sur <strong>Charger l’extension non empaquetée</strong> et choisissez le dossier décompressé (celui qui contient <code>manifest.json</code>).</li>
       <li>Épinglez Glimp via la pièce de puzzle dans la barre d’outils. Cliquez sur le dirigeable ou appuyez sur <strong>Alt+Maj+G</strong>.</li>
     </ol>
+    <p class="let-op">Rien ne se passe quand vous cliquez sur le dirigeable, ou Glimp dit qu’un modèle n’existe pas ? Téléchargez cette dernière version, décompressez-la par-dessus l’ancien dossier et cliquez sur la flèche ronde de Glimp dans <code>chrome://extensions</code>. Glimp ne peut pas lire une page ? Cliquez sur le dirigeable pendant que la page est ouverte, ou donnez une fois à Glimp un accès permanent.</p>
+
+    <h2 id="iphone-fr">iPhone et iPad : application web et bouton Glimp</h2>
+    <p>Sur iPhone et iPad, Chrome, Edge et Firefox ne peuvent pas exécuter de plugins, et un plugin Safari ne passe que par l’App Store. D’où une application web : le même Glimp, sous forme de site. Un signet, le bouton Glimp, transmet à Glimp la page que vous regardez dans Safari.</p>
+    <a class="knop app" href="app/">Ouvrir l’application Glimp</a>
+    <ol>
+      <li>Ouvrez l’application Glimp dans Safari (bouton ci-dessus). Envie d’une icône ? Touchez l’icône de partage et choisissez <strong>Sur l’écran d’accueil</strong>.</li>
+      <li>Dans l’application, touchez la roue dentée et connectez votre IA, ou choisissez <em>Sans clé : ouvrir mon propre chat</em>.</li>
+      <li>Installez le bouton Glimp : ouvrez <a href="app/?hulp">les instructions dans l’application</a>, touchez <strong>Copier le bouton Glimp</strong> et suivez les étapes (créer un signet et remplacer son adresse).</li>
+      <li>Sur une page dans Safari : ouvrez vos signets et touchez <strong>Glimp</strong>. Glimp s’ouvre avec cette page ; posez votre question.</li>
+    </ol>
+    <p class="let-op">Contrairement à l’ordinateur, Glimp ne peut pas faire lui-même de capture d’écran sur l’iPhone ; faites-en une et choisissez-la dans Image. Certains sites bloquent le bouton Glimp ; copiez alors le lien ou le texte et collez-le dans Page. Safari et l’icône de l’écran d’accueil gardent leurs données séparément, et le bouton Glimp ouvre Glimp dans Safari : collez donc votre clé dans Safari.</p>
+
+    <h2 id="android-fr">Android : application web</h2>
+    <p>Chrome sur Android n’a pas de plugins. Utilisez l’application web : ouvrez-la dans Chrome et choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong> dans le menu (trois points). Pour ajouter une page : copiez le lien ou le texte et collez-le dans Page dans Glimp. Le bouton Glimp fonctionne généralement aussi dans Chrome sur Android : créez le signet comme sur l’iPhone et lancez-le en tapant Glimp dans la barre d’adresse. Un plugin pour Firefox sur Android viendra plus tard.</p>
+    <a class="knop app" href="app/">Ouvrir l’application Glimp</a>
 
     <h2>Connecter une clé Gemini gratuite</h2>
     <ol>
@@ -246,31 +346,38 @@
       <thead><tr><td></td><th scope="col">Mon chat (sans clé)</th><th scope="col">Gemini gratuit</th><th scope="col">Clé payante</th></tr></thead>
       <tbody>
         <tr><th scope="row">Question avec adresse, sélection, texte de la page</th><td>oui, jusqu’à ~12&#8239;000 caractères</td><td>oui, jusqu’à 30&#8239;000</td><td>oui, jusqu’à 150&#8239;000</td></tr>
-        <tr><th scope="row">Réponse dans le panneau latéral, questions de suivi</th><td>non, dans l’onglet du chat</td><td>oui</td><td>oui</td></tr>
-        <tr><th scope="row">Envoyer une capture d’écran</th><td>non</td><td>oui</td><td>oui (si le modèle voit les images)</td></tr>
+        <tr><th scope="row">Réponse dans Glimp, questions de suivi</th><td>non, dans l’onglet du chat</td><td>oui</td><td>oui</td></tr>
+        <tr><th scope="row">Capture d’écran (ordinateur) ou image (téléphone)</th><td>non</td><td>oui</td><td>oui (si le modèle voit les images)</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="klein">Les quatre services acceptent les requêtes directement depuis le navigateur, donc aussi depuis l’application web (vérifié le 6 décembre 2026).</p>
 
     <h2>Confidentialité</h2>
-    <p>Aucun pistage, aucun serveur à nous, les conversations ne sont pas conservées. Lisez la <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">politique de confidentialité</a> et la <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">conception</a> (en néerlandais).</p>
+    <p>Aucun pistage, aucun serveur à nous, les conversations ne sont pas conservées. Lisez la <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">politique de confidentialité</a> et la <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">conception</a> (en néerlandais). Dans l’application web, votre clé reste dans le stockage du navigateur sur votre propre appareil.</p>
 
     <footer>Glimp est une expérience de Brendan, réalisée par Claude.</footer>
   </div>
   <div class="taalblok" data-taal="es" lang="es" hidden>
-    <p>Glimp es un plugin (extensión de navegador) para Chrome, Edge y Brave con un panel lateral. Haces una pregunta sobre la página que estás viendo y Glimp envía (si tú quieres) la dirección, el texto seleccionado, el texto de la página o una captura de pantalla a la IA que elijas.</p>
-
-    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Descargar Glimp <span class="versie">0.1.1</span> para Chrome, Edge y Brave</a>
-    <p class="klein">Archivo: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experimental. Para ordenador: Windows, Mac, Linux, ChromeOS. No para móviles. <a href="https://github.com/brennyc86/glimp">Código fuente en GitHub</a>.</p>
+    <p>Glimp hace a tu propia IA (Gemini, Claude, OpenAI o Grok) una pregunta sobre la página que estás viendo y, si quieres, envía la dirección, el texto seleccionado, el texto de la página o una imagen. Elige tu dispositivo:</p>
+    <nav class="apparaten" aria-label="Elige tu dispositivo">
+      <a class="apparaat" href="#computer-es"><strong>Ordenador</strong><span>Plugin para Chrome, Edge y Brave (Windows, Mac, Linux, ChromeOS)</span></a>
+      <a class="apparaat" href="#iphone-es"><strong>iPhone y iPad</strong><span>Aplicación web con el botón de Glimp para Safari</span></a>
+      <a class="apparaat" href="#android-es"><strong>Android</strong><span>Aplicación web (un plugin de Firefox llegará más adelante)</span></a>
+    </nav>
 
     <div class="kaarten">
       <div class="kaart"><h3>Tú eliges la IA</h3><p>Gemini (también gratis), Claude, OpenAI o Grok con tu propia clave. O sin clave: Glimp abre tu propio chat con la pregunta ya escrita.</p></div>
-      <div class="kaart"><h3>Tu clave sigue siendo tuya</h3><p>Glimp no tiene servidor. Tu clave se queda en tu ordenador y solo va al servicio que elijas.</p></div>
+      <div class="kaart"><h3>Tu clave sigue siendo tuya</h3><p>Glimp no tiene servidor. Tu clave se queda en tu dispositivo y solo va al servicio que elijas.</p></div>
       <div class="kaart"><h3>Solo después de un clic</h3><p>Glimp no lee nada en segundo plano y solo envía lo que marques. Siempre ves lo que se ha enviado.</p></div>
       <div class="kaart"><h3>Habla tu idioma</h3><p>Glimp sigue el idioma de tu navegador: neerlandés, inglés, alemán, francés, español o italiano.</p></div>
     </div>
 
-    <h2>Instalación</h2>
+    <h2 id="computer-es">Ordenador: el plugin</h2>
+    <p>Glimp es un plugin (extensión de navegador) para Chrome, Edge y Brave con un panel lateral. Haces una pregunta sobre la página que estás viendo y Glimp envía (si tú quieres) la dirección, el texto seleccionado, el texto de la página o una captura de pantalla a la IA que elijas.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.2.0.zip" download>Descargar Glimp <span class="versie">0.2.0</span> para Chrome, Edge y Brave</a>
+    <p class="klein">Archivo: <code>glimp-plugin-chrome-edge-brave-0.2.0.zip</code>. Experimental. Para Windows, Mac, Linux y ChromeOS. <a href="https://github.com/brennyc86/glimp">Código fuente en GitHub</a>.</p>
+    <h3>Instalación</h3>
     <ol>
       <li>Descarga el archivo zip de arriba y descomprímelo. Deja la carpeta donde está.</li>
       <li>Abre <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
@@ -278,6 +385,22 @@
       <li>Haz clic en <strong>Cargar descomprimida</strong> y elige la carpeta descomprimida (la que contiene <code>manifest.json</code>).</li>
       <li>Fija Glimp con el icono de la pieza de puzle de la barra de herramientas. Haz clic en el dirigible o pulsa <strong>Alt+Mayús+G</strong>.</li>
     </ol>
+    <p class="let-op">¿No pasa nada al hacer clic en el dirigible, o Glimp dice que un modelo no existe? Descarga esta última versión, descomprímela sobre la carpeta antigua y haz clic en la flecha redonda de Glimp en <code>chrome://extensions</code>. ¿Glimp no puede leer una página? Haz clic en el dirigible con esa página abierta, o dale a Glimp acceso permanente una vez.</p>
+
+    <h2 id="iphone-es">iPhone y iPad: aplicación web y botón de Glimp</h2>
+    <p>En iPhone y iPad, Chrome, Edge y Firefox no pueden ejecutar plugins, y un plugin de Safari solo puede llegar por la App Store. Por eso hay una aplicación web: el mismo Glimp, como sitio web. Un marcador, el botón de Glimp, pasa a Glimp la página que estás viendo en Safari.</p>
+    <a class="knop app" href="app/">Abrir la aplicación Glimp</a>
+    <ol>
+      <li>Abre la aplicación Glimp en Safari (botón de arriba). ¿Quieres un icono? Toca el icono de compartir y elige <strong>Añadir a pantalla de inicio</strong>.</li>
+      <li>En la aplicación, toca la rueda dentada y conecta tu IA, o elige <em>Sin clave: abrir mi propio chat</em>.</li>
+      <li>Instala el botón de Glimp: abre <a href="app/?hulp">las instrucciones en la aplicación</a>, toca <strong>Copiar el botón de Glimp</strong> y sigue los pasos (crear un marcador y cambiar su dirección).</li>
+      <li>En una página de Safari: abre tus marcadores y toca <strong>Glimp</strong>. Glimp se abre con esa página; haz tu pregunta.</li>
+    </ol>
+    <p class="let-op">A diferencia del ordenador, en el iPhone Glimp no puede hacer capturas de pantalla por sí solo; haz una tú y elígela en Imagen. Algunos sitios bloquean el botón de Glimp; en ese caso copia el enlace o el texto y pégalo en Página. Safari y el icono de la pantalla de inicio guardan sus datos por separado, y el botón de Glimp abre Glimp en Safari: así que pega tu clave en Safari.</p>
+
+    <h2 id="android-es">Android: aplicación web</h2>
+    <p>Chrome en Android no tiene plugins. Usa la aplicación web: ábrela en Chrome y elige <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong> en el menú (tres puntos). Para añadir una página: copia el enlace o el texto y pégalo en Página en Glimp. El botón de Glimp suele funcionar también en Chrome para Android: crea el marcador como en el iPhone y ábrelo escribiendo Glimp en la barra de direcciones. Un plugin para Firefox en Android llegará más adelante.</p>
+    <a class="knop app" href="app/">Abrir la aplicación Glimp</a>
 
     <h2>Conectar una clave gratuita de Gemini</h2>
     <ol>
@@ -294,31 +417,38 @@
       <thead><tr><td></td><th scope="col">Chat propio (sin clave)</th><th scope="col">Gemini gratis</th><th scope="col">Clave de pago</th></tr></thead>
       <tbody>
         <tr><th scope="row">Pregunta con dirección, selección, texto de la página</th><td>sí, hasta ~12.000 caracteres</td><td>sí, hasta 30.000</td><td>sí, hasta 150.000</td></tr>
-        <tr><th scope="row">Respuesta en el panel lateral, preguntas de seguimiento</th><td>no, en la pestaña del chat</td><td>sí</td><td>sí</td></tr>
-        <tr><th scope="row">Enviar una captura de pantalla</th><td>no</td><td>sí</td><td>sí (si el modelo ve imágenes)</td></tr>
+        <tr><th scope="row">Respuesta en Glimp, preguntas de seguimiento</th><td>no, en la pestaña del chat</td><td>sí</td><td>sí</td></tr>
+        <tr><th scope="row">Captura de pantalla (ordenador) o imagen (móvil)</th><td>no</td><td>sí</td><td>sí (si el modelo ve imágenes)</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="klein">Los cuatro servicios aceptan solicitudes directamente desde el navegador, así que también desde la aplicación web (comprobado el 6 de diciembre de 2026).</p>
 
     <h2>Privacidad</h2>
-    <p>Sin rastreo, sin servidor propio, las conversaciones no se guardan. Lee la <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">política de privacidad</a> y el <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">diseño</a> (en neerlandés).</p>
+    <p>Sin rastreo, sin servidor propio, las conversaciones no se guardan. Lee la <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">política de privacidad</a> y el <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">diseño</a> (en neerlandés). En la aplicación web, tu clave se queda en el almacenamiento del navegador en tu propio dispositivo.</p>
 
     <footer>Glimp es un experimento de Brendan, creado por Claude.</footer>
   </div>
   <div class="taalblok" data-taal="it" lang="it" hidden>
-    <p>Glimp è un plugin (estensione del browser) per Chrome, Edge e Brave con un pannello laterale. Fai una domanda sulla pagina che stai guardando e Glimp invia (se lo vuoi) l’indirizzo, il testo selezionato, il testo della pagina o uno screenshot all’IA che scegli tu.</p>
-
-    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Scarica Glimp <span class="versie">0.1.1</span> per Chrome, Edge e Brave</a>
-    <p class="klein">File: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Sperimentale. Per computer: Windows, Mac, Linux, ChromeOS. Non per smartphone. <a href="https://github.com/brennyc86/glimp">Codice sorgente su GitHub</a>.</p>
+    <p>Glimp fa alla tua IA (Gemini, Claude, OpenAI o Grok) una domanda sulla pagina che stai guardando e, se vuoi, invia anche l’indirizzo, il testo selezionato, il testo della pagina o un’immagine. Scegli il tuo dispositivo:</p>
+    <nav class="apparaten" aria-label="Scegli il tuo dispositivo">
+      <a class="apparaat" href="#computer-it"><strong>Computer</strong><span>Plugin per Chrome, Edge e Brave (Windows, Mac, Linux, ChromeOS)</span></a>
+      <a class="apparaat" href="#iphone-it"><strong>iPhone e iPad</strong><span>Web app con il pulsante Glimp per Safari</span></a>
+      <a class="apparaat" href="#android-it"><strong>Android</strong><span>Web app (un plugin per Firefox arriverà più avanti)</span></a>
+    </nav>
 
     <div class="kaarten">
       <div class="kaart"><h3>Scegli tu l’IA</h3><p>Gemini (anche gratis), Claude, OpenAI o Grok con la tua chiave. Oppure senza chiave: Glimp apre la tua chat con la domanda già dentro.</p></div>
-      <div class="kaart"><h3>La tua chiave resta tua</h3><p>Glimp non ha un server. La tua chiave resta sul tuo computer e va solo al servizio che scegli.</p></div>
+      <div class="kaart"><h3>La tua chiave resta tua</h3><p>Glimp non ha un server. La tua chiave resta sul tuo dispositivo e va solo al servizio che scegli.</p></div>
       <div class="kaart"><h3>Solo dopo un clic</h3><p>Glimp non legge nulla in background e invia solo ciò che spunti. Vedi sempre cosa è stato inviato.</p></div>
       <div class="kaart"><h3>Parla la tua lingua</h3><p>Glimp segue la lingua del tuo browser: olandese, inglese, tedesco, francese, spagnolo o italiano.</p></div>
     </div>
 
-    <h2>Installazione</h2>
+    <h2 id="computer-it">Computer: il plugin</h2>
+    <p>Glimp è un plugin (estensione del browser) per Chrome, Edge e Brave con un pannello laterale. Fai una domanda sulla pagina che stai guardando e Glimp invia (se lo vuoi) l’indirizzo, il testo selezionato, il testo della pagina o uno screenshot all’IA che scegli tu.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.2.0.zip" download>Scarica Glimp <span class="versie">0.2.0</span> per Chrome, Edge e Brave</a>
+    <p class="klein">File: <code>glimp-plugin-chrome-edge-brave-0.2.0.zip</code>. Sperimentale. Per Windows, Mac, Linux e ChromeOS. <a href="https://github.com/brennyc86/glimp">Codice sorgente su GitHub</a>.</p>
+    <h3>Installazione</h3>
     <ol>
       <li>Scarica il file zip qui sopra ed estrailo. Lascia la cartella dove si trova.</li>
       <li>Apri <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
@@ -326,6 +456,22 @@
       <li>Fai clic su <strong>Carica estensione non pacchettizzata</strong> e scegli la cartella estratta (quella che contiene <code>manifest.json</code>).</li>
       <li>Fissa Glimp tramite l’icona del puzzle nella barra degli strumenti. Fai clic sul dirigibile o premi <strong>Alt+Maiusc+G</strong>.</li>
     </ol>
+    <p class="let-op">Non succede nulla quando fai clic sul dirigibile, oppure Glimp dice che un modello non esiste? Scarica quest’ultima versione, estraila sopra la vecchia cartella e fai clic sulla freccia circolare di Glimp in <code>chrome://extensions</code>. Glimp non può leggere una pagina? Fai clic sul dirigibile mentre la pagina è aperta, oppure dai a Glimp l’accesso permanente una volta.</p>
+
+    <h2 id="iphone-it">iPhone e iPad: web app e pulsante Glimp</h2>
+    <p>Su iPhone e iPad, Chrome, Edge e Firefox non possono eseguire plugin, e un plugin per Safari può arrivare solo dall’App Store. Per questo c’è una web app: lo stesso Glimp, come sito. Un segnalibro, il pulsante Glimp, passa a Glimp la pagina che stai guardando in Safari.</p>
+    <a class="knop app" href="app/">Apri l’app Glimp</a>
+    <ol>
+      <li>Apri l’app Glimp in Safari (pulsante qui sopra). Vuoi un’icona? Tocca l’icona di condivisione e scegli <strong>Aggiungi alla schermata Home</strong>.</li>
+      <li>Nell’app tocca l’ingranaggio e collega la tua IA, oppure scegli <em>Senza chiave: apri la mia chat</em>.</li>
+      <li>Installa il pulsante Glimp: apri <a href="app/?hulp">le istruzioni nell’app</a>, tocca <strong>Copia il pulsante Glimp</strong> e segui i passi (creare un segnalibro e sostituirne l’indirizzo).</li>
+      <li>Su una pagina in Safari: apri i segnalibri e tocca <strong>Glimp</strong>. Glimp si apre con quella pagina; fai la tua domanda.</li>
+    </ol>
+    <p class="let-op">A differenza del computer, sull’iPhone Glimp non può fare da solo uno screenshot; fallo tu e sceglilo in Immagine. Alcuni siti bloccano il pulsante Glimp; in quel caso copia il link o il testo e incollalo in Pagina. Safari e l’icona nella schermata Home conservano i dati separatamente, e il pulsante Glimp apre Glimp in Safari: quindi incolla la chiave in Safari.</p>
+
+    <h2 id="android-it">Android: web app</h2>
+    <p>Chrome su Android non ha plugin. Usa la web app: aprila in Chrome e scegli <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong> nel menu (tre puntini). Per aggiungere una pagina: copia il link o il testo e incollalo in Pagina in Glimp. Il pulsante Glimp di solito funziona anche in Chrome su Android: crea il segnalibro come sull’iPhone e avvialo scrivendo Glimp nella barra degli indirizzi. Un plugin per Firefox su Android arriverà più avanti.</p>
+    <a class="knop app" href="app/">Apri l’app Glimp</a>
 
     <h2>Collegare una chiave Gemini gratuita</h2>
     <ol>
@@ -342,14 +488,15 @@
       <thead><tr><td></td><th scope="col">La mia chat (senza chiave)</th><th scope="col">Gemini gratis</th><th scope="col">Chiave a pagamento</th></tr></thead>
       <tbody>
         <tr><th scope="row">Domanda con indirizzo, selezione, testo della pagina</th><td>sì, fino a ~12.000 caratteri</td><td>sì, fino a 30.000</td><td>sì, fino a 150.000</td></tr>
-        <tr><th scope="row">Risposta nel pannello laterale, domande successive</th><td>no, nella scheda della chat</td><td>sì</td><td>sì</td></tr>
-        <tr><th scope="row">Inviare uno screenshot</th><td>no</td><td>sì</td><td>sì (se il modello vede le immagini)</td></tr>
+        <tr><th scope="row">Risposta in Glimp, domande successive</th><td>no, nella scheda della chat</td><td>sì</td><td>sì</td></tr>
+        <tr><th scope="row">Screenshot (computer) o immagine (telefono)</th><td>no</td><td>sì</td><td>sì (se il modello vede le immagini)</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="klein">Tutti e quattro i servizi accettano richieste direttamente dal browser, quindi anche dalla web app (verificato il 6 dicembre 2026).</p>
 
     <h2>Privacy</h2>
-    <p>Nessun tracciamento, nessun server nostro, le conversazioni non vengono salvate. Leggi l’<a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">informativa sulla privacy</a> e il <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">progetto</a> (in olandese).</p>
+    <p>Nessun tracciamento, nessun server nostro, le conversazioni non vengono salvate. Leggi l’<a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">informativa sulla privacy</a> e il <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">progetto</a> (in olandese). Nella web app la tua chiave resta nella memoria del browser sul tuo dispositivo.</p>
 
     <footer>Glimp è un esperimento di Brendan, realizzato da Claude.</footer>
   </div>
@@ -357,7 +504,7 @@
 <script>
   // Taalkeuze: ?taal=xx, anders de vorige keuze (localStorage), anders de taal van de browser, anders Nederlands.
   (function () {
-    var META = {"nl": {"lang": "nl", "titel": "Glimp: vraag je eigen AI naar wat je bekijkt", "omschrijving": "Glimp is een browserplugin voor Chrome, Edge en Brave: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt.", "logo": "Glimp-logo: een zeppelin die van bovenaf meekijkt", "nav": "Taal kiezen"}, "en": {"lang": "en-GB", "titel": "Glimp: ask your own AI about what you are looking at", "omschrijving": "Glimp is a browser plugin for Chrome, Edge and Brave: ask your own AI (Gemini, Claude, OpenAI, Grok) about the page you are looking at.", "logo": "Glimp logo: an airship looking down from above", "nav": "Choose language"}, "de": {"lang": "de", "titel": "Glimp: Frag deine eigene KI nach dem, was du dir ansiehst", "omschrijving": "Glimp ist ein Browser-Plugin für Chrome, Edge und Brave: Stell deiner eigenen KI (Gemini, Claude, OpenAI, Grok) eine Frage zu der Seite, die du dir ansiehst.", "logo": "Glimp-Logo: ein Zeppelin, der von oben zuschaut", "nav": "Sprache wählen"}, "fr": {"lang": "fr", "titel": "Glimp : interrogez votre propre IA sur ce que vous regardez", "omschrijving": "Glimp est un plugin de navigateur pour Chrome, Edge et Brave : posez une question à votre propre IA (Gemini, Claude, OpenAI, Grok) sur la page que vous regardez.", "logo": "Logo de Glimp : un dirigeable qui observe d’en haut", "nav": "Choisir la langue"}, "es": {"lang": "es", "titel": "Glimp: pregunta a tu propia IA sobre lo que estás viendo", "omschrijving": "Glimp es un plugin de navegador para Chrome, Edge y Brave: pregunta a tu propia IA (Gemini, Claude, OpenAI, Grok) sobre la página que estás viendo.", "logo": "Logotipo de Glimp: un dirigible que mira desde arriba", "nav": "Elegir idioma"}, "it": {"lang": "it", "titel": "Glimp: fai domande alla tua IA su ciò che stai guardando", "omschrijving": "Glimp è un plugin per Chrome, Edge e Brave: fai domande alla tua IA (Gemini, Claude, OpenAI, Grok) sulla pagina che stai guardando.", "logo": "Logo di Glimp: un dirigibile che osserva dall’alto", "nav": "Scegli la lingua"}};
+    var META = {"nl": {"lang": "nl", "titel": "Glimp: vraag je eigen AI naar wat je bekijkt", "omschrijving": "Glimp: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt. Plugin voor Chrome, Edge en Brave; web-app voor iPhone, iPad en Android.", "logo": "Glimp-logo: een zeppelin die van bovenaf meekijkt", "nav": "Taal kiezen"}, "en": {"lang": "en-GB", "titel": "Glimp: ask your own AI about what you are looking at", "omschrijving": "Glimp: ask your own AI (Gemini, Claude, OpenAI, Grok) about the page you are looking at. Plugin for Chrome, Edge and Brave; web app for iPhone, iPad and Android.", "logo": "Glimp logo: an airship looking down from above", "nav": "Choose language"}, "de": {"lang": "de", "titel": "Glimp: Frag deine eigene KI nach dem, was du dir ansiehst", "omschrijving": "Glimp: Stell deiner eigenen KI (Gemini, Claude, OpenAI, Grok) eine Frage zu der Seite, die du dir ansiehst. Plugin für Chrome, Edge und Brave; Web-App für iPhone, iPad und Android.", "logo": "Glimp-Logo: ein Zeppelin, der von oben zuschaut", "nav": "Sprache wählen"}, "fr": {"lang": "fr", "titel": "Glimp : interrogez votre propre IA sur ce que vous regardez", "omschrijving": "Glimp : posez une question à votre propre IA (Gemini, Claude, OpenAI, Grok) sur la page que vous regardez. Plugin pour Chrome, Edge et Brave ; application web pour iPhone, iPad et Android.", "logo": "Logo de Glimp : un dirigeable qui observe d’en haut", "nav": "Choisir la langue"}, "es": {"lang": "es", "titel": "Glimp: pregunta a tu propia IA sobre lo que estás viendo", "omschrijving": "Glimp: pregunta a tu propia IA (Gemini, Claude, OpenAI, Grok) sobre la página que estás viendo. Plugin para Chrome, Edge y Brave; aplicación web para iPhone, iPad y Android.", "logo": "Logotipo de Glimp: un dirigible que mira desde arriba", "nav": "Elegir idioma"}, "it": {"lang": "it", "titel": "Glimp: fai domande alla tua IA su ciò che stai guardando", "omschrijving": "Glimp: fai domande alla tua IA (Gemini, Claude, OpenAI, Grok) sulla pagina che stai guardando. Plugin per Chrome, Edge e Brave; web app per iPhone, iPad e Android.", "logo": "Logo di Glimp: un dirigibile che osserva dall’alto", "nav": "Scegli la lingua"}};
     var TALEN = Object.keys(META);
     function kies(taal, bewaar) {
       var m = META[taal];

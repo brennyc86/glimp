@@ -1,0 +1,194 @@
+{
+  "appGeenPagina": {
+    "message": "Ancora nessuna pagina"
+  },
+  "appPaginaKnop": {
+    "message": "Pagina"
+  },
+  "appPaginaKop": {
+    "message": "Di cosa parla la tua domanda?"
+  },
+  "appPaginaUitleg": {
+    "message": "Glimp non può leggere da solo le altre schede. Tocca il tuo segnalibro Glimp in Safari e la pagina comparirà qui. Oppure incolla qui sotto un link o un testo."
+  },
+  "appAdresLabel": {
+    "message": "Indirizzo (link)"
+  },
+  "appTekstPlaatshouder": {
+    "message": "Incolla qui il testo"
+  },
+  "appKlaar": {
+    "message": "Fatto"
+  },
+  "appPlakKlembord": {
+    "message": "Incolla dagli appunti"
+  },
+  "appWis": {
+    "message": "Cancella"
+  },
+  "appKnopInstalleren": {
+    "message": "Installa il pulsante Glimp per Safari"
+  },
+  "appWelkomKop": {
+    "message": "Chiedi qualcosa su una pagina"
+  },
+  "appWelkomPagina": {
+    "message": "Così la pagina arriva qui: tocca il tuo $1 in Safari, oppure incolla un link o un testo con $2."
+  },
+  "appGlimpKnop": {
+    "message": "pulsante Glimp"
+  },
+  "appHulpKop": {
+    "message": "Pulsante Glimp per Safari"
+  },
+  "appHulpUitleg": {
+    "message": "Un segnalibro che invia a Glimp la pagina che stai guardando: indirizzo, titolo, testo selezionato e testo della pagina. Passa nella parte dopo il # nell’indirizzo di Glimp; un browser non invia mai quella parte a un server."
+  },
+  "appStap1": {
+    "message": "Copia il pulsante Glimp:"
+  },
+  "appKopieerKnop": {
+    "message": "Copia il pulsante Glimp"
+  },
+  "appStap2": {
+    "message": "In Safari, crea un segnalibro per una pagina qualsiasi, per esempio questa: tocca l’icona di condivisione (quadrato con freccia verso l’alto, a volte prima tramite •••) e scegli Aggiungi segnalibro. Chiamalo Glimp e salva."
+  },
+  "appStap3": {
+    "message": "Apri i segnalibri (icona del libro), tocca Modifica e poi il segnalibro Glimp."
+  },
+  "appStap4": {
+    "message": "Cancella l’indirizzo, tieni premuto nel campo vuoto, scegli Incolla e tocca Fine."
+  },
+  "appStap5": {
+    "message": "Fatto. Su una pagina su cui vuoi fare una domanda: apri i segnalibri e tocca Glimp. Più veloce: scrivi Glimp nella barra degli indirizzi e tocca il segnalibro."
+  },
+  "appCodeZelf": {
+    "message": "La copia non funziona? Seleziona tu il codice"
+  },
+  "appCodeLabel": {
+    "message": "Codice del pulsante Glimp"
+  },
+  "appComputer": {
+    "message": "Su un computer: trascina questo pulsante nella barra dei preferiti:"
+  },
+  "appLetOp1": {
+    "message": "Alcuni siti bloccano i pulsanti dei segnalibri. In quel caso copia il link o il testo e incollalo in Pagina."
+  },
+  "appLetOp2": {
+    "message": "Il pulsante Glimp apre Glimp in Safari. Safari e un’icona di Glimp nella schermata Home conservano i dati separatamente: incolla la chiave nel posto che usi."
+  },
+  "appLetOp3": {
+    "message": "Safari può cancellare i dati di un sito se non lo usi per una settimana. Se la chiave è sparita, incollala di nuovo."
+  },
+  "appBeginschermKop": {
+    "message": "Glimp nella schermata Home"
+  },
+  "appBeginscherm": {
+    "message": "iPhone e iPad: tocca l’icona di condivisione in Safari e scegli Aggiungi alla schermata Home. Android: menu (tre puntini), poi Installa app o Aggiungi a schermata Home."
+  },
+  "appMeeBeeld": {
+    "message": "Immagine"
+  },
+  "appKiesBeeld": {
+    "message": "Scegli immagine"
+  },
+  "appGekozenBeeld": {
+    "message": "Immagine scelta"
+  },
+  "appBeeldWeg": {
+    "message": "Togli immagine"
+  },
+  "appTaal": {
+    "message": "Lingua"
+  },
+  "appPrivacy1": {
+    "message": "La tua chiave resta nella memoria di questo browser su questo dispositivo e va solo al servizio che scegli."
+  },
+  "appPrivacy2": {
+    "message": "Glimp riceve una pagina solo se tocchi il pulsante Glimp o incolli tu qualcosa, e invia solo ciò che spunti quando tocchi Chiedi."
+  },
+  "appPrivacy4": {
+    "message": "La pagina che aggiungi resta solo in questa scheda finché è aperta; la conversazione non viene salvata."
+  },
+  "appPrivacy5": {
+    "message": "In tutta onestà: questa web app si trova su brennyc86.github.io. Altre app a quell’indirizzo potrebbero leggere la stessa memoria. Su un dispositivo condiviso usa piuttosto Elimina chiave."
+  },
+  "appUitlegpagina": {
+    "message": "Guida, plugin per computer e download"
+  },
+  "appVanKnop": {
+    "message": "Dal pulsante Glimp"
+  },
+  "appBeeldFout": {
+    "message": "Glimp non è riuscito ad aprire questa immagine. Prova con uno screenshot o un file JPEG o PNG."
+  },
+  "appKiesEerst": {
+    "message": "Prima scegli un’immagine"
+  },
+  "appNogGeenPagina": {
+    "message": "Non è stata ancora aggiunta nessuna pagina."
+  },
+  "appGekopieerdKnop": {
+    "message": "Copiato. Continua con il passo 2."
+  },
+  "appSleepMij": {
+    "message": "Trascina questo pulsante nella barra dei preferiti (qui il clic non fa nulla)."
+  },
+  "appPlakZelf": {
+    "message": "Glimp non ha potuto leggere gli appunti. Tieni premuto nella casella di testo e scegli Incolla."
+  },
+  "toegangUitleg": {
+    "message": "Aggiungi una pagina, oppure tocca di nuovo Chiedi per fare la domanda senza pagina."
+  },
+  "welkomSleutel": {
+    "message": "Preferisci la risposta qui? $1 (con Gemini è gratis)."
+  },
+  "kanInPaneel": {
+    "message": "Risposta direttamente qui in Glimp"
+  },
+  "kanBeeld": {
+    "message": "Invia un’immagine (per esempio uno screenshot dalle tue foto)"
+  },
+  "kanGeenBeeld": {
+    "message": "Nessuna immagine"
+  },
+  "kanGeenBeeldModel": {
+    "message": "Nessuna immagine (questo modello non può vedere le immagini)"
+  },
+  "ctxBeeld": {
+    "message": "(È allegata un’immagine, per esempio uno screenshot di ciò che vedo.)"
+  },
+  "samenBeeld": {
+    "message": "immagine"
+  },
+  "welkomApi": {
+    "message": "$1 (risposta qui in Glimp)"
+  },
+  "gekoppeld": {
+    "message": "Collegato: $1 ($2). Ora le risposte compaiono qui in Glimp."
+  },
+  "chatKlembord": {
+    "message": "Ho aperto $1. La tua domanda con la pagina è negli appunti: tocca il campo di testo e scegli Incolla (computer: Ctrl+V o Cmd+V)."
+  },
+  "kanKlembord": {
+    "message": "La domanda è negli appunti: incollala tu"
+  },
+  "kanEigenTabblad": {
+    "message": "Risposta nel tuo $1 (nuova scheda o l’app)"
+  },
+  "beeldUitleg": {
+    "message": "Immagine: $1"
+  },
+  "beeldTitel": {
+    "message": "Un’immagine dalle tue foto o dai tuoi file, per esempio uno screenshot"
+  },
+  "beeldenJa": {
+    "message": "Sì, le immagini possono essere inviate"
+  },
+  "meegestuurdBeeld": {
+    "message": "Immagine inviata"
+  },
+  "nietBereikt": {
+    "message": "Impossibile raggiungere $1 ($2). Controlla la connessione a internet e riprova."
+  }
+}

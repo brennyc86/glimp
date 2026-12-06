@@ -478,5 +478,20 @@
   },
   "meldingVan": {
     "message": "Melding van $1: $2"
+  },
+  "modelVervangen": {
+    "message": "Model $1 bestaat niet (meer) bij $2. Glimp gebruikt nu $3 (aan te passen in de instellingen)."
+  },
+  "modelAangepast": {
+    "message": "Het model $1 kent deze dienst niet; Glimp heeft $2 ingevuld."
+  },
+  "chatNietGeopend": {
+    "message": "De browser hield het openen van $1 tegen. Open de chat met de knop hieronder."
+  },
+  "openChat": {
+    "message": "Open $1"
+  },
+  "opslaanMislukt": {
+    "message": "Opslaan lukte niet: de browser staat geen opslag toe (bijvoorbeeld bij privé surfen)."
   }
 }

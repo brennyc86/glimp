@@ -1,0 +1,194 @@
+{
+  "appGeenPagina": {
+    "message": "Nog geen pagina meegegeven"
+  },
+  "appPaginaKnop": {
+    "message": "Pagina"
+  },
+  "appPaginaKop": {
+    "message": "Waar gaat je vraag over?"
+  },
+  "appPaginaUitleg": {
+    "message": "Glimp kan zelf geen andere tabbladen lezen. Tik in Safari op je Glimp-bladwijzer: dan staat de pagina hier vanzelf. Of plak hieronder een link of tekst."
+  },
+  "appAdresLabel": {
+    "message": "Adres (link)"
+  },
+  "appTekstPlaatshouder": {
+    "message": "Plak hier de tekst"
+  },
+  "appKlaar": {
+    "message": "Klaar"
+  },
+  "appPlakKlembord": {
+    "message": "Plak van klembord"
+  },
+  "appWis": {
+    "message": "Wissen"
+  },
+  "appKnopInstalleren": {
+    "message": "Glimp-knop voor Safari installeren"
+  },
+  "appWelkomKop": {
+    "message": "Vraag iets over een pagina"
+  },
+  "appWelkomPagina": {
+    "message": "Zo komt de pagina hier: tik in Safari op je $1, of plak een link of tekst via $2."
+  },
+  "appGlimpKnop": {
+    "message": "Glimp-knop"
+  },
+  "appHulpKop": {
+    "message": "Glimp-knop voor Safari"
+  },
+  "appHulpUitleg": {
+    "message": "Een bladwijzer die de pagina die je bekijkt naar Glimp stuurt: adres, titel, geselecteerde tekst en de tekst van de pagina. Dat gaat via het stuk achter de # in het adres van Glimp; dat deel stuurt een browser nooit naar een server."
+  },
+  "appStap1": {
+    "message": "Kopieer de Glimp-knop:"
+  },
+  "appKopieerKnop": {
+    "message": "Kopieer de Glimp-knop"
+  },
+  "appStap2": {
+    "message": "Maak in Safari een bladwijzer van een willekeurige pagina, bijvoorbeeld deze: tik op het deelsymbool (vierkant met pijl omhoog, soms eerst via •••) en kies Voeg bladwijzer toe. Noem hem Glimp en bewaar."
+  },
+  "appStap3": {
+    "message": "Open je bladwijzers (boeksymbool), tik op Wijzig en dan op de bladwijzer Glimp."
+  },
+  "appStap4": {
+    "message": "Wis het adres, houd je vinger in het lege veld, kies Plak en tik op Gereed."
+  },
+  "appStap5": {
+    "message": "Klaar. Op een pagina waar je iets over wilt vragen: open je bladwijzers en tik op Glimp. Sneller: typ Glimp in de adresbalk en tik op de bladwijzer."
+  },
+  "appCodeZelf": {
+    "message": "Kopiëren lukt niet? Selecteer de code zelf"
+  },
+  "appCodeLabel": {
+    "message": "Code van de Glimp-knop"
+  },
+  "appComputer": {
+    "message": "Op een computer: sleep deze knop naar je bladwijzerbalk:"
+  },
+  "appLetOp1": {
+    "message": "Sommige sites blokkeren bladwijzerknoppen. Kopieer dan de link of tekst en plak hem bij Pagina."
+  },
+  "appLetOp2": {
+    "message": "De Glimp-knop opent Glimp in Safari. Safari en een Glimp-icoon op je beginscherm bewaren hun gegevens apart: plak je sleutel op de plek die je gebruikt."
+  },
+  "appLetOp3": {
+    "message": "Safari kan gegevens van een site wissen als je die een week niet gebruikt. Is je sleutel weg, plak hem dan opnieuw."
+  },
+  "appBeginschermKop": {
+    "message": "Glimp op je beginscherm"
+  },
+  "appBeginscherm": {
+    "message": "iPhone en iPad: tik in Safari op het deelsymbool en kies Zet op beginscherm. Android: menu (drie puntjes) en dan App installeren of Toevoegen aan startscherm."
+  },
+  "appMeeBeeld": {
+    "message": "Afbeelding"
+  },
+  "appKiesBeeld": {
+    "message": "Afbeelding kiezen"
+  },
+  "appGekozenBeeld": {
+    "message": "Gekozen afbeelding"
+  },
+  "appBeeldWeg": {
+    "message": "Afbeelding weghalen"
+  },
+  "appTaal": {
+    "message": "Taal"
+  },
+  "appPrivacy1": {
+    "message": "Je sleutel blijft in de opslag van deze browser op dit apparaat en gaat alleen naar de dienst die je kiest."
+  },
+  "appPrivacy2": {
+    "message": "Glimp krijgt een pagina alleen als jij op de Glimp-knop tikt of zelf iets plakt, en stuurt alleen wat je aanvinkt als jij op Vraag tikt."
+  },
+  "appPrivacy4": {
+    "message": "De pagina die je meegeeft blijft alleen in dit tabblad zolang het openstaat; het gesprek wordt niet bewaard."
+  },
+  "appPrivacy5": {
+    "message": "Eerlijk: deze web-app staat op brennyc86.github.io. Andere apps op dat adres zouden dezelfde opslag kunnen lezen. Gebruik op een gedeeld toestel liever Sleutel wissen."
+  },
+  "appUitlegpagina": {
+    "message": "Uitleg, plugin voor de computer en downloads"
+  },
+  "appVanKnop": {
+    "message": "Van de Glimp-knop"
+  },
+  "appBeeldFout": {
+    "message": "Glimp kon deze afbeelding niet openen. Probeer een schermafbeelding of een JPEG- of PNG-bestand."
+  },
+  "appKiesEerst": {
+    "message": "Kies eerst een afbeelding"
+  },
+  "appNogGeenPagina": {
+    "message": "Er is nog geen pagina meegegeven."
+  },
+  "appGekopieerdKnop": {
+    "message": "Gekopieerd. Ga verder met stap 2."
+  },
+  "appSleepMij": {
+    "message": "Sleep deze knop naar je bladwijzerbalk (klikken doet hier niets)."
+  },
+  "appPlakZelf": {
+    "message": "Glimp mocht je klembord niet lezen. Houd je vinger in het tekstvak en kies Plak."
+  },
+  "toegangUitleg": {
+    "message": "Geef een pagina mee, of tik nog een keer op Vraag om je vraag zonder pagina te stellen."
+  },
+  "welkomSleutel": {
+    "message": "Liever het antwoord hier? $1 (Gemini kan gratis)."
+  },
+  "kanInPaneel": {
+    "message": "Antwoord direct hier in Glimp"
+  },
+  "kanBeeld": {
+    "message": "Afbeelding meesturen (bijvoorbeeld een schermafbeelding uit je foto’s)"
+  },
+  "kanGeenBeeld": {
+    "message": "Geen afbeelding"
+  },
+  "kanGeenBeeldModel": {
+    "message": "Geen afbeelding (dit model kan geen beelden bekijken)"
+  },
+  "ctxBeeld": {
+    "message": "(Er is een afbeelding bijgevoegd, bijvoorbeeld een schermafbeelding van wat ik zie.)"
+  },
+  "samenBeeld": {
+    "message": "afbeelding"
+  },
+  "welkomApi": {
+    "message": "$1 (antwoord hier in Glimp)"
+  },
+  "gekoppeld": {
+    "message": "Gekoppeld: $1 ($2). Antwoorden komen nu hier in Glimp."
+  },
+  "chatKlembord": {
+    "message": "Ik heb $1 geopend. Je vraag met de pagina staat op je klembord: tik in het invoerveld en kies Plak (computer: Ctrl+V of Cmd+V)."
+  },
+  "kanKlembord": {
+    "message": "Vraag staat op je klembord: zelf plakken"
+  },
+  "kanEigenTabblad": {
+    "message": "Antwoord in je eigen $1 (nieuw tabblad of de app)"
+  },
+  "beeldUitleg": {
+    "message": "Afbeelding: $1"
+  },
+  "beeldTitel": {
+    "message": "Een afbeelding uit je foto’s of bestanden, bijvoorbeeld een schermafbeelding"
+  },
+  "beeldenJa": {
+    "message": "Ja, afbeeldingen meesturen mag"
+  },
+  "meegestuurdBeeld": {
+    "message": "Meegestuurde afbeelding"
+  },
+  "nietBereikt": {
+    "message": "Kon $1 niet bereiken ($2). Controleer je internetverbinding en probeer het opnieuw."
+  }
+}

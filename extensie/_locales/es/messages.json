@@ -478,5 +478,20 @@
   },
   "meldingVan": {
     "message": "Mensaje de $1: $2"
+  },
+  "modelVervangen": {
+    "message": "El modelo $1 ya no existe en $2. Glimp usa ahora $3 (puedes cambiarlo en los ajustes)."
+  },
+  "modelAangepast": {
+    "message": "Este servicio no conoce el modelo $1; Glimp ha puesto $2."
+  },
+  "chatNietGeopend": {
+    "message": "Tu navegador ha bloqueado la apertura de $1. Abre el chat con el botón de abajo."
+  },
+  "openChat": {
+    "message": "Abrir $1"
+  },
+  "opslaanMislukt": {
+    "message": "No se ha podido guardar: el navegador no permite almacenar datos (por ejemplo, en navegación privada)."
   }
 }

@@ -91,6 +91,7 @@ await context.route('https://generativelanguage.googleapis.com/**', async (route
     { name: 'models/text-embedding-004', supportedGenerationMethods: ['embedContent'] },
   ] });
   if (geminiFout) return json(route, { error: { code: 429, message: 'Resource has been exhausted (e.g. check quota).' } }, 429);
+  if (url.includes('/models/gemini-1.0-pro:')) return json(route, { error: { code: 404, message: 'models/gemini-1.0-pro is not found for API version v1beta, or is not supported for generateContent.', status: 'NOT_FOUND' } }, 404);
   const n = verzoeken.filter((v) => v.url.includes('generateContent')).length;
   const tekst = n === 1
     ? '**Kort:** de pagina gaat over de Zeppelin NT.\n\n- 75 meter lang\n- vliegt sinds 1997\n\nHet testwoord is `LUCHTSCHIP-42`.'
@@ -116,6 +117,8 @@ try {
   if (!sw) sw = await context.waitForEvent('serviceworker', { timeout: 15000 });
   const extId = new URL(sw.url()).host;
   check(/^[a-p]{32}$/.test(extId), 'extensie geladen (id ' + extId + ')');
+  const gedrag = await sw.evaluate(() => chrome.sidePanel.getPanelBehavior());
+  check(gedrag?.openPanelOnActionClick === true, 'klik op het icoon opent het zijpaneel (gedrag gezet)');
 
   const artikel = context.pages()[0] || (await context.newPage());
   await artikel.goto('https://voorbeeld.test/artikel');
@@ -137,7 +140,7 @@ try {
   await paneel.setViewportSize({ width: 400, height: 780 });
   const fouten = [];
   paneel.on('pageerror', (e) => fouten.push(String(e)));
-  paneel.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('status of 429')) fouten.push(m.text()); }); // 429 is opzet (limiettest)
+  paneel.on('console', (m) => { if (m.type() === 'error' && !/status of (429|404)/.test(m.text())) fouten.push(m.text()); }); // 429 en 404 zijn opzet (limiet- en modeltest)
   await wachtOp(paneel, () => document.getElementById('pagina').textContent.includes('Zeppelins'));
   check(true, 'paneel ziet de pagina-titel');
   if (plaatjes) await paneel.screenshot({ path: path.join(plaatjes, '1-start.png') });
@@ -223,6 +226,19 @@ try {
   await paneel.click('.bericht.fout button:has-text("Opnieuw")');
   await wachtOp(paneel, () => !document.querySelector('.bericht.fout') && !document.querySelector('.bericht.denkt'));
   check(true, 'opnieuw proberen na fout werkt');
+
+  // Model dat niet meer bestaat (zoals gemini-2.5-flash na de uitfasering): Glimp kiest zelf een ander en probeert opnieuw.
+  await paneel.click('#knop-instellingen');
+  await paneel.fill('#model', 'gemini-1.0-pro');
+  await paneel.click('#knop-opslaan');
+  await paneel.fill('#vraag', 'Werkt het nog?');
+  await paneel.press('#vraag', 'Enter');
+  await wachtOp(paneel, () => !document.querySelector('.bericht.denkt'));
+  const naRuil = await paneel.evaluate(() => [...document.querySelectorAll('.gesprek > li')].slice(-3).map((li) => li.textContent).join(' | '));
+  check(naRuil.includes('bestaat niet (meer)') && naRuil.includes('gemini-2.5-flash'), 'onbekend model: melding en vervangen', naRuil);
+  check(!(await paneel.locator('.gesprek > li:last-child.fout').count()), 'onbekend model: daarna gewoon antwoord');
+  const bewaardModel = await paneel.evaluate(() => chrome.storage.local.get('instellingen'));
+  check(bewaardModel.instellingen.modellen.gemini === 'gemini-2.5-flash', 'nieuw model bewaard', bewaardModel.instellingen.modellen.gemini);
 
   // --- 3. OpenAI, Grok, Claude ---
   async function koppel(dienst, sleutel) {

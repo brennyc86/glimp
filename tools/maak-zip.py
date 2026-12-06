@@ -1,6 +1,9 @@
-"""Maakt de download van de browserplugin uit de map extensie/ (bestanden in de root van de zip).
+"""Maakt de downloads (versie uit extensie/manifest.json):
 
-Naam: download/glimp-plugin-chrome-edge-brave-<versie>.zip  (versie uit manifest.json).
+  download/glimp-plugin-chrome-edge-brave-<versie>.zip  de browserplugin (inhoud van extensie/, bestanden in de root)
+  download/glimp-app-web-<versie>.zip                   de web-app, om zelf op een webserver te zetten
+                                                        (app/ plus de gedeelde bestanden uit extensie/, zelfde mappen)
+
 Naamconventie voor later (zie AGENTS.md): glimp-<plugin|app>-<browser(s) of platform>-<versie>.<ext>, bv.
 glimp-plugin-firefox-0.2.0.zip, glimp-plugin-safari-0.2.0.zip, glimp-app-android-0.1.0.apk.
 
@@ -49,3 +52,41 @@ for pagina in ("index.html", "README.md"):
         print(f"bijgewerkt: {pagina}")
 
 print(f"download/{naam}: versie {versie}, {len(bestanden)} bestanden, {doel.stat().st_size} bytes")
+
+# --- Web-app (zelf hosten) ---
+APP_SOORT = "glimp-app-web"
+app_naam = f"{APP_SOORT}-{versie}.zip"
+app_doel = downloads / app_naam
+GEDEELD = ["paneel.js", "diensten.js", "opmaak.js", "taal.js", "beeld.js", "zijpaneel.css", "iconen/zeppelin.svg"]
+app_bestanden = [p for p in sorted((repo / "app").rglob("*")) if p.is_file() and not p.name.startswith(".")]
+app_bestanden += [bron / g for g in GEDEELD]
+app_bestanden += sorted((bron / "_locales").rglob("messages.json"))
+app_bestanden += [repo / "logo.svg"]
+for oud in downloads.glob(f"{APP_SOORT}-*.zip"):
+    if oud.name != app_naam:
+        oud.unlink()
+        print(f"weg: download/{oud.name}")
+leesmij = (
+    "Glimp web-app " + versie + "\n\n"
+    "Zet deze mappen zoals ze zijn op een webserver (https) en open /app/.\n"
+    "app/ gebruikt ../extensie/ en ../logo.svg; de mappen moeten dus naast elkaar blijven staan.\n"
+    "Openen als bestand (file://) werkt niet: browsers laden dan geen JavaScript-modules.\n"
+    "Geen server-code nodig; alles draait in de browser. Bron: https://github.com/brennyc86/glimp\n"
+)
+with zipfile.ZipFile(app_doel, "w", zipfile.ZIP_DEFLATED) as z:
+    info = zipfile.ZipInfo("LEESMIJ.txt", date_time=(2026, 1, 1, 0, 0, 0))
+    info.external_attr = 0o644 << 16
+    z.writestr(info, leesmij.encode("utf-8"), zipfile.ZIP_DEFLATED)
+    for p in app_bestanden:
+        info = zipfile.ZipInfo(p.relative_to(repo).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o644 << 16
+        z.writestr(info, p.read_bytes())
+for pagina in ("README.md",):
+    pad = repo / pagina
+    tekst = pad.read_text(encoding="utf-8")
+    nieuw = re.sub(rf"{APP_SOORT}-[0-9][0-9.]*?\.zip", app_naam, tekst)
+    if nieuw != tekst:
+        pad.write_text(nieuw, encoding="utf-8")
+        print(f"bijgewerkt: {pagina}")
+print(f"download/{app_naam}: {len(app_bestanden) + 1} bestanden, {app_doel.stat().st_size} bytes")

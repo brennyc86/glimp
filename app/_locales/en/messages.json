@@ -1,0 +1,194 @@
+{
+  "appGeenPagina": {
+    "message": "No page added yet"
+  },
+  "appPaginaKnop": {
+    "message": "Page"
+  },
+  "appPaginaKop": {
+    "message": "What is your question about?"
+  },
+  "appPaginaUitleg": {
+    "message": "Glimp cannot read other tabs by itself. Tap your Glimp bookmark in Safari and the page will appear here. Or paste a link or text below."
+  },
+  "appAdresLabel": {
+    "message": "Address (link)"
+  },
+  "appTekstPlaatshouder": {
+    "message": "Paste the text here"
+  },
+  "appKlaar": {
+    "message": "Done"
+  },
+  "appPlakKlembord": {
+    "message": "Paste from clipboard"
+  },
+  "appWis": {
+    "message": "Clear"
+  },
+  "appKnopInstalleren": {
+    "message": "Install the Glimp button for Safari"
+  },
+  "appWelkomKop": {
+    "message": "Ask something about a page"
+  },
+  "appWelkomPagina": {
+    "message": "To get a page in here: tap your $1 in Safari, or paste a link or text via $2."
+  },
+  "appGlimpKnop": {
+    "message": "Glimp button"
+  },
+  "appHulpKop": {
+    "message": "Glimp button for Safari"
+  },
+  "appHulpUitleg": {
+    "message": "A bookmark that sends the page you are looking at to Glimp: address, title, selected text and the text of the page. It travels in the part after the # in Glimp’s address; browsers never send that part to a server."
+  },
+  "appStap1": {
+    "message": "Copy the Glimp button:"
+  },
+  "appKopieerKnop": {
+    "message": "Copy the Glimp button"
+  },
+  "appStap2": {
+    "message": "In Safari, bookmark any page, for example this one: tap the share icon (square with an arrow pointing up, sometimes via ••• first) and choose Add Bookmark. Name it Glimp and save."
+  },
+  "appStap3": {
+    "message": "Open your bookmarks (book icon), tap Edit and then the Glimp bookmark."
+  },
+  "appStap4": {
+    "message": "Delete the address, press and hold in the empty field, choose Paste and tap Done."
+  },
+  "appStap5": {
+    "message": "That’s it. On a page you want to ask about: open your bookmarks and tap Glimp. Quicker: type Glimp in the address bar and tap the bookmark."
+  },
+  "appCodeZelf": {
+    "message": "Copying does not work? Select the code yourself"
+  },
+  "appCodeLabel": {
+    "message": "Code of the Glimp button"
+  },
+  "appComputer": {
+    "message": "On a computer: drag this button to your bookmarks bar:"
+  },
+  "appLetOp1": {
+    "message": "Some sites block bookmark buttons. In that case, copy the link or text and paste it under Page."
+  },
+  "appLetOp2": {
+    "message": "The Glimp button opens Glimp in Safari. Safari and a Glimp icon on your Home Screen keep their data separately: paste your key in the place you use."
+  },
+  "appLetOp3": {
+    "message": "Safari may delete a site’s data if you have not used it for a week. If your key has gone, just paste it again."
+  },
+  "appBeginschermKop": {
+    "message": "Glimp on your Home Screen"
+  },
+  "appBeginscherm": {
+    "message": "iPhone and iPad: tap the share icon in Safari and choose Add to Home Screen. Android: menu (three dots), then Install app or Add to Home screen."
+  },
+  "appMeeBeeld": {
+    "message": "Image"
+  },
+  "appKiesBeeld": {
+    "message": "Choose image"
+  },
+  "appGekozenBeeld": {
+    "message": "Chosen image"
+  },
+  "appBeeldWeg": {
+    "message": "Remove image"
+  },
+  "appTaal": {
+    "message": "Language"
+  },
+  "appPrivacy1": {
+    "message": "Your key stays in this browser’s storage on this device and only goes to the service you choose."
+  },
+  "appPrivacy2": {
+    "message": "Glimp only gets a page when you tap the Glimp button or paste something yourself, and only sends what you tick when you tap Ask."
+  },
+  "appPrivacy4": {
+    "message": "The page you add only stays in this tab while it is open; the conversation is not stored."
+  },
+  "appPrivacy5": {
+    "message": "To be honest: this web app lives on brennyc86.github.io. Other apps on that address could read the same storage. On a shared device, use Delete key."
+  },
+  "appUitlegpagina": {
+    "message": "Help, plugin for computers and downloads"
+  },
+  "appVanKnop": {
+    "message": "From the Glimp button"
+  },
+  "appBeeldFout": {
+    "message": "Glimp could not open this image. Try a screenshot or a JPEG or PNG file."
+  },
+  "appKiesEerst": {
+    "message": "Choose an image first"
+  },
+  "appNogGeenPagina": {
+    "message": "No page has been added yet."
+  },
+  "appGekopieerdKnop": {
+    "message": "Copied. Carry on with step 2."
+  },
+  "appSleepMij": {
+    "message": "Drag this button to your bookmarks bar (clicking it here does nothing)."
+  },
+  "appPlakZelf": {
+    "message": "Glimp was not allowed to read your clipboard. Press and hold in the text box and choose Paste."
+  },
+  "toegangUitleg": {
+    "message": "Add a page, or tap Ask once more to ask your question without a page."
+  },
+  "welkomSleutel": {
+    "message": "Rather have the answer here? $1 (Gemini can be free)."
+  },
+  "kanInPaneel": {
+    "message": "Answer directly here in Glimp"
+  },
+  "kanBeeld": {
+    "message": "Send an image (for example a screenshot from your photos)"
+  },
+  "kanGeenBeeld": {
+    "message": "No image"
+  },
+  "kanGeenBeeldModel": {
+    "message": "No image (this model cannot look at images)"
+  },
+  "ctxBeeld": {
+    "message": "(An image is attached, for example a screenshot of what I can see.)"
+  },
+  "samenBeeld": {
+    "message": "image"
+  },
+  "welkomApi": {
+    "message": "$1 (answer here in Glimp)"
+  },
+  "gekoppeld": {
+    "message": "Connected: $1 ($2). Answers will now appear here in Glimp."
+  },
+  "chatKlembord": {
+    "message": "I have opened $1. Your question and the page are on your clipboard: tap the input box and choose Paste (computer: Ctrl+V or Cmd+V)."
+  },
+  "kanKlembord": {
+    "message": "Question is on your clipboard: paste it yourself"
+  },
+  "kanEigenTabblad": {
+    "message": "Answer in your own $1 (new tab or the app)"
+  },
+  "beeldUitleg": {
+    "message": "Image: $1"
+  },
+  "beeldTitel": {
+    "message": "An image from your photos or files, for example a screenshot"
+  },
+  "beeldenJa": {
+    "message": "Yes, images may be sent"
+  },
+  "meegestuurdBeeld": {
+    "message": "Image that was sent"
+  },
+  "nietBereikt": {
+    "message": "Could not reach $1 ($2). Check your internet connection and try again."
+  }
+}

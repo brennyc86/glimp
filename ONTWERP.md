@@ -1,6 +1,6 @@
 # Ontwerp: hoe koppel je je eigen AI, en wat gaat er mee
 
-Stand: 6 december 2026, versie 0.1.1 van de Chrome-extensie (0.1.1: meertalig, nieuwe downloadnaam).
+Stand: 6 december 2026, versie 0.2.0 (0.1.1: meertalig, nieuwe downloadnaam; 0.2.0: web-app voor iPhone/iPad/Android met de Glimp-knop, gedeelde code, zelf een ander model kiezen als een model niet meer bestaat).
 
 ## Uitgangspunt
 
@@ -32,7 +32,8 @@ Ondersteund in 0.1:
 
 Welke modellen er zijn, verandert vaak. Daarom:
 
-- Glimp heeft per dienst een redelijk standaardmodel (Gemini `gemini-2.5-flash`, Claude `claude-sonnet-4-5`, OpenAI `gpt-5-mini`, Grok `grok-4`).
+- Glimp heeft per dienst een redelijk standaardmodel (Gemini `gemini-flash-latest`, Claude `claude-sonnet-4-5`, OpenAI `gpt-5-mini`, Grok `grok-4`). Gemini stond in 0.1 op `gemini-2.5-flash`; Google zet vaste modelnamen na verloop van tijd uit, en dan gaf elke vraag een 404. `-latest` wijst altijd naar het nieuwste Flash-model.
+- Zegt een dienst dat het model niet bestaat (404, of 400 met "model not found"), dan haalt Glimp de modellenlijst op, kiest zelf een passend model (`kiesModel` in `diensten.js`), bewaart dat, meldt het in het gesprek en stelt de vraag opnieuw. Ook **Modellen ophalen** vult meteen een bestaand model in als het ingevulde model niet in de lijst staat.
 - De knop **Modellen ophalen** vraagt de actuele lijst op bij de dienst. Dat is meteen een test of de sleutel werkt.
 - Of een model beelden kan zien, raadt Glimp aan de naam. De gebruiker kan dat overschrijven (Ja / Nee).
 
@@ -81,7 +82,7 @@ Glimp vraagt bij installatie zo min mogelijk rechten: `activeTab`, `sidePanel`, 
 - **activeTab**: als de gebruiker op het Glimp-icoon klikt (of Alt+Shift+G drukt), mag Glimp dát tabblad lezen tot hij wegnavigeert. Daarna moet hij opnieuw klikken.
 - Omdat dat in een zijpaneel dat openblijft onhandig is, biedt Glimp bij een geweigerde pagina **Blijvend toegang geven** aan (optionele toestemming `<all_urls>`, Chrome vraagt het zelf aan de gebruiker). Ook dan leest Glimp alleen als de gebruiker op Vraag klikt.
 - Pagina's die de browser beschermt (`chrome://`, de Web Store, de pdf-viewer) kan geen enkele extensie lezen. Glimp zegt dat dan gewoon.
-- Mocht een AI-dienst het verzoek uit de browser blokkeren (CORS), dan biedt Glimp aan om alleen toegang tot het adres van die dienst te geven. Gemini, OpenAI en Anthropic staan browserverzoeken toe (hun eigen JavaScript-bibliotheken doen dat ook); bij xAI verwacht ik hetzelfde. Met echte sleutels is dit nog niet getest.
+- Mocht een AI-dienst het verzoek uit de browser blokkeren (CORS), dan biedt Glimp aan om alleen toegang tot het adres van die dienst te geven. Op 6 december 2026 gecontroleerd met `test/test-cors.mjs` (echte verzoeken vanuit een gewone webpagina, ongeldige sleutel, Chromium en WebKit): Gemini, Anthropic, OpenAI en xAI sturen allemaal CORS-koppen mee, ook bij een foutmelding. Met echte, geldige sleutels is het nog niet getest.
 
 ## Sleutels
 
@@ -109,6 +110,26 @@ Glimp vraagt bij installatie zo min mogelijk rechten: `activeTab`, `sidePanel`, 
 
 Andere mogelijke koppelingen later: OpenRouter (één sleutel voor veel modellen, ook gratis modellen), Mistral, en een lokaal model via Ollama (alles blijft op de eigen computer).
 
-## Telefoon
+## Telefoon en tablet: web-app en Glimp-knop (0.2.0)
 
-Chrome op Android en iPhone ondersteunt geen extensies. Dat is een aparte taak (Firefox voor Android, Safari-extensie op de iPhone met Apple-ontwikkelaarsaccount, of een web-app met de deelknop). De opbouw van `diensten.js` is zo gemaakt dat die later hergebruikt kan worden.
+Chrome, Edge en Firefox op iPhone en iPad kennen geen extensies; op iOS kan alleen Safari extensies draaien, en die moeten via de App Store (Mac met Xcode, Apple-ontwikkelaarsaccount van 99 dollar per jaar). Chrome op Android kent ook geen extensies. Daarom eerst een web-app, zonder App Store:
+
+- **Web-app** `app/` op GitHub Pages (https://brennyc86.github.io/glimp/app/). Zelfde gesprek en instellingen als het zijpaneel: `extensie/paneel.js` is één bron voor beide; `zijpaneel.js` en `app/app.js` leveren alleen wat per plek verschilt (opslag, pagina lezen, tabblad openen, toegang). `taal.js` laadt in de web-app zelf de `messages.json` van de extensie, met `app/_locales` erbovenop (eigen teksten, en een paar extensieteksten anders gezegd: "hier in Glimp" in plaats van "in het zijpaneel", "afbeelding" in plaats van "schermafbeelding").
+- **Installeerbaar**: `manifest.webmanifest`, `apple-touch-icon` (zeppelin op lichtblauw vlak) en maskable icoon voor Android. Geen service worker: zonder internet kan Glimp toch niets, en zo zijn er geen cacheproblemen bij een nieuwe versie.
+- **Sleutel** in `localStorage` (alleen op dat toestel, in die browser). Nadelen, eerlijk genoemd in de app: (1) alle sites op `brennyc86.github.io` delen die opslag; (2) Safari kan hem na een week zonder bezoek wissen; (3) Safari en een beginscherm-icoon hebben aparte opslag.
+- **De pagina meegeven**: een web-app kan geen andere tabbladen lezen. Daarom de **Glimp-knop**, een bookmarklet (`app/bladwijzer.js`): leest op de pagina titel, adres, selectie en zichtbare tekst (zelfde regels als de extensie: bij een duidelijke hoofdinhoud alleen `main`/`article`), maximaal 20.000 tekens, en opent de web-app met `#glimp=<JSON>`. Het fragment gaat nooit naar een server. Is het adres langer dan 60.000 tekens (lange pagina's, veel niet-Latijnse tekens), dan kort de knop de tekst verder in. De app haalt het fragment meteen uit het adres (`history.replaceState`) en bewaart de pagina alleen in `sessionStorage`.
+  - Waarom geen `postMessage`: dat breekt op sites met `Cross-Origin-Opener-Policy` en vraagt een wachtende pagina; het fragment werkt overal waar de knop mag draaien.
+  - De knop gebruikt `window.open(…, 'glimp')`; mag dat niet (pop-upblokkering), dan opent hij Glimp in hetzelfde tabblad.
+  - Ook `#adres=…&titel=…&tekst=…&selectie=…` werkt (handig voor een latere Opdracht/Shortcut of een Android-deelknop).
+  - Sites met een strenge Content-Security-Policy kunnen bookmarklets blokkeren; dan zelf plakken bij **Pagina**.
+- **Zonder Glimp-knop**: bij **Pagina** een link en/of tekst plakken (ook "Plak van klembord").
+- **Afbeelding** in plaats van schermafbeelding: de gebruiker kiest zelf een afbeelding (bijv. een schermafbeelding uit Foto's); Glimp verkleint die tot 1568 pixels JPEG (`extensie/beeld.js`, gedeeld met de extensie).
+- **Vangnet** (eigen chat) werkt ook: Glimp kopieert vraag + pagina en opent de chat in een nieuw tabblad; houdt de browser dat tegen, dan staat er een knop om de chat zelf te openen.
+- **Telefoonbediening**: Enter = nieuwe regel (versturen met de knop), invoervelden 16 px (anders zoomt iOS in), grotere tikvlakken, ruimte voor de inkeping (`safe-area-inset`).
+- **Download** `glimp-app-web-<versie>.zip`: om de web-app zelf te hosten (zelfde mappen: `app/` naast `extensie/`).
+
+Later / ideeën:
+- **Apple Opdracht (Shortcut) "Vraag Glimp"** in het deelmenu: "Ontvang URL/tekst uit Deelmenu" → "Codeer URL" → "Open URL" met `…/app/#adres=…&tekst=…`. Niet opgenomen omdat ik de stappen niet op een iPhone kon nakijken; de app begrijpt het `#adres=`-formaat al.
+- **Android-deelknop**: `share_target` in het manifest. Dan gaat de gedeelde link als `?`-parameter naar GitHub Pages (wel een server); kan netjes met een service worker die het verzoek zelf afhandelt.
+- **Gemini `url_context`**: als alleen een adres is meegegeven, kan Gemini de pagina zelf ophalen.
+- **Safari-extensie** (Mac/iPhone, App Store) en **Firefox voor Android** (`glimp-plugin-firefox-…`).

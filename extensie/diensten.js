@@ -20,8 +20,10 @@ export const DIENSTEN = {
     host: 'https://generativelanguage.googleapis.com/*',
     sleutelUrl: 'https://aistudio.google.com/apikey',
     sleutelHulp: t('geminiHulp'),
-    standaardModel: 'gemini-2.5-flash',
-    voorbeeldModellen: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'],
+    // "-latest" wijst altijd naar het nieuwste Flash-model van Google; vaste namen zoals gemini-2.5-flash
+    // verdwijnen na verloop van tijd (dan gaf Glimp 0.1 een 404).
+    standaardModel: 'gemini-flash-latest',
+    voorbeeldModellen: ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-2.5-pro'],
   },
   claude: {
     naam: 'Anthropic Claude',
@@ -85,6 +87,34 @@ export const STANDAARD_INSTELLINGEN = {
   geminiLaag: 'gratis',
   meesturen: { adres: true, selectie: true, tekst: true, beeld: false },
 };
+
+// Voorkeur per dienst als het gekozen model niet (meer) bestaat: de eerste regel die iets oplevert wint,
+// en binnen die regel de hoogste versie. Zo blijft Glimp werken als een dienst oude modellen opruimt.
+const MODELVOORKEUR = {
+  gemini: [/^gemini-flash-latest$/, /^gemini-\d+(\.\d+)?-flash$/, /^gemini-[\d.]+-flash(-\d+)?$/, /^gemini-.*flash(?!.*(image|tts|live|audio))/, /^gemini-/],
+  claude: [/^claude-sonnet-\d/, /^claude-3-\d-sonnet/, /^claude-haiku-\d/, /^claude-/],
+  openai: [/^gpt-5-mini$/, /^gpt-\d+(\.\d+)?-mini$/, /^gpt-4\.1-mini$/, /^gpt-4o-mini$/, /^gpt-/],
+  grok: [/^grok-4$/, /^grok-\d+(\.\d+)?(-\d{4})?$/, /^grok-\d+(-\d+)?-fast(-non-reasoning)?$/, /^grok-\d/],
+};
+
+// Kiest uit een lijst met modelnamen (van "Modellen ophalen") een goed standaardmodel, of null.
+export function kiesModel(dienstId, namen) {
+  const lijst = (namen || []).filter((n) => !/preview|exp|image|tts|audio|realtime|search|vision|code/i.test(n) || /latest/.test(n));
+  for (const regel of MODELVOORKEUR[dienstId] || []) {
+    const passend = lijst.filter((n) => regel.test(n));
+    // Anthropic geeft de lijst al op volgorde (nieuwste eerst) en heeft datums in de namen: neem de eerste.
+    if (passend.length && dienstId === 'claude') return passend[0];
+    if (passend.length) return passend.sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1);
+  }
+  return null;
+}
+
+// Zegt de dienst dat het model niet bestaat? (404 bij Gemini, Anthropic en OpenAI; xAI geeft soms 400.)
+export function isModelWeg(fout) {
+  if (!(fout instanceof GlimpFout)) return false;
+  if (fout.status === 404) return true;
+  return fout.status === 400 && /model/i.test(fout.apiBericht || '') && /not (be )?found|does not exist|not exist|unknown|invalid model|no such/i.test(fout.apiBericht || '');
+}
 
 // Kan dit model beelden (schermafbeeldingen) bekijken? Een gok op naam; in de instellingen kun je het overschrijven.
 export function modelKanBeelden(dienstId, model) {
@@ -178,10 +208,11 @@ export function bouwBericht(vraag, ctx) {
 }
 
 export class GlimpFout extends Error {
-  constructor(bericht, { status = 0, netwerk = false } = {}) {
+  constructor(bericht, { status = 0, netwerk = false, apiBericht = '' } = {}) {
     super(bericht);
     this.status = status;
     this.netwerk = netwerk;
+    this.apiBericht = apiBericht;
   }
 }
 
@@ -334,5 +365,5 @@ async function haal(dienst, adres, opties) {
   else if (s === 400 && /api key|api_key/i.test(apiBericht)) uitleg = t('fout400', dienst.kort);
   else if (s >= 500) uitleg = t('fout500', dienst.kort);
   else uitleg = t('foutAnders', dienst.kort, s);
-  throw new GlimpFout(uitleg + (apiBericht ? '\n\n' + t('meldingVan', dienst.kort, apiBericht) : ''), { status: s });
+  throw new GlimpFout(uitleg + (apiBericht ? '\n\n' + t('meldingVan', dienst.kort, apiBericht) : ''), { status: s, apiBericht });
 }

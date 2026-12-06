@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extNaam__",
   "short_name": "__MSG_extNaam__",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "default_locale": "nl",
   "description": "__MSG_extOmschrijving__",
   "minimum_chrome_version": "116",
