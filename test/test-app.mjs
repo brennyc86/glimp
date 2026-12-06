@@ -7,7 +7,7 @@
 // maar het vangt wel verschillen in JavaScript en CSS tussen de motoren.
 //
 // Gebruik:  node test/test-app.mjs
-// Omgeving: MOTOREN=chromium,webkit   SCHERMAFBEELDINGEN=map   PLAYWRIGHT_CORE, CHROMIUM, LD_LIBRARY_PATH (zie AGENTS.md)
+// Omgeving: MOTOREN=chromium,webkit   SCHERMAFBEELDINGEN=map   BASIS=https://brennyc86.github.io/glimp/ (live)   PLAYWRIGHT_CORE, CHROMIUM, LD_LIBRARY_PATH (zie AGENTS.md)
 //           PLAYWRIGHT_BROWSERS_PATH (waar webkit-xxxx staat; hier /mnt/claude-data/pw-browsers)
 import { mkdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -60,7 +60,8 @@ async function wachtOp(pagina, fn, arg, ms = 15000) {
   throw new Error('time-out bij wachten op: ' + fn.toString().slice(0, 120));
 }
 
-const { server, basis } = await startWebserver(repo);
+// BASIS=https://brennyc86.github.io/glimp/ test de live web-app (AI-diensten blijven nagebootst).
+const { server, basis } = process.env.BASIS ? { server: null, basis: process.env.BASIS } : await startWebserver(repo);
 const APP = basis + 'app/';
 
 async function nepDiensten(context, verzoeken) {
@@ -384,6 +385,6 @@ for (motor of MOTOREN) {
     await browser.close();
   }
 }
-server.close();
+server?.close();
 console.log(`\n${geslaagd} gelukt, ${mislukt} mislukt`);
 process.exit(mislukt ? 1 : 0);
