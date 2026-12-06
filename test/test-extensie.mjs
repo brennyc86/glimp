@@ -45,13 +45,20 @@ const ARTIKEL = `<!doctype html><html lang="nl"><head><title>Zeppelins boven Fri
 const verzoeken = [];
 let geminiFout = false;
 
-const context = await pw.chromium.launchPersistentContext(path.join(werk, 'profiel'), {
-  executablePath: process.env.CHROMIUM || `${process.env.HOME}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`,
-  headless: true,
-  ignoreDefaultArgs: ['--disable-extensions'],
-  args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
-  viewport: { width: 1000, height: 700 },
-});
+// Start Chromium in een vaste taal (de extensie volgt de taal van de browser; op Linux via --lang + LANGUAGE).
+function start(profiel, taal) {
+  return pw.chromium.launchPersistentContext(profiel, {
+    executablePath: process.env.CHROMIUM || `${process.env.HOME}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`,
+    headless: true,
+    ignoreDefaultArgs: ['--disable-extensions'],
+    args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, `--lang=${taal}`],
+    env: { ...process.env, LANGUAGE: taal.replace('-', '_'), LANG: taal.replace('-', '_') + '.UTF-8' },
+    viewport: { width: 1000, height: 700 },
+  });
+}
+
+// De hoofdtest draait in het Nederlands (de standaardtaal); de controles kijken naar Nederlandse teksten.
+const context = await start(path.join(werk, 'profiel'), 'nl');
 
 // waitForFunction gebruikt eval, en dat verbiedt de CSP van extensiepagina's; daarom zelf pollen.
 async function wachtOp(pagina, fn, arg, ms = 15000) {
@@ -307,8 +314,69 @@ try {
   console.log('  FOUT onverwacht: ' + (fout?.stack || fout));
 } finally {
   await context.close();
-  rmSync(werk, { recursive: true, force: true });
 }
+
+// --- 4. Andere talen: het paneel volgt de taal van de browser ---
+const nlBerichten = JSON.parse(readFileSync(path.join(ext, '_locales', 'nl', 'messages.json'), 'utf8'));
+const TALEN = [
+  // [browsertaal, verwachte lang op de pagina, knop Vraag, map in _locales]
+  ['en-GB', 'en-GB', 'Ask', 'en'],
+  ['en-US', 'en-GB', 'Ask', 'en'],
+  ['de', 'de', 'Fragen', 'de'],
+  ['fr', 'fr', 'Demander', 'fr'],
+  ['es', 'es', 'Preguntar', 'es'],
+  ['it', 'it', 'Chiedi', 'it'],
+  ['pt-BR', 'nl', 'Vraag', 'nl'], // geen Portugees: terug naar Nederlands
+];
+for (const [browserTaal, lang, knopTekst, map] of TALEN) {
+  console.log('Taal ' + browserTaal);
+  const ctx = await start(path.join(werk, 'profiel-' + browserTaal), browserTaal);
+  try {
+    await ctx.route('https://voorbeeld.test/**', (route) => route.fulfill({ contentType: 'text/html; charset=utf-8', body: ARTIKEL }));
+    let sw = ctx.serviceWorkers()[0];
+    if (!sw) sw = await ctx.waitForEvent('serviceworker', { timeout: 15000 });
+    const artikel = ctx.pages()[0] || (await ctx.newPage());
+    await artikel.goto('https://voorbeeld.test/artikel');
+    const belofte = ctx.waitForEvent('page');
+    await sw.evaluate(async () => {
+      const [tab] = await chrome.tabs.query({ url: 'https://voorbeeld.test/*' });
+      await chrome.windows.create({ url: chrome.runtime.getURL('zijpaneel.html?tab=' + tab.id), type: 'popup', width: 420, height: 820 });
+    });
+    const p = await belofte;
+    await p.waitForLoadState();
+    await p.setViewportSize({ width: 400, height: 780 });
+    const taalFouten = [];
+    p.on('pageerror', (e) => taalFouten.push(String(e)));
+    await wachtOp(p, () => document.getElementById('pagina').textContent.includes('Zeppelins'));
+    const berichten = JSON.parse(readFileSync(path.join(ext, '_locales', map, 'messages.json'), 'utf8'));
+    const verwacht = (k) => berichten[k].message;
+    const naam = await sw.evaluate(() => chrome.runtime.getManifest().name);
+    check(naam === 'Glimp', browserTaal + ': naam uit het manifest vertaald', naam);
+    check(await p.evaluate(() => document.documentElement.lang) === lang, browserTaal + ': lang="' + lang + '"');
+    check((await p.textContent('#knop-vraag')).trim() === knopTekst, browserTaal + ': knop heet "' + knopTekst + '"');
+    check((await p.textContent('#welkom-kop')) === verwacht('welkomKop') && (await p.getAttribute('#vraag', 'placeholder')) === verwacht('vraagPlaatshouder'),
+      browserTaal + ': welkomsttekst en invoerveld vertaald');
+    await p.click('#knop-instellingen');
+    await p.check('input[name="dienst"][value="gemini"]');
+    const instTekst = await p.textContent('#instellingen');
+    check(instTekst.includes(verwacht('instKop')) && instTekst.includes(verwacht('geminiUitleg')) && instTekst.includes(verwacht('kanGratisLaag').split(':')[0]),
+      browserTaal + ': instellingen vertaald');
+    // Geen sleutelnamen of lege teksten zichtbaar
+    const zichtbaar = await p.evaluate(() => document.body.innerText);
+    const sleutelsZichtbaar = Object.keys(nlBerichten).filter((k) => /[A-Z0-9]/.test(k) && new RegExp('\\b' + k + '\\b').test(zichtbaar));
+    check(sleutelsZichtbaar.length === 0, browserTaal + ': geen onvertaalde sleutels zichtbaar', sleutelsZichtbaar.join(', '));
+    if (plaatjes) await p.screenshot({ path: path.join(plaatjes, `taal-${browserTaal}-instellingen.png`), fullPage: true });
+    await p.click('#knop-sluit-inst');
+    if (plaatjes) await p.screenshot({ path: path.join(plaatjes, `taal-${browserTaal}-start.png`) });
+    check(taalFouten.length === 0, browserTaal + ': geen JavaScript-fouten', taalFouten.join(' | '));
+  } catch (fout) {
+    mislukt++;
+    console.log('  FOUT onverwacht (' + browserTaal + '): ' + (fout?.stack || fout));
+  } finally {
+    await ctx.close();
+  }
+}
+rmSync(werk, { recursive: true, force: true });
 
 console.log(`\n${geslaagd} gelukt, ${mislukt} mislukt`);
 process.exit(mislukt ? 1 : 0);

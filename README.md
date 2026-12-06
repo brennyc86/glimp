@@ -10,7 +10,9 @@ Glimp is een browserextensie met een zijpaneel. Je stelt een vraag, en Glimp stu
 - **Jouw sleutel, jouw tokens.** Glimp heeft geen eigen AI en geen server. Alles gaat rechtstreeks van jouw browser naar de dienst die jij kiest.
 - **Alleen na een klik.** Glimp leest niets op de achtergrond, en stuurt alleen wat jij aanvinkt.
 
-Status: **experiment** (versie 0.1). Werkt in Chrome, Edge en Brave op Windows, Mac, Linux en ChromeOS. Niet op telefoons (Chrome op Android en iPhone kent geen extensies).
+Status: **experiment** (versie 0.1.1). Werkt in Chrome, Edge en Brave op Windows, Mac, Linux en ChromeOS. Niet op telefoons (Chrome op Android en iPhone kent geen extensies).
+
+Talen: Glimp volgt de taal van je browser: Nederlands, Engels (Brits), Duits, Frans, Spaans of Italiaans; anders Nederlands. De uitlegpagina heeft dezelfde talen (vlaggetjes bovenaan).
 
 Uitlegpagina met download: https://brennyc86.github.io/glimp/
 
@@ -18,7 +20,7 @@ Uitlegpagina met download: https://brennyc86.github.io/glimp/
 
 Glimp staat nog niet in de Chrome Web Store. Zo installeer je hem zelf:
 
-1. Download [glimp.zip](https://brennyc86.github.io/glimp/glimp.zip) en pak hem uit. Je krijgt een map met o.a. `manifest.json`. Zet die map ergens neer waar hij kan blijven staan.
+1. Download [glimp-plugin-chrome-edge-brave-0.1.1.zip](https://brennyc86.github.io/glimp/download/glimp-plugin-chrome-edge-brave-0.1.1.zip) en pak hem uit. Je krijgt een map met o.a. `manifest.json`. Zet die map ergens neer waar hij kan blijven staan.
 2. Open in Chrome `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
 3. Zet rechtsboven **Ontwikkelaarsmodus** aan.
 4. Klik **Uitgepakte extensie laden** en kies de uitgepakte map.

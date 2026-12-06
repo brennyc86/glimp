@@ -4,16 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Glimp: vraag je eigen AI naar wat je bekijkt</title>
-  <meta name="description" content="Glimp is een browserextensie: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt.">
+  <meta name="description" content="Glimp is een browserplugin voor Chrome, Edge en Brave: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <style>
     :root { --tekst:#1c2833; --zacht:#5b6b7a; --rand:#d6dee6; --vlak:#fff; --achter:#f6f8fa; --accent:#1f4a72; --licht:#e3eef8; --warm:#f6c445; color-scheme: light dark;
       font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
     @media (prefers-color-scheme: dark) { :root { --tekst:#e3e8ed; --zacht:#9aa8b5; --rand:#33404c; --vlak:#1d242c; --achter:#14191f; --accent:#8cbbe6; --licht:#22323f; } }
     body { margin:0; background:var(--achter); color:var(--tekst); }
-    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+    main { max-width: 760px; margin: 0 auto; padding: .8rem 1.2rem 4rem; }
+    .talen { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.25rem; margin-bottom:.6rem; }
+    .vlag { background:none; border:2px solid transparent; border-radius:7px; padding:3px; cursor:pointer; line-height:0; opacity:.75; }
+    .vlag:hover { opacity:1; border-color:var(--rand); }
+    .vlag[aria-pressed="true"] { opacity:1; border-color:var(--accent); }
+    .vlag svg { display:block; width:30px; height:20px; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.25); }
+    .verborgen { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     header { display:flex; gap:1rem; align-items:center; }
-    header img { width:96px; height:96px; }
+    header img { width:96px; height:96px; flex:none; }
     h1 { margin:0; font-size:2.2rem; }
     .ondertitel { margin:.2rem 0 0; color:var(--zacht); font-size:1.1rem; }
     h2 { margin-top:2.2rem; font-size:1.3rem; }
@@ -21,7 +27,9 @@
     :focus-visible { outline:3px solid var(--warm); outline-offset:2px; border-radius:4px; }
     .knop { display:inline-block; background:var(--accent); color:var(--vlak); padding:.6rem 1.2rem; border-radius:10px; text-decoration:none; font-weight:600; margin:1rem 0 .3rem; }
     .klein { font-size:.88rem; color:var(--zacht); }
-    .kaarten { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin-top:1.2rem; }
+    .klein code { word-break:break-all; }
+    .kaarten { display:grid; grid-template-columns: 1fr; gap: .8rem; margin-top:1.2rem; }
+    @media (min-width: 560px) { .kaarten { grid-template-columns: repeat(2, 1fr); } }
     .kaart { background:var(--vlak); border:1px solid var(--rand); border-radius:12px; padding:.2rem 1rem; }
     .kaart h3 { font-size:1rem; margin:.8rem 0 .2rem; }
     .kaart p { margin:.2rem 0 .8rem; font-size:.95rem; }
@@ -36,59 +44,349 @@
 </head>
 <body>
 <main>
+  <nav class="talen" id="talen" aria-label="Taal kiezen" hidden>
+    <button type="button" class="vlag" data-kies="nl" lang="nl" aria-pressed="true" title="Nederlands"><svg viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="9" height="6" fill="#21468b"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#ae1c28"/></svg><span class="verborgen">Nederlands</span></button>
+    <button type="button" class="vlag" data-kies="en" lang="en-GB" aria-pressed="false" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><clipPath id="vlag-gb-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="vlag-gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#vlag-gb-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#vlag-gb-t)" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg><span class="verborgen">English</span></button>
+    <button type="button" class="vlag" data-kies="de" lang="de" aria-pressed="false" title="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="5" height="3" fill="#ffce00"/><rect width="5" height="2" fill="#dd0000"/><rect width="5" height="1" fill="#000"/></svg><span class="verborgen">Deutsch</span></button>
+    <button type="button" class="vlag" data-kies="fr" lang="fr" aria-pressed="false" title="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#ed2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg><span class="verborgen">Français</span></button>
+    <button type="button" class="vlag" data-kies="es" lang="es" aria-pressed="false" title="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg><span class="verborgen">Español</span></button>
+    <button type="button" class="vlag" data-kies="it" lang="it" aria-pressed="false" title="Italiano"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#ce2b37"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#009246"/></svg><span class="verborgen">Italiano</span></button>
+  </nav>
   <header>
-    <img src="logo.svg" alt="Glimp-logo: een zeppelin die van bovenaf meekijkt">
+    <img src="logo.svg" id="logo" alt="Glimp-logo: een zeppelin die van bovenaf meekijkt">
     <div>
       <h1>Glimp</h1>
-      <p class="ondertitel">Vraag je eigen AI naar wat er op je scherm staat.</p>
+      <p class="ondertitel" data-taal="nl" lang="nl">Vraag je eigen AI naar wat er op je scherm staat.</p>
+      <p class="ondertitel" data-taal="en" lang="en-GB" hidden>Ask your own AI about what is on your screen.</p>
+      <p class="ondertitel" data-taal="de" lang="de" hidden>Frag deine eigene KI nach dem, was auf deinem Bildschirm steht.</p>
+      <p class="ondertitel" data-taal="fr" lang="fr" hidden>Interrogez votre propre IA sur ce qui s’affiche à l’écran.</p>
+      <p class="ondertitel" data-taal="es" lang="es" hidden>Pregunta a tu propia IA sobre lo que tienes en pantalla.</p>
+      <p class="ondertitel" data-taal="it" lang="it" hidden>Fai domande alla tua IA su ciò che vedi sullo schermo.</p>
     </div>
   </header>
 
-  <p>Glimp is een extensie voor Chrome, Edge en Brave met een zijpaneel. Je stelt een vraag over de pagina die je bekijkt, en Glimp stuurt (als jij dat wilt) het adres, de geselecteerde tekst, de paginatekst of een schermafbeelding mee naar de AI die jij kiest.</p>
+  <div class="taalblok" data-taal="nl" lang="nl">
+    <p>Glimp is een plugin (browserextensie) voor Chrome, Edge en Brave met een zijpaneel. Je stelt een vraag over de pagina die je bekijkt, en Glimp stuurt (als jij dat wilt) het adres, de geselecteerde tekst, de paginatekst of een schermafbeelding mee naar de AI die jij kiest.</p>
 
-  <a class="knop" href="glimp.zip" download>Download Glimp 0.1 (zip)</a>
-  <p class="klein">Experiment. Voor de computer: Windows, Mac, Linux, ChromeOS. Niet voor telefoons. <a href="https://github.com/brennyc86/glimp">Broncode op GitHub</a>.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Download Glimp <span class="versie">0.1.1</span> voor Chrome, Edge en Brave</a>
+    <p class="klein">Bestand: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experiment. Voor de computer: Windows, Mac, Linux, ChromeOS. Niet voor telefoons. <a href="https://github.com/brennyc86/glimp">Broncode op GitHub</a>.</p>
 
-  <div class="kaarten">
-    <div class="kaart"><h3>Jij kiest de AI</h3><p>Gemini (ook gratis), Claude, OpenAI of Grok met je eigen sleutel. Of zonder sleutel: Glimp opent je eigen chat met de vraag erin.</p></div>
-    <div class="kaart"><h3>Jouw sleutel blijft van jou</h3><p>Glimp heeft geen server. Je sleutel blijft op je eigen computer en gaat alleen naar de dienst die je kiest.</p></div>
-    <div class="kaart"><h3>Alleen na een klik</h3><p>Glimp leest niets op de achtergrond en stuurt alleen wat jij aanvinkt. Je ziet altijd wat er meeging.</p></div>
+    <div class="kaarten">
+      <div class="kaart"><h3>Jij kiest de AI</h3><p>Gemini (ook gratis), Claude, OpenAI of Grok met je eigen sleutel. Of zonder sleutel: Glimp opent je eigen chat met de vraag erin.</p></div>
+      <div class="kaart"><h3>Jouw sleutel blijft van jou</h3><p>Glimp heeft geen server. Je sleutel blijft op je eigen computer en gaat alleen naar de dienst die je kiest.</p></div>
+      <div class="kaart"><h3>Alleen na een klik</h3><p>Glimp leest niets op de achtergrond en stuurt alleen wat jij aanvinkt. Je ziet altijd wat er meeging.</p></div>
+      <div class="kaart"><h3>Spreekt jouw taal</h3><p>Glimp volgt de taal van je browser: Nederlands, Engels, Duits, Frans, Spaans of Italiaans.</p></div>
+    </div>
+
+    <h2>Installeren</h2>
+    <ol>
+      <li>Download het zip-bestand hierboven en pak het uit. Laat de map staan waar hij staat.</li>
+      <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
+      <li>Zet rechtsboven <strong>Ontwikkelaarsmodus</strong> aan.</li>
+      <li>Klik <strong>Uitgepakte extensie laden</strong> en kies de uitgepakte map (daarin staat <code>manifest.json</code>).</li>
+      <li>Zet Glimp vast via het puzzelstukje in de werkbalk. Klik op de zeppelin, of druk <strong>Alt+Shift+G</strong>.</li>
+    </ol>
+
+    <h2>Gratis Gemini-sleutel koppelen</h2>
+    <ol>
+      <li>Ga naar <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> en log in met je Google-account.</li>
+      <li>Klik <strong>Create API key</strong> en kopieer de sleutel.</li>
+      <li>Open Glimp, klik op het tandwiel, kies <strong>Google Gemini</strong> en plak de sleutel.</li>
+      <li>Klik <strong>Modellen ophalen</strong> (test of de sleutel werkt) en <strong>Opslaan</strong>.</li>
+    </ol>
+    <p class="let-op">Gratis betekent: een beperkt aantal vragen per minuut en per dag, en Google mag invoer van de gratis laag gebruiken om zijn diensten te verbeteren. Een abonnement zoals ChatGPT Plus of Claude Pro geeft <strong>geen</strong> sleutel: kies dan <em>Geen sleutel: open mijn eigen chat</em>.</p>
+
+    <h2>Wat kan het per koppeling</h2>
+    <div class="tabel">
+    <table>
+      <thead><tr><td></td><th scope="col">Eigen chat (geen sleutel)</th><th scope="col">Gemini gratis</th><th scope="col">Betaalde sleutel</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vraag met adres, selectie, paginatekst</th><td>ja, tot ~12.000 tekens</td><td>ja, tot 30.000</td><td>ja, tot 150.000</td></tr>
+        <tr><th scope="row">Antwoord in het zijpaneel, doorvragen</th><td>nee, in je chat-tabblad</td><td>ja</td><td>ja</td></tr>
+        <tr><th scope="row">Schermafbeelding meesturen</th><td>nee</td><td>ja</td><td>ja (als het model beelden ziet)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Privacy</h2>
+    <p>Geen tracking, geen eigen server, gesprekken worden niet bewaard. Lees de <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacyverklaring</a> en het <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">ontwerp</a>.</p>
+
+    <footer>Glimp is een experiment van Brendan, gebouwd door Claude.</footer>
   </div>
+  <div class="taalblok" data-taal="en" lang="en-GB" hidden>
+    <p>Glimp is a plugin (browser extension) for Chrome, Edge and Brave with a side panel. You ask a question about the page you are looking at, and Glimp sends (if you want it to) the address, the selected text, the page text or a screenshot to the AI of your choice.</p>
 
-  <h2>Installeren</h2>
-  <ol>
-    <li>Download <a href="glimp.zip">glimp.zip</a> en pak hem uit. Laat de map staan waar hij staat.</li>
-    <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
-    <li>Zet rechtsboven <strong>Ontwikkelaarsmodus</strong> aan.</li>
-    <li>Klik <strong>Uitgepakte extensie laden</strong> en kies de uitgepakte map (daarin staat <code>manifest.json</code>).</li>
-    <li>Zet Glimp vast via het puzzelstukje in de werkbalk. Klik op de zeppelin, of druk <strong>Alt+Shift+G</strong>.</li>
-  </ol>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Download Glimp <span class="versie">0.1.1</span> for Chrome, Edge and Brave</a>
+    <p class="klein">File: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experimental. For computers: Windows, Mac, Linux, ChromeOS. Not for phones. <a href="https://github.com/brennyc86/glimp">Source code on GitHub</a>.</p>
 
-  <h2>Gratis Gemini-sleutel koppelen</h2>
-  <ol>
-    <li>Ga naar <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> en log in met je Google-account.</li>
-    <li>Klik <strong>Create API key</strong> en kopieer de sleutel.</li>
-    <li>Open Glimp, klik op het tandwiel, kies <strong>Google Gemini</strong> en plak de sleutel.</li>
-    <li>Klik <strong>Modellen ophalen</strong> (test of de sleutel werkt) en <strong>Opslaan</strong>.</li>
-  </ol>
-  <p class="let-op">Gratis betekent: een beperkt aantal vragen per minuut en per dag, en Google mag invoer van de gratis laag gebruiken om zijn diensten te verbeteren. Een abonnement zoals ChatGPT Plus of Claude Pro geeft géén sleutel: kies dan <em>Geen sleutel: open mijn eigen chat</em>.</p>
+    <div class="kaarten">
+      <div class="kaart"><h3>You choose the AI</h3><p>Gemini (free as well), Claude, OpenAI or Grok with your own key. Or without a key: Glimp opens your own chat with the question already in it.</p></div>
+      <div class="kaart"><h3>Your key stays yours</h3><p>Glimp has no server. Your key stays on your own computer and only goes to the service you choose.</p></div>
+      <div class="kaart"><h3>Only after a click</h3><p>Glimp reads nothing in the background and only sends what you tick. You can always see what was sent.</p></div>
+      <div class="kaart"><h3>Speaks your language</h3><p>Glimp follows the language of your browser: Dutch, English, German, French, Spanish or Italian.</p></div>
+    </div>
 
-  <h2>Wat kan het per koppeling</h2>
-  <div class="tabel">
-  <table>
-    <thead><tr><th></th><th>Eigen chat (geen sleutel)</th><th>Gemini gratis</th><th>Betaalde sleutel</th></tr></thead>
-    <tbody>
-      <tr><th>Vraag met adres, selectie, paginatekst</th><td>ja, tot ~12.000 tekens</td><td>ja, tot 30.000</td><td>ja, tot 150.000</td></tr>
-      <tr><th>Antwoord in het zijpaneel, doorvragen</th><td>nee, in je chat-tabblad</td><td>ja</td><td>ja</td></tr>
-      <tr><th>Schermafbeelding meesturen</th><td>nee</td><td>ja</td><td>ja (als het model beelden ziet)</td></tr>
-    </tbody>
-  </table>
+    <h2>Installing</h2>
+    <ol>
+      <li>Download the zip file above and unzip it. Leave the folder where it is.</li>
+      <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
+      <li>Turn on <strong>Developer mode</strong> in the top right-hand corner.</li>
+      <li>Click <strong>Load unpacked</strong> and choose the unzipped folder (the one containing <code>manifest.json</code>).</li>
+      <li>Pin Glimp using the puzzle-piece icon in the toolbar. Click the airship, or press <strong>Alt+Shift+G</strong>.</li>
+    </ol>
+
+    <h2>Connecting a free Gemini key</h2>
+    <ol>
+      <li>Go to <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
+      <li>Click <strong>Create API key</strong> and copy the key.</li>
+      <li>Open Glimp, click the cog, choose <strong>Google Gemini</strong> and paste the key.</li>
+      <li>Click <strong>Fetch models</strong> (this checks that the key works) and then <strong>Save</strong>.</li>
+    </ol>
+    <p class="let-op">Free means a limited number of questions per minute and per day, and Google may use what you send via the free tier to improve its services. A subscription such as ChatGPT Plus or Claude Pro does <strong>not</strong> give you a key: in that case, choose <em>No key: open my own chat</em>.</p>
+
+    <h2>What each connection can do</h2>
+    <div class="tabel">
+    <table>
+      <thead><tr><td></td><th scope="col">Own chat (no key)</th><th scope="col">Gemini free</th><th scope="col">Paid key</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Question with address, selection, page text</th><td>yes, up to ~12,000 characters</td><td>yes, up to 30,000</td><td>yes, up to 150,000</td></tr>
+        <tr><th scope="row">Answer in the side panel, follow-up questions</th><td>no, in your chat tab</td><td>yes</td><td>yes</td></tr>
+        <tr><th scope="row">Send a screenshot</th><td>no</td><td>yes</td><td>yes (if the model can see images)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Privacy</h2>
+    <p>No tracking, no server of our own, conversations are not stored. Read the <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacy statement</a> and the <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">design notes</a> (both in Dutch).</p>
+
+    <footer>Glimp is an experiment by Brendan, built by Claude.</footer>
   </div>
+  <div class="taalblok" data-taal="de" lang="de" hidden>
+    <p>Glimp ist ein Plugin (Browsererweiterung) für Chrome, Edge und Brave mit einer Seitenleiste. Du stellst eine Frage zu der Seite, die du dir ansiehst, und Glimp schickt (wenn du willst) die Adresse, den markierten Text, den Seitentext oder einen Screenshot an die KI deiner Wahl.</p>
 
-  <h2>Privacy</h2>
-  <p>Geen tracking, geen eigen server, gesprekken worden niet bewaard. Lees de <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">privacyverklaring</a> en het <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">ontwerp</a>.</p>
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Glimp <span class="versie">0.1.1</span> für Chrome, Edge und Brave herunterladen</a>
+    <p class="klein">Datei: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experiment. Für den Computer: Windows, Mac, Linux, ChromeOS. Nicht für Smartphones. <a href="https://github.com/brennyc86/glimp">Quellcode auf GitHub</a>.</p>
 
-  <footer>Glimp is een experiment van Brendan, gebouwd door Claude.</footer>
+    <div class="kaarten">
+      <div class="kaart"><h3>Du wählst die KI</h3><p>Gemini (auch kostenlos), Claude, OpenAI oder Grok mit deinem eigenen Schlüssel. Oder ohne Schlüssel: Glimp öffnet deinen eigenen Chat mit der Frage darin.</p></div>
+      <div class="kaart"><h3>Dein Schlüssel bleibt deiner</h3><p>Glimp hat keinen Server. Dein Schlüssel bleibt auf deinem eigenen Computer und geht nur an den Dienst, den du wählst.</p></div>
+      <div class="kaart"><h3>Nur nach einem Klick</h3><p>Glimp liest nichts im Hintergrund und schickt nur, was du ankreuzt. Du siehst immer, was mitgeschickt wurde.</p></div>
+      <div class="kaart"><h3>Spricht deine Sprache</h3><p>Glimp folgt der Sprache deines Browsers: Niederländisch, Englisch, Deutsch, Französisch, Spanisch oder Italienisch.</p></div>
+    </div>
+
+    <h2>Installieren</h2>
+    <ol>
+      <li>Lade die ZIP-Datei oben herunter und entpacke sie. Lass den Ordner dort, wo er ist.</li>
+      <li>Öffne <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
+      <li>Schalte oben rechts den <strong>Entwicklermodus</strong> ein.</li>
+      <li>Klicke auf <strong>Entpackte Erweiterung laden</strong> und wähle den entpackten Ordner (darin liegt <code>manifest.json</code>).</li>
+      <li>Hefte Glimp über das Puzzleteil in der Symbolleiste an. Klicke auf den Zeppelin oder drücke <strong>Alt+Umschalt+G</strong>.</li>
+    </ol>
+
+    <h2>Kostenlosen Gemini-Schlüssel verbinden</h2>
+    <ol>
+      <li>Gehe zu <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> und melde dich mit deinem Google-Konto an.</li>
+      <li>Klicke auf <strong>Create API key</strong> und kopiere den Schlüssel.</li>
+      <li>Öffne Glimp, klicke auf das Zahnrad, wähle <strong>Google Gemini</strong> und füge den Schlüssel ein.</li>
+      <li>Klicke auf <strong>Modelle abrufen</strong> (prüft, ob der Schlüssel funktioniert) und dann auf <strong>Speichern</strong>.</li>
+    </ol>
+    <p class="let-op">Kostenlos heißt: eine begrenzte Zahl von Fragen pro Minute und pro Tag, und Google darf Eingaben aus der kostenlosen Stufe nutzen, um seine Dienste zu verbessern. Ein Abo wie ChatGPT Plus oder Claude Pro enthält <strong>keinen</strong> Schlüssel: Wähle dann <em>Kein Schlüssel: meinen eigenen Chat öffnen</em>.</p>
+
+    <h2>Was jede Verbindung kann</h2>
+    <div class="tabel">
+    <table>
+      <thead><tr><td></td><th scope="col">Eigener Chat (kein Schlüssel)</th><th scope="col">Gemini kostenlos</th><th scope="col">Kostenpflichtiger Schlüssel</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frage mit Adresse, Auswahl, Seitentext</th><td>ja, bis ca. 12.000 Zeichen</td><td>ja, bis 30.000</td><td>ja, bis 150.000</td></tr>
+        <tr><th scope="row">Antwort in der Seitenleiste, Nachfragen</th><td>nein, im Chat-Tab</td><td>ja</td><td>ja</td></tr>
+        <tr><th scope="row">Screenshot mitschicken</th><td>nein</td><td>ja</td><td>ja (wenn das Modell Bilder sieht)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Datenschutz</h2>
+    <p>Kein Tracking, kein eigener Server, Gespräche werden nicht gespeichert. Lies die <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">Datenschutzerklärung</a> und das <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">Konzept</a> (beide auf Niederländisch).</p>
+
+    <footer>Glimp ist ein Experiment von Brendan, gebaut von Claude.</footer>
+  </div>
+  <div class="taalblok" data-taal="fr" lang="fr" hidden>
+    <p>Glimp est un plugin (extension de navigateur) pour Chrome, Edge et Brave, avec un panneau latéral. Vous posez une question sur la page que vous regardez, et Glimp envoie (si vous le souhaitez) l’adresse, le texte sélectionné, le texte de la page ou une capture d’écran à l’IA de votre choix.</p>
+
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Télécharger Glimp <span class="versie">0.1.1</span> pour Chrome, Edge et Brave</a>
+    <p class="klein">Fichier&nbsp;: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Expérimental. Pour ordinateur&nbsp;: Windows, Mac, Linux, ChromeOS. Pas pour les téléphones. <a href="https://github.com/brennyc86/glimp">Code source sur GitHub</a>.</p>
+
+    <div class="kaarten">
+      <div class="kaart"><h3>Vous choisissez l’IA</h3><p>Gemini (gratuit aussi), Claude, OpenAI ou Grok avec votre propre clé. Ou sans clé&nbsp;: Glimp ouvre votre propre chat avec la question déjà dedans.</p></div>
+      <div class="kaart"><h3>Votre clé reste à vous</h3><p>Glimp n’a pas de serveur. Votre clé reste sur votre ordinateur et ne va qu’au service que vous choisissez.</p></div>
+      <div class="kaart"><h3>Seulement après un clic</h3><p>Glimp ne lit rien en arrière-plan et n’envoie que ce que vous cochez. Vous voyez toujours ce qui a été envoyé.</p></div>
+      <div class="kaart"><h3>Parle votre langue</h3><p>Glimp suit la langue de votre navigateur&nbsp;: néerlandais, anglais, allemand, français, espagnol ou italien.</p></div>
+    </div>
+
+    <h2>Installation</h2>
+    <ol>
+      <li>Téléchargez le fichier zip ci-dessus et décompressez-le. Laissez le dossier là où il est.</li>
+      <li>Ouvrez <code>chrome://extensions</code> (Edge&nbsp;: <code>edge://extensions</code>, Brave&nbsp;: <code>brave://extensions</code>).</li>
+      <li>Activez le <strong>Mode développeur</strong> en haut à droite.</li>
+      <li>Cliquez sur <strong>Charger l’extension non empaquetée</strong> et choisissez le dossier décompressé (celui qui contient <code>manifest.json</code>).</li>
+      <li>Épinglez Glimp via la pièce de puzzle dans la barre d’outils. Cliquez sur le dirigeable ou appuyez sur <strong>Alt+Maj+G</strong>.</li>
+    </ol>
+
+    <h2>Connecter une clé Gemini gratuite</h2>
+    <ol>
+      <li>Allez sur <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> et connectez-vous avec votre compte Google.</li>
+      <li>Cliquez sur <strong>Create API key</strong> et copiez la clé.</li>
+      <li>Ouvrez Glimp, cliquez sur la roue dentée, choisissez <strong>Google Gemini</strong> et collez la clé.</li>
+      <li>Cliquez sur <strong>Récupérer les modèles</strong> (cela vérifie que la clé fonctionne), puis sur <strong>Enregistrer</strong>.</li>
+    </ol>
+    <p class="let-op">Gratuit signifie&nbsp;: un nombre limité de questions par minute et par jour, et Google peut utiliser ce que vous envoyez au niveau gratuit pour améliorer ses services. Un abonnement comme ChatGPT Plus ou Claude Pro ne donne <strong>pas</strong> de clé&nbsp;: choisissez alors <em>Sans clé&nbsp;: ouvrir mon propre chat</em>.</p>
+
+    <h2>Ce que permet chaque connexion</h2>
+    <div class="tabel">
+    <table>
+      <thead><tr><td></td><th scope="col">Mon chat (sans clé)</th><th scope="col">Gemini gratuit</th><th scope="col">Clé payante</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Question avec adresse, sélection, texte de la page</th><td>oui, jusqu’à ~12&#8239;000 caractères</td><td>oui, jusqu’à 30&#8239;000</td><td>oui, jusqu’à 150&#8239;000</td></tr>
+        <tr><th scope="row">Réponse dans le panneau latéral, questions de suivi</th><td>non, dans l’onglet du chat</td><td>oui</td><td>oui</td></tr>
+        <tr><th scope="row">Envoyer une capture d’écran</th><td>non</td><td>oui</td><td>oui (si le modèle voit les images)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Confidentialité</h2>
+    <p>Aucun pistage, aucun serveur à nous, les conversations ne sont pas conservées. Lisez la <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">politique de confidentialité</a> et la <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">conception</a> (en néerlandais).</p>
+
+    <footer>Glimp est une expérience de Brendan, réalisée par Claude.</footer>
+  </div>
+  <div class="taalblok" data-taal="es" lang="es" hidden>
+    <p>Glimp es un plugin (extensión de navegador) para Chrome, Edge y Brave con un panel lateral. Haces una pregunta sobre la página que estás viendo y Glimp envía (si tú quieres) la dirección, el texto seleccionado, el texto de la página o una captura de pantalla a la IA que elijas.</p>
+
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Descargar Glimp <span class="versie">0.1.1</span> para Chrome, Edge y Brave</a>
+    <p class="klein">Archivo: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Experimental. Para ordenador: Windows, Mac, Linux, ChromeOS. No para móviles. <a href="https://github.com/brennyc86/glimp">Código fuente en GitHub</a>.</p>
+
+    <div class="kaarten">
+      <div class="kaart"><h3>Tú eliges la IA</h3><p>Gemini (también gratis), Claude, OpenAI o Grok con tu propia clave. O sin clave: Glimp abre tu propio chat con la pregunta ya escrita.</p></div>
+      <div class="kaart"><h3>Tu clave sigue siendo tuya</h3><p>Glimp no tiene servidor. Tu clave se queda en tu ordenador y solo va al servicio que elijas.</p></div>
+      <div class="kaart"><h3>Solo después de un clic</h3><p>Glimp no lee nada en segundo plano y solo envía lo que marques. Siempre ves lo que se ha enviado.</p></div>
+      <div class="kaart"><h3>Habla tu idioma</h3><p>Glimp sigue el idioma de tu navegador: neerlandés, inglés, alemán, francés, español o italiano.</p></div>
+    </div>
+
+    <h2>Instalación</h2>
+    <ol>
+      <li>Descarga el archivo zip de arriba y descomprímelo. Deja la carpeta donde está.</li>
+      <li>Abre <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
+      <li>Activa el <strong>Modo de desarrollador</strong> arriba a la derecha.</li>
+      <li>Haz clic en <strong>Cargar descomprimida</strong> y elige la carpeta descomprimida (la que contiene <code>manifest.json</code>).</li>
+      <li>Fija Glimp con el icono de la pieza de puzle de la barra de herramientas. Haz clic en el dirigible o pulsa <strong>Alt+Mayús+G</strong>.</li>
+    </ol>
+
+    <h2>Conectar una clave gratuita de Gemini</h2>
+    <ol>
+      <li>Ve a <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> e inicia sesión con tu cuenta de Google.</li>
+      <li>Haz clic en <strong>Create API key</strong> y copia la clave.</li>
+      <li>Abre Glimp, haz clic en la rueda dentada, elige <strong>Google Gemini</strong> y pega la clave.</li>
+      <li>Haz clic en <strong>Obtener modelos</strong> (comprueba que la clave funciona) y después en <strong>Guardar</strong>.</li>
+    </ol>
+    <p class="let-op">Gratis significa: un número limitado de preguntas por minuto y por día, y Google puede usar lo que envías en el nivel gratuito para mejorar sus servicios. Una suscripción como ChatGPT Plus o Claude Pro <strong>no</strong> da clave: en ese caso elige <em>Sin clave: abrir mi propio chat</em>.</p>
+
+    <h2>Qué puede hacer cada conexión</h2>
+    <div class="tabel">
+    <table>
+      <thead><tr><td></td><th scope="col">Chat propio (sin clave)</th><th scope="col">Gemini gratis</th><th scope="col">Clave de pago</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pregunta con dirección, selección, texto de la página</th><td>sí, hasta ~12.000 caracteres</td><td>sí, hasta 30.000</td><td>sí, hasta 150.000</td></tr>
+        <tr><th scope="row">Respuesta en el panel lateral, preguntas de seguimiento</th><td>no, en la pestaña del chat</td><td>sí</td><td>sí</td></tr>
+        <tr><th scope="row">Enviar una captura de pantalla</th><td>no</td><td>sí</td><td>sí (si el modelo ve imágenes)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Privacidad</h2>
+    <p>Sin rastreo, sin servidor propio, las conversaciones no se guardan. Lee la <a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">política de privacidad</a> y el <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">diseño</a> (en neerlandés).</p>
+
+    <footer>Glimp es un experimento de Brendan, creado por Claude.</footer>
+  </div>
+  <div class="taalblok" data-taal="it" lang="it" hidden>
+    <p>Glimp è un plugin (estensione del browser) per Chrome, Edge e Brave con un pannello laterale. Fai una domanda sulla pagina che stai guardando e Glimp invia (se lo vuoi) l’indirizzo, il testo selezionato, il testo della pagina o uno screenshot all’IA che scegli tu.</p>
+
+    <a class="knop" href="download/glimp-plugin-chrome-edge-brave-0.1.1.zip" download>Scarica Glimp <span class="versie">0.1.1</span> per Chrome, Edge e Brave</a>
+    <p class="klein">File: <code>glimp-plugin-chrome-edge-brave-0.1.1.zip</code>. Sperimentale. Per computer: Windows, Mac, Linux, ChromeOS. Non per smartphone. <a href="https://github.com/brennyc86/glimp">Codice sorgente su GitHub</a>.</p>
+
+    <div class="kaarten">
+      <div class="kaart"><h3>Scegli tu l’IA</h3><p>Gemini (anche gratis), Claude, OpenAI o Grok con la tua chiave. Oppure senza chiave: Glimp apre la tua chat con la domanda già dentro.</p></div>
+      <div class="kaart"><h3>La tua chiave resta tua</h3><p>Glimp non ha un server. La tua chiave resta sul tuo computer e va solo al servizio che scegli.</p></div>
+      <div class="kaart"><h3>Solo dopo un clic</h3><p>Glimp non legge nulla in background e invia solo ciò che spunti. Vedi sempre cosa è stato inviato.</p></div>
+      <div class="kaart"><h3>Parla la tua lingua</h3><p>Glimp segue la lingua del tuo browser: olandese, inglese, tedesco, francese, spagnolo o italiano.</p></div>
+    </div>
+
+    <h2>Installazione</h2>
+    <ol>
+      <li>Scarica il file zip qui sopra ed estrailo. Lascia la cartella dove si trova.</li>
+      <li>Apri <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>, Brave: <code>brave://extensions</code>).</li>
+      <li>Attiva la <strong>Modalità sviluppatore</strong> in alto a destra.</li>
+      <li>Fai clic su <strong>Carica estensione non pacchettizzata</strong> e scegli la cartella estratta (quella che contiene <code>manifest.json</code>).</li>
+      <li>Fissa Glimp tramite l’icona del puzzle nella barra degli strumenti. Fai clic sul dirigibile o premi <strong>Alt+Maiusc+G</strong>.</li>
+    </ol>
+
+    <h2>Collegare una chiave Gemini gratuita</h2>
+    <ol>
+      <li>Vai su <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> e accedi con il tuo account Google.</li>
+      <li>Fai clic su <strong>Create API key</strong> e copia la chiave.</li>
+      <li>Apri Glimp, fai clic sull’ingranaggio, scegli <strong>Google Gemini</strong> e incolla la chiave.</li>
+      <li>Fai clic su <strong>Recupera modelli</strong> (verifica che la chiave funzioni) e poi su <strong>Salva</strong>.</li>
+    </ol>
+    <p class="let-op">Gratis significa: un numero limitato di domande al minuto e al giorno, e Google può usare ciò che invii con il livello gratuito per migliorare i suoi servizi. Un abbonamento come ChatGPT Plus o Claude Pro <strong>non</strong> dà una chiave: in quel caso scegli <em>Senza chiave: apri la mia chat</em>.</p>
+
+    <h2>Cosa può fare ogni collegamento</h2>
+    <div class="tabel">
+    <table>
+      <thead><tr><td></td><th scope="col">La mia chat (senza chiave)</th><th scope="col">Gemini gratis</th><th scope="col">Chiave a pagamento</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Domanda con indirizzo, selezione, testo della pagina</th><td>sì, fino a ~12.000 caratteri</td><td>sì, fino a 30.000</td><td>sì, fino a 150.000</td></tr>
+        <tr><th scope="row">Risposta nel pannello laterale, domande successive</th><td>no, nella scheda della chat</td><td>sì</td><td>sì</td></tr>
+        <tr><th scope="row">Inviare uno screenshot</th><td>no</td><td>sì</td><td>sì (se il modello vede le immagini)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Privacy</h2>
+    <p>Nessun tracciamento, nessun server nostro, le conversazioni non vengono salvate. Leggi l’<a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md">informativa sulla privacy</a> e il <a href="https://github.com/brennyc86/glimp/blob/main/ONTWERP.md">progetto</a> (in olandese).</p>
+
+    <footer>Glimp è un esperimento di Brendan, realizzato da Claude.</footer>
+  </div>
 </main>
+<script>
+  // Taalkeuze: ?taal=xx, anders de vorige keuze (localStorage), anders de taal van de browser, anders Nederlands.
+  (function () {
+    var META = {"nl": {"lang": "nl", "titel": "Glimp: vraag je eigen AI naar wat je bekijkt", "omschrijving": "Glimp is een browserplugin voor Chrome, Edge en Brave: stel je eigen AI (Gemini, Claude, OpenAI, Grok) een vraag over de pagina die je bekijkt.", "logo": "Glimp-logo: een zeppelin die van bovenaf meekijkt", "nav": "Taal kiezen"}, "en": {"lang": "en-GB", "titel": "Glimp: ask your own AI about what you are looking at", "omschrijving": "Glimp is a browser plugin for Chrome, Edge and Brave: ask your own AI (Gemini, Claude, OpenAI, Grok) about the page you are looking at.", "logo": "Glimp logo: an airship looking down from above", "nav": "Choose language"}, "de": {"lang": "de", "titel": "Glimp: Frag deine eigene KI nach dem, was du dir ansiehst", "omschrijving": "Glimp ist ein Browser-Plugin für Chrome, Edge und Brave: Stell deiner eigenen KI (Gemini, Claude, OpenAI, Grok) eine Frage zu der Seite, die du dir ansiehst.", "logo": "Glimp-Logo: ein Zeppelin, der von oben zuschaut", "nav": "Sprache wählen"}, "fr": {"lang": "fr", "titel": "Glimp : interrogez votre propre IA sur ce que vous regardez", "omschrijving": "Glimp est un plugin de navigateur pour Chrome, Edge et Brave : posez une question à votre propre IA (Gemini, Claude, OpenAI, Grok) sur la page que vous regardez.", "logo": "Logo de Glimp : un dirigeable qui observe d’en haut", "nav": "Choisir la langue"}, "es": {"lang": "es", "titel": "Glimp: pregunta a tu propia IA sobre lo que estás viendo", "omschrijving": "Glimp es un plugin de navegador para Chrome, Edge y Brave: pregunta a tu propia IA (Gemini, Claude, OpenAI, Grok) sobre la página que estás viendo.", "logo": "Logotipo de Glimp: un dirigible que mira desde arriba", "nav": "Elegir idioma"}, "it": {"lang": "it", "titel": "Glimp: fai domande alla tua IA su ciò che stai guardando", "omschrijving": "Glimp è un plugin per Chrome, Edge e Brave: fai domande alla tua IA (Gemini, Claude, OpenAI, Grok) sulla pagina che stai guardando.", "logo": "Logo di Glimp: un dirigibile che osserva dall’alto", "nav": "Scegli la lingua"}};
+    var TALEN = Object.keys(META);
+    function kies(taal, bewaar) {
+      var m = META[taal];
+      document.documentElement.lang = m.lang;
+      document.title = m.titel;
+      document.querySelector('meta[name="description"]').setAttribute('content', m.omschrijving);
+      document.getElementById('logo').alt = m.logo;
+      document.getElementById('talen').setAttribute('aria-label', m.nav);
+      document.querySelectorAll('[data-taal]').forEach(function (el) { el.hidden = el.getAttribute('data-taal') !== taal; });
+      document.querySelectorAll('[data-kies]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-kies') === taal)); });
+      if (bewaar) { try { localStorage.setItem('glimp-taal', taal); } catch (e) {} }
+    }
+    function eerste() {
+      var gevraagd = (new URLSearchParams(location.search).get('taal') || '').toLowerCase();
+      if (TALEN.indexOf(gevraagd) >= 0) return gevraagd;
+      try { var opgeslagen = localStorage.getItem('glimp-taal'); if (TALEN.indexOf(opgeslagen) >= 0) return opgeslagen; } catch (e) {}
+      var voorkeur = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < voorkeur.length; i++) {
+        var t = String(voorkeur[i]).toLowerCase().split('-')[0];
+        if (TALEN.indexOf(t) >= 0) return t;
+      }
+      return 'nl';
+    }
+    document.querySelectorAll('[data-kies]').forEach(function (b) {
+      b.addEventListener('click', function () { kies(b.getAttribute('data-kies'), true); });
+    });
+    document.getElementById('talen').hidden = false;
+    kies(eerste(), false);
+  })();
+</script>
 </body>
 </html>

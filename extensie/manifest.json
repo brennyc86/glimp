@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Glimp",
-  "short_name": "Glimp",
-  "version": "0.1.0",
-  "description": "Vraag je eigen AI naar wat er op je scherm staat. Jij kiest de dienst en gebruikt je eigen sleutel.",
+  "name": "__MSG_extNaam__",
+  "short_name": "__MSG_extNaam__",
+  "version": "0.1.1",
+  "default_locale": "nl",
+  "description": "__MSG_extOmschrijving__",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "iconen/icoon-16.png",
@@ -12,7 +13,7 @@
     "128": "iconen/icoon-128.png"
   },
   "action": {
-    "default_title": "Glimp openen",
+    "default_title": "__MSG_extOpenen__",
     "default_icon": {
       "16": "iconen/icoon-16.png",
       "32": "iconen/icoon-32.png"
@@ -24,12 +25,21 @@
   "background": {
     "service_worker": "achtergrond.js"
   },
-  "permissions": ["activeTab", "sidePanel", "storage", "scripting"],
-  "optional_host_permissions": ["<all_urls>"],
+  "permissions": [
+    "activeTab",
+    "sidePanel",
+    "storage",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Alt+Shift+G" },
-      "description": "Glimp openen"
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "__MSG_extOpenen__"
     }
   }
 }

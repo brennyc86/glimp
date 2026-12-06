@@ -4,6 +4,7 @@ import {
   mogelijkheden, bouwBericht, vraagAan, haalModellen, GlimpFout,
 } from './diensten.js';
 import { toonMarkdown } from './opmaak.js';
+import { t, getal, vertaal } from './taal.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -59,14 +60,14 @@ function werkPaginaregelBij() {
     try {
       const tab = await doelTab();
       if (tab?.title) {
-        regel.textContent = 'Je kijkt naar: ' + tab.title;
+        regel.textContent = t('jeKijktNaar', tab.title);
         regel.title = tab.url || tab.title;
       } else {
-        regel.textContent = 'Huidig tabblad (Glimp leest pas mee als jij iets vraagt)';
+        regel.textContent = t('huidigTabblad');
         regel.title = '';
       }
     } catch {
-      regel.textContent = 'Geen tabblad gevonden';
+      regel.textContent = t('geenTabblad');
     }
   }, 120);
 }
@@ -115,9 +116,9 @@ async function leesPagina(tab, max) {
   } catch (fout) {
     const b = String(fout?.message || fout);
     if (isBeschermd(b) || isBeschermd(tab.url || '')) {
-      throw new ToegangFout('Op deze pagina mag geen enkele extensie meelezen (de browser beschermt hem). Open een gewone webpagina.', { beschermd: true });
+      throw new ToegangFout(t('paginaBeschermd'), { beschermd: true });
     }
-    throw new ToegangFout('Glimp mag dit tabblad nog niet lezen.');
+    throw new ToegangFout(t('geenToegang'));
   }
 }
 
@@ -127,8 +128,8 @@ async function maakSchermafbeelding(tab) {
     dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 80 });
   } catch (fout) {
     const b = String(fout?.message || fout);
-    if (isBeschermd(b)) throw new ToegangFout('Van deze pagina mag geen schermafbeelding worden gemaakt.', { beschermd: true });
-    throw new ToegangFout('Glimp mag van dit tabblad nog geen schermafbeelding maken.');
+    if (isBeschermd(b)) throw new ToegangFout(t('beeldBeschermd'), { beschermd: true });
+    throw new ToegangFout(t('beeldGeenToegang'));
   }
   return verklein(dataUrl, 1568);
 }
@@ -157,7 +158,7 @@ async function verklein(dataUrl, max) {
 // Leest wat jij hebt aangevinkt. Geeft ook een korte samenvatting terug voor in het gesprek.
 async function verzamel(wat, mog) {
   const tab = await doelTab();
-  if (!tab) throw new ToegangFout('Geen tabblad gevonden.');
+  if (!tab) throw new ToegangFout(t('geenTabblad'));
   const ctx = {};
   const samen = [];
   const nodigPagina = wat.adres || wat.selectie || wat.tekst;
@@ -166,27 +167,27 @@ async function verzamel(wat, mog) {
     if (wat.adres) {
       ctx.titel = p.titel;
       ctx.adres = p.adres;
-      samen.push('adres');
+      samen.push(t('samenAdres'));
     }
     if (wat.selectie && p.selectie) {
       ctx.selectie = p.selectie;
-      samen.push('selectie (' + getal(p.selectie.length) + ' tekens)');
+      samen.push(t('samenSelectie', getal(p.selectie.length)));
     }
     if (wat.tekst && p.tekst) {
       ctx.tekst = p.tekst;
       ctx.tekstVolledig = p.tekstVolledig;
-      samen.push('paginatekst (' + getal(p.tekst.length) + (p.tekstVolledig > p.tekst.length ? ' van ' + getal(p.tekstVolledig) : '') + ' tekens)');
+      samen.push(p.tekstVolledig > p.tekst.length
+        ? t('samenTekstVan', getal(p.tekst.length), getal(p.tekstVolledig))
+        : t('samenTekst', getal(p.tekst.length)));
       if (!ctx.titel) ctx.titel = p.titel;
     }
   }
   if (wat.beeld && mog.beelden) {
     ctx.beeld = await maakSchermafbeelding(tab);
-    samen.push('schermafbeelding');
+    samen.push(t('samenBeeld'));
   }
   return { ctx, samen };
 }
-
-const getal = (n) => Number(n).toLocaleString('nl-NL');
 
 // ---------- gesprek tonen ----------
 
@@ -195,7 +196,7 @@ function voegBerichtToe({ rol, tekst = '', markdown = false, mee = null, klassen
   const li = $('sjabloon-bericht').content.firstElementChild.cloneNode(true);
   li.classList.add(rol, ...klassen);
   li.querySelector('.bericht-wie').textContent =
-    rol === 'gebruiker' ? 'Jij' : rol === 'voorbeeld' ? 'Voorbeeld (niet verstuurd)' : rol === 'fout' ? 'Er ging iets mis' : 'Glimp';
+    rol === 'gebruiker' ? t('wieJij') : rol === 'voorbeeld' ? t('wieVoorbeeld') : rol === 'fout' ? t('wieFout') : 'Glimp';
   zetInhoud(li, tekst, markdown);
   if (mee) {
     const det = li.querySelector('.bericht-mee');
@@ -262,12 +263,12 @@ function verbergMelding() {
 
 function toegangsMelding(fout, opnieuw) {
   if (fout.beschermd) {
-    toonMelding(fout.message + ' Je kunt de vinkjes uitzetten en toch een losse vraag stellen.');
+    toonMelding(fout.message + ' ' + t('beschermdExtra'));
     return;
   }
   toonMelding(
-    fout.message + ' Klik op het Glimp-icoon in de werkbalk terwijl dit tabblad openstaat (of druk Alt+Shift+G). Dan mag Glimp dit tabblad lezen tot je wegklikt. Of geef Glimp blijvend toegang: dan leest hij nog steeds alleen als jij op Vraag klikt.',
-    [['Blijvend toegang geven', async () => {
+    fout.message + ' ' + t('toegangUitleg'),
+    [[t('blijvendToegang'), async () => {
       const ok = await chrome.permissions.request({ origins: ['<all_urls>'] }).catch(() => false);
       if (ok) { verbergMelding(); werkPaginaregelBij(); opnieuw?.(); }
     }]],
@@ -300,14 +301,14 @@ async function verstuur() {
   } catch (fout) {
     zetBezig(false);
     if (fout instanceof ToegangFout) toegangsMelding(fout, verstuur);
-    else toonMelding('Kon de pagina niet lezen: ' + (fout?.message || fout));
+    else toonMelding(t('leesFout', fout?.message || fout));
     return;
   }
   const { ctx, samen } = verzameld;
   const tekst = bouwBericht(vraag, samen.length ? ctx : null);
   const mee = samen.length
-    ? { samenvatting: 'Meegestuurd: ' + samen.join(', '), ruw: tekst, beeldUrl: ctx.beeld?.dataUrl }
-    : { samenvatting: 'Niets van de pagina meegestuurd', ruw: tekst };
+    ? { samenvatting: t('meegestuurd', samen.join(', ')), ruw: tekst, beeldUrl: ctx.beeld?.dataUrl }
+    : { samenvatting: t('nietsMeegestuurd'), ruw: tekst };
 
   if (!mog.antwoordInPaneel) {
     zetBezig(false);
@@ -326,7 +327,7 @@ async function verstuur() {
 
 async function haalAntwoord() {
   const dienst = DIENSTEN[inst.dienst];
-  const wacht = voegBerichtToe({ rol: 'ai', tekst: dienst.kort + ' denkt na', klassen: ['denkt'] });
+  const wacht = voegBerichtToe({ rol: 'ai', tekst: t('denktNa', dienst.kort), klassen: ['denkt'] });
   bezig = new AbortController();
   zetBezig(true);
   try {
@@ -334,30 +335,30 @@ async function haalAntwoord() {
     gesprek.push({ rol: 'ai', tekst: antwoord });
     wacht.classList.remove('denkt');
     zetInhoud(wacht, antwoord, true);
-    wacht.querySelector('.bericht-wie').textContent = dienst.kort + ' via Glimp';
-    voegActieToe(wacht, 'Kopieer', async (e) => {
-      e.target.textContent = (await kopieer(antwoord)) ? 'Gekopieerd' : 'Kopiëren lukte niet';
+    wacht.querySelector('.bericht-wie').textContent = t('viaGlimp', dienst.kort);
+    voegActieToe(wacht, t('kopieer'), async (e) => {
+      e.target.textContent = (await kopieer(antwoord)) ? t('gekopieerd') : t('kopierenMislukt');
     });
   } catch (fout) {
     wacht.classList.remove('denkt');
     // De vraag blijft in het gesprek staan, zodat "Opnieuw" hem nog eens kan sturen.
     if (fout?.name === 'AbortError') {
       wacht.classList.add('fout');
-      zetInhoud(wacht, 'Gestopt.', false);
+      zetInhoud(wacht, t('gestopt'), false);
       gesprek.pop();
     } else {
       wacht.classList.remove('ai');
       wacht.classList.add('fout');
-      wacht.querySelector('.bericht-wie').textContent = 'Er ging iets mis';
+      wacht.querySelector('.bericht-wie').textContent = t('wieFout');
       zetInhoud(wacht, String(fout?.message || fout), false);
-      voegActieToe(wacht, 'Opnieuw', () => { wacht.remove(); haalAntwoord(); });
+      voegActieToe(wacht, t('opnieuw'), () => { wacht.remove(); haalAntwoord(); });
       if (fout instanceof GlimpFout && fout.netwerk && dienst.host) {
-        voegActieToe(wacht, 'Toegang tot ' + new URL(dienst.basis).host + ' geven', async () => {
+        voegActieToe(wacht, t('toegangTot', new URL(dienst.basis).host), async () => {
           const ok = await chrome.permissions.request({ origins: [dienst.host] }).catch(() => false);
           if (ok) { wacht.remove(); haalAntwoord(); }
         });
       }
-      voegActieToe(wacht, 'Instellingen', () => openInstellingen());
+      voegActieToe(wacht, t('instellingen'), () => openInstellingen());
     }
   } finally {
     bezig = null;
@@ -367,7 +368,7 @@ async function haalAntwoord() {
 
 function zetBezig(aan) {
   const knop = $('knop-vraag');
-  knop.textContent = aan && bezig ? 'Stop' : 'Vraag';
+  knop.textContent = aan && bezig ? t('knopStop') : t('knopVraag');
   knop.disabled = aan && !bezig;
   knop.setAttribute('aria-busy', aan ? 'true' : 'false');
 }
@@ -381,16 +382,16 @@ async function openEigenChat(vraag, tekst, mee) {
 
   voegBerichtToe({ rol: 'gebruiker', tekst: vraag, mee });
   let uitleg;
-  if (metVraag) uitleg = 'Ik heb ' + chat.naam + ' geopend met je vraag erin. Het antwoord staat in dat tabblad.';
-  else if (opKlembord) uitleg = 'Ik heb ' + chat.naam + ' geopend. Je vraag met de pagina staat op je klembord: klik in het invoerveld en plak met Ctrl+V (Mac: Cmd+V).';
-  else uitleg = 'Ik heb ' + chat.naam + ' geopend, maar kon je vraag niet op het klembord zetten. Kopieer hem hieronder en plak hem in de chat.';
-  if (chat.voorinvullen && !metVraag && opKlembord) uitleg += ' (De tekst was te lang om via het adres mee te geven.)';
+  if (metVraag) uitleg = t('chatMetVraag', chat.naam);
+  else if (opKlembord) uitleg = t('chatKlembord', chat.naam);
+  else uitleg = t('chatGeenKlembord', chat.naam);
+  if (chat.voorinvullen && !metVraag && opKlembord) uitleg += ' ' + t('teLangVoorAdres');
   const info = voegBerichtToe({ rol: 'ai', tekst: uitleg });
   info.querySelector('.bericht-wie').textContent = 'Glimp';
-  voegActieToe(info, 'Kopieer vraag + pagina', async (e) => {
-    e.target.textContent = (await kopieer(tekst)) ? 'Gekopieerd' : 'Kopiëren lukte niet';
+  voegActieToe(info, t('kopieerVraagPagina'), async (e) => {
+    e.target.textContent = (await kopieer(tekst)) ? t('gekopieerd') : t('kopierenMislukt');
   });
-  voegActieToe(info, 'Liever antwoord hier? Koppel een sleutel', () => openInstellingen());
+  voegActieToe(info, t('lieverHier'), () => openInstellingen());
   await chrome.tabs.create({ url: adres, active: true });
 }
 
@@ -399,16 +400,16 @@ async function toonVoorbeeld() {
   const mog = mogelijkheden(inst);
   try {
     const { ctx, samen } = await verzamel(gekozen(), mog);
-    const vraag = $('vraag').value.trim() || '(je vraag)';
+    const vraag = $('vraag').value.trim() || t('jeVraagPlaats');
     const tekst = bouwBericht(vraag, samen.length ? ctx : null);
     voegBerichtToe({
       rol: 'voorbeeld',
-      tekst: samen.length ? 'Dit gaat mee als je nu op Vraag klikt: ' + samen.join(', ') + '.' : 'Er gaat niets van de pagina mee, alleen je vraag.',
-      mee: { samenvatting: 'Toon de volledige tekst', ruw: tekst, beeldUrl: ctx.beeld?.dataUrl },
+      tekst: samen.length ? t('voorbeeldMee', samen.join(', ')) : t('voorbeeldNiets'),
+      mee: { samenvatting: t('toonVolledig'), ruw: tekst, beeldUrl: ctx.beeld?.dataUrl },
     });
   } catch (fout) {
     if (fout instanceof ToegangFout) toegangsMelding(fout, toonVoorbeeld);
-    else toonMelding('Kon de pagina niet lezen: ' + (fout?.message || fout));
+    else toonMelding(t('leesFout', fout?.message || fout));
   }
 }
 
@@ -420,17 +421,17 @@ function werkVraagdeelBij() {
   const beeld = $('mee-beeld');
   beeld.disabled = !mog.beelden;
   if (!mog.beelden) beeld.checked = false;
-  $('keuze-beeld').title = mog.beelden ? 'Schermafbeelding van het zichtbare deel van de pagina' : mog.waaromGeenBeelden;
+  $('keuze-beeld').title = mog.beelden ? t('beeldTitel') : mog.waaromGeenBeelden;
   const hint = $('beeld-uitleg');
   hint.hidden = mog.beelden;
-  hint.textContent = mog.beelden ? '' : 'Schermafbeelding: ' + mog.waaromGeenBeelden;
+  hint.textContent = mog.beelden ? '' : t('beeldUitleg', mog.waaromGeenBeelden);
   hint.classList.add('klein');
 
   const dienst = DIENSTEN[inst.dienst];
   $('dienst-label').textContent = dienst.api
-    ? 'Gaat naar ' + dienst.kort + ' (' + mog.model + ').'
-    : 'Opent ' + (CHATS[inst.chat] || CHATS.chatgpt).naam + ' in een nieuw tabblad.';
-  $('welkom-dienst').textContent = dienst.api ? dienst.kort + ' (antwoord hier in het paneel)' : 'je eigen ' + (CHATS[inst.chat] || CHATS.chatgpt).naam;
+    ? t('gaatNaar', dienst.kort, mog.model)
+    : t('opentIn', (CHATS[inst.chat] || CHATS.chatgpt).naam);
+  $('welkom-dienst').textContent = dienst.api ? t('welkomApi', dienst.kort) : t('welkomEigen', (CHATS[inst.chat] || CHATS.chatgpt).naam);
 }
 
 // ---------- instellingen ----------
@@ -473,7 +474,7 @@ function tekenDiensten() {
     if (d.api && concept.sleutels[id]) {
       const b = document.createElement('span');
       b.className = 'dienst-gekoppeld';
-      b.textContent = 'sleutel bewaard';
+      b.textContent = t('sleutelBewaard');
       naam.append(b);
     }
     const uitleg = document.createElement('span');
@@ -494,7 +495,7 @@ function vulFormulier() {
   const chatKeuze = $('kies-chat');
   if (!chatKeuze.options.length) {
     for (const [cid, c] of Object.entries(CHATS)) {
-      chatKeuze.add(new Option(c.naam + (c.voorinvullen ? '' : ' (vraag plakken)'), cid));
+      chatKeuze.add(new Option(c.voorinvullen ? c.naam : t('vraagPlakken', c.naam), cid));
     }
   }
   chatKeuze.value = concept.chat;
@@ -503,10 +504,10 @@ function vulFormulier() {
     $('sleutel-hulp').textContent = d.sleutelHulp;
     const link = $('sleutel-link');
     link.href = d.sleutelUrl;
-    link.textContent = (id === 'gemini' ? 'Gratis sleutel aanmaken bij ' : 'Sleutel aanmaken bij ') + d.kort;
+    link.textContent = t(id === 'gemini' ? 'gratisSleutelBij' : 'sleutelBij', d.kort);
     $('sleutel').value = concept.sleutels[id] || '';
     $('sleutel').type = 'password';
-    $('knop-toon-sleutel').textContent = 'Toon';
+    $('knop-toon-sleutel').textContent = t('toon');
     $('knop-toon-sleutel').setAttribute('aria-pressed', 'false');
     $('inst-gemini-laag').hidden = id !== 'gemini';
     $('gemini-laag').value = concept.geminiLaag;
@@ -548,7 +549,7 @@ async function slaOp() {
   leesFormulier();
   const d = DIENSTEN[concept.dienst];
   if (d.api && !concept.sleutels[concept.dienst]) {
-    $('opslaan-status').textContent = 'Plak eerst je sleutel voor ' + d.kort + ', of kies "Geen sleutel: open mijn eigen chat".';
+    $('opslaan-status').textContent = t('plakEerst', d.kort, DIENSTEN.vangnet.naam);
     $('sleutel').focus();
     return;
   }
@@ -558,8 +559,8 @@ async function slaOp() {
   sluitInstellingen();
   voegBerichtToe({
     rol: 'voorbeeld',
-    tekst: d.api ? 'Gekoppeld: ' + d.kort + ' (' + mogelijkheden(inst).model + '). Antwoorden komen nu hier in het paneel.' : 'Glimp opent voortaan ' + (CHATS[inst.chat] || CHATS.chatgpt).naam + ' met je vraag.',
-  }).querySelector('.bericht-wie').textContent = 'Instellingen opgeslagen';
+    tekst: d.api ? t('gekoppeld', d.kort, mogelijkheden(inst).model) : t('opentVoortaan', (CHATS[inst.chat] || CHATS.chatgpt).naam),
+  }).querySelector('.bericht-wie').textContent = t('instOpgeslagen');
 }
 
 async function wisSleutel() {
@@ -572,18 +573,18 @@ async function wisSleutel() {
   werkVraagdeelBij();
   tekenDiensten();
   werkKanBij();
-  $('opslaan-status').textContent = 'Sleutel voor ' + DIENSTEN[id].kort + ' is van dit apparaat gewist.';
+  $('opslaan-status').textContent = t('sleutelGewist', DIENSTEN[id].kort);
 }
 
 async function modellenOphalen() {
   leesFormulier();
   const id = concept.dienst;
   const status = $('modellen-status');
-  status.textContent = 'Bezig met ophalen…';
+  status.textContent = t('bezigOphalen');
   try {
     const namen = await haalModellen(id, concept.sleutels[id]);
     if (namen.length) vulModellijst(namen);
-    status.textContent = 'De sleutel werkt. ' + namen.length + ' modellen gevonden: klik in het modelveld om te kiezen.';
+    status.textContent = t('sleutelWerkt', getal(namen.length));
   } catch (fout) {
     status.textContent = String(fout?.message || fout);
   }
@@ -592,6 +593,7 @@ async function modellenOphalen() {
 // ---------- start ----------
 
 async function start() {
+  vertaal();
   await laadInstellingen();
   werkVraagdeelBij();
   werkPaginaregelBij();
@@ -623,7 +625,7 @@ async function start() {
     const veld = $('sleutel');
     const tonen = veld.type === 'password';
     veld.type = tonen ? 'text' : 'password';
-    e.target.textContent = tonen ? 'Verberg' : 'Toon';
+    e.target.textContent = tonen ? t('verberg') : t('toon');
     e.target.setAttribute('aria-pressed', String(tonen));
   });
   for (const id of ['kies-chat', 'sleutel', 'model', 'beelden', 'gemini-laag']) {

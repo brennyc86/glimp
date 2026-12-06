@@ -1,6 +1,6 @@
 # Ontwerp: hoe koppel je je eigen AI, en wat gaat er mee
 
-Stand: 5 december 2026, versie 0.1 van de Chrome-extensie.
+Stand: 6 december 2026, versie 0.1.1 van de Chrome-extensie (0.1.1: meertalig, nieuwe downloadnaam).
 
 ## Uitgangspunt
 
