@@ -492,7 +492,7 @@
     "message": "No se ha podido guardar: el navegador no permite almacenar datos (por ejemplo, en navegación privada)."
   },
   "aiBadge": {
-    "message": "IA"
+    "message": "IA (AI)"
   },
   "aiAntwoordVan": {
     "message": "Respuesta de $1 ($2)"
@@ -501,7 +501,7 @@
     "message": "Aquí hablas con una IA"
   },
   "aiUitlegApi": {
-    "message": "Cada respuesta aquí viene de $1 (modelo $2), la IA que has conectado, y aparece con la etiqueta IA. Glimp en sí no tiene IA."
+    "message": "Cada respuesta aquí viene de $1 (modelo $2), la IA que has conectado, y aparece con la etiqueta IA (AI). Glimp en sí no tiene IA."
   },
   "aiUitlegChat": {
     "message": "Glimp abre $1 con tu pregunta. Allí hablas con una IA. Glimp en sí no tiene IA."

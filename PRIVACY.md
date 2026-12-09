@@ -14,7 +14,7 @@ Glimp is een browserextensie en een web-app (https://brennyc86.github.io/glimp/a
 
 **Wat Glimp bewaart.** Je instellingen (gekozen dienst, model, sleutel, vinkjes). Gesprekken worden niet bewaard: ze verdwijnen als je het zijpaneel of het tabblad van de web-app sluit.
 
-**Je praat met een AI.** De antwoorden in Glimp komen van de AI-dienst die jij kiest, niet van Glimp, en staan met het label **AI** (en de naam van de dienst) in beeld. Bij het eerste gebruik, en bij de eerste koppeling met een nieuwe dienst, legt Glimp één keer uit wat er naar welke dienst gaat. Meer over hoe Glimp met AI is gemaakt: de [AI-verklaring](https://brennyc86.github.io/glimp/#ai-verklaring).
+**Je praat met een AI.** De antwoorden in Glimp komen van de AI-dienst die jij kiest, niet van Glimp, en staan met het label **AI (KI)** (en de naam van de dienst) in beeld. Bij het eerste gebruik, en bij de eerste koppeling met een nieuwe dienst, legt Glimp één keer uit wat er naar welke dienst gaat. Meer over hoe Glimp met AI is gemaakt: de [AI-verklaring](https://brennyc86.github.io/glimp/#ai-verklaring).
 
 **Geen tracking.** Geen statistieken, geen advertenties, geen cookies van Glimp.
 

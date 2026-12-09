@@ -12,6 +12,7 @@ Glimp: Chrome-extensie (Manifest V3, zijpaneel) en web-app (iPhone, iPad, Androi
 - **Geen eigen server, geen sleutels van Brendan.** Alles gaat rechtstreeks van de browser naar de dienst van de gebruiker. Voeg geen analytics, tracking of externe scripts toe.
 - **Niets op de achtergrond lezen of versturen.** Alleen na een klik, alleen wat aangevinkt is. `achtergrond.js` blijft (bijna) leeg.
 - **Minimale permissies**: `activeTab`, `sidePanel`, `storage`, `scripting`; `<all_urls>` alleen als *optionele* toestemming. Nieuwe permissies alleen met reden, en noem dat in ONTWERP.md.
+- **Het AI-label per taal** (besluit Brendan, 9 dec 2026): de gangbare afkorting van de taal vooraan, AI tussen haakjes; Engels alleen AI. nl `AI (KI)`, en `AI`, de `KI (AI)`, fr/es/it `IA (AI)` (sleutel `aiBadge`, en zo ook op de uitlegpagina). Een nieuwe taal krijgt hetzelfde patroon.
 - **AI-antwoorden altijd markeren** (AI-verordening art. 50): label AI + dienst en `data-ai-gegenereerd="ja"` (`labelAlsAi` in paneel.js), en de eenmalige uitleg `#ai-uitleg` niet weghalen. Verandert er iets aan diensten, modellen of wat er meegaat: werk ook de AI-verklaring op de uitlegpagina bij (zes talen, datum).
 - **Antwoorden van een AI nooit als HTML invoegen.** Gebruik `opmaak.js` (bouwt DOM-knopen, alleen http(s)-links). Geen `innerHTML` met tekst van buiten.
 - Sleutels alleen in `chrome.storage.local` (extensie) of `localStorage` (web-app), nooit in `sync`, nooit in een URL (Gemini: kop `x-goog-api-key`).

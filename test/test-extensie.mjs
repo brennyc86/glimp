@@ -204,7 +204,7 @@ try {
     const li = document.querySelector('.bericht.ai:last-child');
     return { data: li.dataset.aiGegenereerd, model: li.dataset.aiModel, badge: li.querySelector('.bericht-wie .aiv-badge')?.textContent, wie: li.querySelector('.bericht-wie').textContent };
   });
-  check(label.data === 'ja' && label.model === 'gemini-2.5-flash' && label.badge === 'AI' && label.wie.includes('Gemini'), 'antwoord heeft label AI + dienst en data-ai-gegenereerd="ja"', JSON.stringify(label));
+  check(label.data === 'ja' && label.model === 'gemini-2.5-flash' && label.badge === 'AI (KI)' && label.wie.includes('Gemini'), 'antwoord heeft label AI + dienst en data-ai-gegenereerd="ja"', JSON.stringify(label));
   if (plaatjes) await paneel.screenshot({ path: path.join(plaatjes, '3-antwoord-gemini.png') });
 
   // Gevolgvraag zonder pagina; ook test op onveilige HTML in het antwoord.

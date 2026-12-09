@@ -492,7 +492,7 @@
     "message": "Salvataggio non riuscito: il browser non consente di memorizzare dati (ad esempio nella navigazione privata)."
   },
   "aiBadge": {
-    "message": "IA"
+    "message": "IA (AI)"
   },
   "aiAntwoordVan": {
     "message": "Risposta di $1 ($2)"
@@ -501,7 +501,7 @@
     "message": "Qui stai parlando con un’IA"
   },
   "aiUitlegApi": {
-    "message": "Ogni risposta qui viene da $1 (modello $2), l’IA che hai collegato, ed è contrassegnata con l’etichetta IA. Glimp in sé non ha IA."
+    "message": "Ogni risposta qui viene da $1 (modello $2), l’IA che hai collegato, ed è contrassegnata con l’etichetta IA (AI). Glimp in sé non ha IA."
   },
   "aiUitlegChat": {
     "message": "Glimp apre $1 con la tua domanda. Lì parli con un’IA. Glimp in sé non ha IA."

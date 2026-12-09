@@ -236,7 +236,7 @@ async function testMotor(browser) {
     const li = document.querySelector('.bericht.ai:last-child');
     return { data: li.dataset.aiGegenereerd, badge: li.querySelector('.bericht-wie .aiv-badge')?.textContent, wie: li.querySelector('.bericht-wie').textContent };
   });
-  check(label.data === 'ja' && label.badge === 'AI' && label.wie.includes('Gemini'), 'antwoord heeft label AI + dienst en data-ai-gegenereerd="ja"', JSON.stringify(label));
+  check(label.data === 'ja' && label.badge === 'AI (KI)' && label.wie.includes('Gemini'), 'antwoord heeft label AI + dienst en data-ai-gegenereerd="ja"', JSON.stringify(label));
   check(await app.evaluate(() => !document.getElementById('ai-uitleg').hidden && document.getElementById('ai-uitleg').textContent.includes('Gemini')), 'eerste koppeling met Gemini: uitleg met die dienst');
   const g1 = verzoeken.filter((v) => v.url.includes('generateContent'))[0];
   check(g1?.url.includes('/models/gemini-flash-latest:generateContent') && g1.koppen['x-goog-api-key'] === 'NEP-gemini-sleutel' && !g1.url.includes('key='),

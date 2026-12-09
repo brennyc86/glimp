@@ -492,7 +492,7 @@
     "message": "Opslaan lukte niet: de browser staat geen opslag toe (bijvoorbeeld bij privé surfen)."
   },
   "aiBadge": {
-    "message": "AI"
+    "message": "AI (KI)"
   },
   "aiAntwoordVan": {
     "message": "Antwoord van $1 ($2)"
@@ -501,7 +501,7 @@
     "message": "Je praat hier met een AI"
   },
   "aiUitlegApi": {
-    "message": "Elk antwoord hier komt van $1 (model $2), de AI die jij hebt gekoppeld, en staat met het label AI in beeld. Glimp zelf heeft geen AI."
+    "message": "Elk antwoord hier komt van $1 (model $2), de AI die jij hebt gekoppeld, en staat met het label AI (KI) in beeld. Glimp zelf heeft geen AI."
   },
   "aiUitlegChat": {
     "message": "Glimp opent $1 met je vraag erin. Daar praat je met een AI. Glimp zelf heeft geen AI."

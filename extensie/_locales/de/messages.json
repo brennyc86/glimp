@@ -492,7 +492,7 @@
     "message": "Speichern hat nicht geklappt: Der Browser erlaubt keine Speicherung (zum Beispiel im privaten Modus)."
   },
   "aiBadge": {
-    "message": "KI"
+    "message": "KI (AI)"
   },
   "aiAntwoordVan": {
     "message": "Antwort von $1 ($2)"
@@ -501,7 +501,7 @@
     "message": "Du sprichst hier mit einer KI"
   },
   "aiUitlegApi": {
-    "message": "Jede Antwort hier kommt von $1 (Modell $2), der KI, die du verbunden hast, und ist mit dem Label KI gekennzeichnet. Glimp selbst hat keine KI."
+    "message": "Jede Antwort hier kommt von $1 (Modell $2), der KI, die du verbunden hast, und ist mit dem Label KI (AI) gekennzeichnet. Glimp selbst hat keine KI."
   },
   "aiUitlegChat": {
     "message": "Glimp öffnet $1 mit deiner Frage. Dort sprichst du mit einer KI. Glimp selbst hat keine KI."

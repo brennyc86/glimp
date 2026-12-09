@@ -492,7 +492,7 @@
     "message": "L’enregistrement n’a pas fonctionné : le navigateur n’autorise pas le stockage (par exemple en navigation privée)."
   },
   "aiBadge": {
-    "message": "IA"
+    "message": "IA (AI)"
   },
   "aiAntwoordVan": {
     "message": "Réponse de $1 ($2)"
@@ -501,7 +501,7 @@
     "message": "Ici, vous parlez à une IA"
   },
   "aiUitlegApi": {
-    "message": "Chaque réponse ici vient de $1 (modèle $2), l’IA que vous avez connectée, et porte l’étiquette IA. Glimp lui-même n’a pas d’IA."
+    "message": "Chaque réponse ici vient de $1 (modèle $2), l’IA que vous avez connectée, et porte l’étiquette IA (AI). Glimp lui-même n’a pas d’IA."
   },
   "aiUitlegChat": {
     "message": "Glimp ouvre $1 avec votre question. Là, vous parlez à une IA. Glimp lui-même n’a pas d’IA."
