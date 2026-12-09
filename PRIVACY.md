@@ -1,6 +1,6 @@
 # Privacyverklaring Glimp
 
-Laatst bijgewerkt: 6 december 2026 (versie 0.2.0: web-app en Glimp-knop erbij)
+Laatst bijgewerkt: 9 december 2026 (versie 0.3.0: uitleg bij eerste gebruik en AI-verklaring)
 
 Glimp is een browserextensie en een web-app (https://brennyc86.github.io/glimp/app/) waarmee je een AI-dienst naar keuze vragen stelt over de pagina die je bekijkt.
 
@@ -13,6 +13,8 @@ Glimp is een browserextensie en een web-app (https://brennyc86.github.io/glimp/a
 **Je sleutel.** Je API-sleutel wordt alleen op je eigen apparaat bewaard en alleen naar de bijbehorende dienst gestuurd: in de extensie in de opslag van de extensie (niet gesynchroniseerd), in de web-app in de opslag van je browser (localStorage) voor brennyc86.github.io. Eerlijk: andere web-apps van dezelfde maker op brennyc86.github.io zouden die opslag technisch kunnen lezen; ze doen dat niet, maar gebruik op een gedeeld toestel liever **Sleutel wissen**. Safari kan deze opslag zelf wissen als je de site een week niet gebruikt. Je kunt de sleutel wissen in de instellingen, of door Glimp te verwijderen of de websitegegevens te wissen.
 
 **Wat Glimp bewaart.** Je instellingen (gekozen dienst, model, sleutel, vinkjes). Gesprekken worden niet bewaard: ze verdwijnen als je het zijpaneel of het tabblad van de web-app sluit.
+
+**Je praat met een AI.** De antwoorden in Glimp komen van de AI-dienst die jij kiest, niet van Glimp, en staan met het label **AI** (en de naam van de dienst) in beeld. Bij het eerste gebruik, en bij de eerste koppeling met een nieuwe dienst, legt Glimp één keer uit wat er naar welke dienst gaat. Meer over hoe Glimp met AI is gemaakt: de [AI-verklaring](https://brennyc86.github.io/glimp/#ai-verklaring).
 
 **Geen tracking.** Geen statistieken, geen advertenties, geen cookies van Glimp.
 

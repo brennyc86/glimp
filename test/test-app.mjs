@@ -201,6 +201,9 @@ async function testMotor(browser) {
   // --- 3. Zonder sleutel: eigen chat ---
   console.log(`[${motor}] Vangnet (eigen chat)`);
   check(await app.isDisabled('#mee-beeld'), 'afbeelding uit zonder sleutel');
+  const uitleg0 = await app.evaluate(() => ({ zichtbaar: !document.getElementById('ai-uitleg').hidden, tekst: document.getElementById('ai-uitleg').textContent }));
+  check(uitleg0.zichtbaar && uitleg0.tekst.includes('ChatGPT') && uitleg0.tekst.includes('afbeelding'), 'eerste gebruik: uitleg "je praat met een AI" + wat er meegaat en naar wie', uitleg0.tekst);
+  check(await app.locator('.aiv-voet a[href="../#ai-verklaring"]').count() >= 1, 'regel "Gemaakt met AI · AI-verklaring" aanwezig');
   const chatBelofte = context.waitForEvent('page', { timeout: 8000 }).catch(() => null);
   await app.fill('#vraag', 'Hoe lang is het luchtschip?');
   await app.click('#knop-vraag');
@@ -229,6 +232,12 @@ async function testMotor(browser) {
   check(opgeslagen?.sleutels?.gemini === 'NEP-gemini-sleutel' && opgeslagen.dienst === 'gemini', 'sleutel in localStorage van dit toestel');
   const a1 = await vraag(app, 'Waar gaat dit over?');
   check(a1.includes('Zeppelin NT'), 'antwoord van Gemini getoond');
+  const label = await app.evaluate(() => {
+    const li = document.querySelector('.bericht.ai:last-child');
+    return { data: li.dataset.aiGegenereerd, badge: li.querySelector('.bericht-wie .aiv-badge')?.textContent, wie: li.querySelector('.bericht-wie').textContent };
+  });
+  check(label.data === 'ja' && label.badge === 'AI' && label.wie.includes('Gemini'), 'antwoord heeft label AI + dienst en data-ai-gegenereerd="ja"', JSON.stringify(label));
+  check(await app.evaluate(() => !document.getElementById('ai-uitleg').hidden && document.getElementById('ai-uitleg').textContent.includes('Gemini')), 'eerste koppeling met Gemini: uitleg met die dienst');
   const g1 = verzoeken.filter((v) => v.url.includes('generateContent'))[0];
   check(g1?.url.includes('/models/gemini-flash-latest:generateContent') && g1.koppen['x-goog-api-key'] === 'NEP-gemini-sleutel' && !g1.url.includes('key='),
     'Gemini: standaardmodel gemini-flash-latest, sleutel in de kop', g1?.url);

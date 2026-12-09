@@ -230,9 +230,6 @@
   "denktNa": {
     "message": "$1 denkt na"
   },
-  "viaGlimp": {
-    "message": "$1 via Glimp"
-  },
   "kopieer": {
     "message": "Kopieer"
   },
@@ -493,5 +490,35 @@
   },
   "opslaanMislukt": {
     "message": "Opslaan lukte niet: de browser staat geen opslag toe (bijvoorbeeld bij privé surfen)."
+  },
+  "aiBadge": {
+    "message": "AI"
+  },
+  "aiAntwoordVan": {
+    "message": "Antwoord van $1 ($2)"
+  },
+  "aiUitlegKop": {
+    "message": "Je praat hier met een AI"
+  },
+  "aiUitlegApi": {
+    "message": "Elk antwoord hier komt van $1 (model $2), de AI die jij hebt gekoppeld, en staat met het label AI in beeld. Glimp zelf heeft geen AI."
+  },
+  "aiUitlegChat": {
+    "message": "Glimp opent $1 met je vraag erin. Daar praat je met een AI. Glimp zelf heeft geen AI."
+  },
+  "aiUitlegMee": {
+    "message": "Wat er meegaat: je vraag en alleen wat je aanvinkt (adres, geselecteerde tekst, paginatekst, schermafbeelding). Dat gaat pas na jouw klik rechtstreeks van je browser naar $1, onder de voorwaarden van die dienst. Glimp heeft geen eigen server en leest niets op de achtergrond."
+  },
+  "aiUitlegFout": {
+    "message": "AI-antwoorden kunnen fout zijn. Controleer belangrijke dingen zelf."
+  },
+  "aiBegrepen": {
+    "message": "Begrepen"
+  },
+  "aiGemaakt": {
+    "message": "Gemaakt met AI"
+  },
+  "aiVerklaring": {
+    "message": "AI-verklaring"
   }
 }

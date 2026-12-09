@@ -190,5 +190,8 @@
   },
   "nietBereikt": {
     "message": "Impossibile raggiungere $1 ($2). Controlla la connessione a internet e riprova."
+  },
+  "aiUitlegMee": {
+    "message": "Cosa viene inviato: la tua domanda e solo ciò che spunti (indirizzo, testo selezionato, testo della pagina, immagine). Viene inviato solo quando tocchi Chiedi, direttamente dal tuo browser a $1, alle condizioni di quel servizio. Glimp non ha un server proprio."
   }
 }

@@ -86,6 +86,7 @@ export const STANDAARD_INSTELLINGEN = {
   beelden: {}, // per dienst: 'auto' | 'ja' | 'nee'
   geminiLaag: 'gratis',
   meesturen: { adres: true, selectie: true, tekst: true, beeld: false },
+  aiGezien: {}, // per dienst (of chat): de eenmalige uitleg "je praat met een AI" is gezien
 };
 
 // Voorkeur per dienst als het gekozen model niet (meer) bestaat: de eerste regel die iets oplevert wint,

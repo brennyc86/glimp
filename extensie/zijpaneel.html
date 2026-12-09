@@ -24,10 +24,23 @@
 
   <!-- Gesprek -->
   <main id="gespreksdeel" class="gespreksdeel">
+    <!-- Eenmalige uitleg (AI-verordening art. 50, AVG art. 13): je praat met een AI, en dit gaat naar die dienst. -->
+    <section id="ai-uitleg" class="ai-uitleg" hidden aria-labelledby="ai-uitleg-kop">
+      <h2 id="ai-uitleg-kop"><span class="aiv-badge" data-t="aiBadge">AI</span> <span data-t="aiUitlegKop">Je praat hier met een AI</span></h2>
+      <p id="ai-uitleg-wie"></p>
+      <p id="ai-uitleg-mee"></p>
+      <p data-t="aiUitlegFout">AI-antwoorden kunnen fout zijn. Controleer belangrijke dingen zelf.</p>
+      <div class="knoppenrij">
+        <button type="button" id="knop-ai-begrepen" class="hoofdknop klein" data-t="aiBegrepen">Begrepen</button>
+        <a class="tweedeknop klein" href="https://brennyc86.github.io/glimp/#ai-verklaring" target="_blank" rel="noopener noreferrer" data-t="aiVerklaring">AI-verklaring</a>
+      </div>
+    </section>
+
     <section id="welkom" class="welkom" aria-labelledby="welkom-kop">
       <h2 id="welkom-kop" data-t="welkomKop">Vraag iets over wat je bekijkt</h2>
       <p data-t="welkomTekst">Glimp stuurt je vraag samen met de pagina naar <strong id="welkom-dienst" data-deel>je eigen chat</strong>. Pas als jij op <em data-deel data-t="knopVraag">Vraag</em> klikt, en alleen wat je hieronder aanvinkt.</p>
       <p class="klein" data-t="welkomSleutel">Liever het antwoord hier in het paneel? <button type="button" class="linkknop" id="welkom-koppel" data-deel data-t="welkomKoppel">Koppel je eigen AI-sleutel</button> (Gemini kan gratis).</p>
+      <p class="aiv-voet"><span class="aiv-badge" aria-hidden="true" data-t="aiBadge">AI</span> <span data-t="aiGemaakt">Gemaakt met AI</span> · <a href="https://brennyc86.github.io/glimp/#ai-verklaring" target="_blank" rel="noopener noreferrer" data-t="aiVerklaring">AI-verklaring</a></p>
     </section>
     <ol id="gesprek" class="gesprek" aria-live="polite" aria-label="Gesprek" data-t-aria-label="gesprekLabel"></ol>
   </main>
@@ -129,6 +142,7 @@
       </ul>
       <p><a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-t="privacyLink">Volledige privacyverklaring</a></p>
     </details>
+    <p class="aiv-voet"><span class="aiv-badge" aria-hidden="true" data-t="aiBadge">AI</span> <span data-t="aiGemaakt">Gemaakt met AI</span> · <a href="https://brennyc86.github.io/glimp/#ai-verklaring" target="_blank" rel="noopener noreferrer" data-t="aiVerklaring">AI-verklaring</a></p>
   </section>
 
   <template id="sjabloon-bericht">

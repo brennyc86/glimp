@@ -190,5 +190,8 @@
   },
   "nietBereikt": {
     "message": "Impossible de joindre $1 ($2). Vérifiez votre connexion internet et réessayez."
+  },
+  "aiUitlegMee": {
+    "message": "Ce qui est envoyé : votre question et uniquement ce que vous cochez (adresse, texte sélectionné, texte de la page, image). L’envoi se fait seulement quand vous touchez Demander, directement de votre navigateur vers $1, selon les conditions de ce service. Glimp n’a pas de serveur propre."
   }
 }

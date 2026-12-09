@@ -230,9 +230,6 @@
   "denktNa": {
     "message": "$1 is thinking"
   },
-  "viaGlimp": {
-    "message": "$1 via Glimp"
-  },
   "kopieer": {
     "message": "Copy"
   },
@@ -493,5 +490,35 @@
   },
   "opslaanMislukt": {
     "message": "Saving did not work: the browser does not allow storage (for example in private browsing)."
+  },
+  "aiBadge": {
+    "message": "AI"
+  },
+  "aiAntwoordVan": {
+    "message": "Answer from $1 ($2)"
+  },
+  "aiUitlegKop": {
+    "message": "You are talking to an AI here"
+  },
+  "aiUitlegApi": {
+    "message": "Every answer here comes from $1 (model $2), the AI you connected, and is shown with the label AI. Glimp itself has no AI."
+  },
+  "aiUitlegChat": {
+    "message": "Glimp opens $1 with your question in it. There you talk to an AI. Glimp itself has no AI."
+  },
+  "aiUitlegMee": {
+    "message": "What is sent: your question and only what you tick (address, selected text, page text, screenshot). It is sent only after you click, directly from your browser to $1, under that service’s terms. Glimp has no server of its own and reads nothing in the background."
+  },
+  "aiUitlegFout": {
+    "message": "AI answers can be wrong. Check important things yourself."
+  },
+  "aiBegrepen": {
+    "message": "Got it"
+  },
+  "aiGemaakt": {
+    "message": "Built with AI"
+  },
+  "aiVerklaring": {
+    "message": "AI statement"
   }
 }

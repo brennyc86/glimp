@@ -190,5 +190,8 @@
   },
   "nietBereikt": {
     "message": "Could not reach $1 ($2). Check your internet connection and try again."
+  },
+  "aiUitlegMee": {
+    "message": "What is sent: your question and only what you tick (address, selected text, page text, image). It is sent only when you tap Ask, directly from your browser to $1, under that service’s terms. Glimp has no server of its own."
   }
 }

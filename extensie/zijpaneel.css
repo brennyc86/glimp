@@ -218,3 +218,29 @@ textarea { resize: vertical; min-height: 2.8em; max-height: 40vh; }
   .bericht { animation: verschijn .18s ease-out; }
   @keyframes verschijn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
+
+/* AI-verklaring (format AIV-1): badge "AI", voettekstregel en de eenmalige uitleg */
+.aiv-badge {
+  display: inline-block;
+  font-size: .75em; font-weight: 700; line-height: 1; letter-spacing: .04em;
+  padding: .2em .4em;
+  border: 1px solid currentColor; border-radius: .35em;
+  vertical-align: .1em;
+}
+.bericht-wie .aiv-badge { color: var(--accent); margin-right: .15em; }
+.aiv-voet { font-size: .82em; color: var(--zacht); margin: .6em 0; }
+.aiv-voet a { color: inherit; }
+.ai-uitleg {
+  background: var(--vlak);
+  border: 1px solid var(--accent);
+  border-radius: var(--rond);
+  padding: .2em 1em .8em;
+  margin-bottom: .8em;
+  font-size: .92em;
+}
+.ai-uitleg h2 { font-size: 1em; margin: .6em 0 .3em; }
+.ai-uitleg h2 .aiv-badge { color: var(--accent); }
+.ai-uitleg p { margin: .4em 0; }
+.ai-uitleg .knoppenrij { margin-top: .6em; align-items: center; }
+.ai-uitleg a.tweedeknop { text-decoration: none; }
+.hoofdknop.klein { padding: .25em .8em; font-size: .9em; }

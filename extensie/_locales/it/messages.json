@@ -230,9 +230,6 @@
   "denktNa": {
     "message": "$1 sta pensando"
   },
-  "viaGlimp": {
-    "message": "$1 tramite Glimp"
-  },
   "kopieer": {
     "message": "Copia"
   },
@@ -493,5 +490,35 @@
   },
   "opslaanMislukt": {
     "message": "Salvataggio non riuscito: il browser non consente di memorizzare dati (ad esempio nella navigazione privata)."
+  },
+  "aiBadge": {
+    "message": "IA"
+  },
+  "aiAntwoordVan": {
+    "message": "Risposta di $1 ($2)"
+  },
+  "aiUitlegKop": {
+    "message": "Qui stai parlando con un’IA"
+  },
+  "aiUitlegApi": {
+    "message": "Ogni risposta qui viene da $1 (modello $2), l’IA che hai collegato, ed è contrassegnata con l’etichetta IA. Glimp in sé non ha IA."
+  },
+  "aiUitlegChat": {
+    "message": "Glimp apre $1 con la tua domanda. Lì parli con un’IA. Glimp in sé non ha IA."
+  },
+  "aiUitlegMee": {
+    "message": "Cosa viene inviato: la tua domanda e solo ciò che spunti (indirizzo, testo selezionato, testo della pagina, screenshot). Viene inviato solo dopo il tuo clic, direttamente dal tuo browser a $1, alle condizioni di quel servizio. Glimp non ha un server proprio e non legge nulla in background."
+  },
+  "aiUitlegFout": {
+    "message": "Le risposte di un’IA possono essere sbagliate. Controlla tu le cose importanti."
+  },
+  "aiBegrepen": {
+    "message": "Ho capito"
+  },
+  "aiGemaakt": {
+    "message": "Realizzato con l’IA"
+  },
+  "aiVerklaring": {
+    "message": "Dichiarazione sull’IA"
   }
 }

@@ -57,11 +57,24 @@
       <p class="klein"><button type="button" class="linkknop" data-toon-hulp data-t="appKnopInstalleren">Glimp-knop voor Safari installeren</button></p>
     </section>
 
+    <!-- Eenmalige uitleg (AI-verordening art. 50, AVG art. 13): je praat met een AI, en dit gaat naar die dienst. -->
+    <section id="ai-uitleg" class="ai-uitleg" hidden aria-labelledby="ai-uitleg-kop">
+      <h2 id="ai-uitleg-kop"><span class="aiv-badge" data-t="aiBadge">AI</span> <span data-t="aiUitlegKop">Je praat hier met een AI</span></h2>
+      <p id="ai-uitleg-wie"></p>
+      <p id="ai-uitleg-mee"></p>
+      <p data-t="aiUitlegFout">AI-antwoorden kunnen fout zijn. Controleer belangrijke dingen zelf.</p>
+      <div class="knoppenrij">
+        <button type="button" id="knop-ai-begrepen" class="hoofdknop klein" data-t="aiBegrepen">Begrepen</button>
+        <a class="tweedeknop klein" href="../#ai-verklaring" data-t="aiVerklaring">AI-verklaring</a>
+      </div>
+    </section>
+
     <section id="welkom" class="welkom" aria-labelledby="welkom-kop">
       <h2 id="welkom-kop" data-t="appWelkomKop">Vraag iets over een pagina</h2>
       <p data-t="welkomTekst">Glimp stuurt je vraag samen met de pagina naar <strong id="welkom-dienst" data-deel>je eigen chat</strong>. Pas als jij op <em data-deel data-t="knopVraag">Vraag</em> klikt, en alleen wat je hieronder aanvinkt.</p>
       <p data-t="appWelkomPagina">Zo komt de pagina hier: tik in Safari op je <button type="button" class="linkknop" data-toon-hulp data-deel data-t="appGlimpKnop">Glimp-knop</button>, of plak een adres of tekst via <button type="button" class="linkknop" id="welkom-pagina" data-deel data-t="appPaginaKnop">Pagina</button>.</p>
       <p class="klein" data-t="welkomSleutel">Liever het antwoord hier? <button type="button" class="linkknop" id="welkom-koppel" data-deel data-t="welkomKoppel">Koppel je eigen AI-sleutel</button> (Gemini kan gratis).</p>
+      <p class="aiv-voet"><span class="aiv-badge" aria-hidden="true" data-t="aiBadge">AI</span> <span data-t="aiGemaakt">Gemaakt met AI</span> · <a href="../#ai-verklaring" data-t="aiVerklaring">AI-verklaring</a></p>
     </section>
 
     <!-- Hulp: de Glimp-knop (bladwijzer) installeren -->
@@ -206,6 +219,7 @@
       </ul>
       <p><a href="https://github.com/brennyc86/glimp/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-t="privacyLink">Volledige privacyverklaring</a></p>
     </details>
+    <p class="aiv-voet"><span class="aiv-badge" aria-hidden="true" data-t="aiBadge">AI</span> <span data-t="aiGemaakt">Gemaakt met AI</span> · <a href="../#ai-verklaring" data-t="aiVerklaring">AI-verklaring</a></p>
     <p class="klein"><a href="../" data-t="appUitlegpagina">Uitleg en downloads</a></p>
   </section>
 

@@ -133,3 +133,12 @@ Later / ideeën:
 - **Android-deelknop**: `share_target` in het manifest. Dan gaat de gedeelde link als `?`-parameter naar GitHub Pages (wel een server); kan netjes met een service worker die het verzoek zelf afhandelt.
 - **Gemini `url_context`**: als alleen een adres is meegegeven, kan Gemini de pagina zelf ophalen.
 - **Safari-extensie** (Mac/iPhone, App Store) en **Firefox voor Android** (`glimp-plugin-firefox-…`).
+
+## Eerlijk over AI (0.3.0)
+
+Sinds 2 augustus 2026 vraagt de Europese AI-verordening (art. 50) dat iemand weet dat hij met een AI praat, uiterlijk bij het eerste gebruik; de AVG (art. 13) vraagt dat je zegt welke gegevens naar wie gaan. Daarom (format AIV-1, zie de AI-verklaring op de uitlegpagina):
+
+- Elk AI-antwoord krijgt bovenaan het label **AI** (in het Duits KI, in Frans/Spaans/Italiaans IA) met dienst en model, en `data-ai-gegenereerd="ja"`, `data-ai-dienst`, `data-ai-model` op het bericht (machineleesbaar).
+- Eenmalige uitleg-kaart (`#ai-uitleg`) per dienst (zonder sleutel: per chat): je praat met een AI, wat er meegaat en naar welke dienst. Verschijnt bij het eerste gebruik en bij de eerste koppeling met een nieuwe dienst; geldt als gezien na **Begrepen** of na de eerste vraag (`aiGezien` in de instellingen).
+- Regel "Gemaakt met AI · AI-verklaring" in het welkomstblok en de instellingen; de verklaring zelf staat in zes talen op de uitlegpagina (`#ai-verklaring`, per taal `#ai-verklaring-xx`).
+- De Glimp-knop (bladwijzer) toont zelf niets; hij opent de web-app, en daar staat de uitleg.

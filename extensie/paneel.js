@@ -70,6 +70,7 @@ export async function startPaneel(omg) {
       modellen: { ...(s.modellen || {}) },
       beelden: { ...(s.beelden || {}) },
       meesturen: { ...STANDAARD_INSTELLINGEN.meesturen, ...(s.meesturen || {}) },
+      aiGezien: { ...(s.aiGezien || {}) },
     };
     if (!DIENSTEN[inst.dienst]) inst.dienst = 'vangnet';
     if (!CHATS[inst.chat]) inst.chat = 'chatgpt';
@@ -105,6 +106,21 @@ export async function startPaneel(omg) {
   function zetInhoud(li, tekst, markdown) {
     const doel = li.querySelector('.bericht-inhoud');
     doel.replaceChildren(markdown ? toonMarkdown(tekst) : document.createTextNode(tekst));
+  }
+
+  // AI-verordening art. 50: elk antwoord van een AI zichtbaar (label) en machineleesbaar (data-ai-*) als AI markeren.
+  function aiBadge() {
+    const b = document.createElement('span');
+    b.className = 'aiv-badge';
+    b.textContent = t('aiBadge');
+    return b;
+  }
+
+  function labelAlsAi(li, dienst, model) {
+    li.dataset.aiGegenereerd = 'ja';
+    li.dataset.aiDienst = dienst.kort;
+    li.dataset.aiModel = model;
+    li.querySelector('.bericht-wie').replaceChildren(aiBadge(), document.createTextNode(' ' + t('aiAntwoordVan', dienst.kort, model)));
   }
 
   function voegActieToe(li, label, doe, soort = 'tweedeknop klein') {
@@ -174,6 +190,7 @@ export async function startPaneel(omg) {
     if (!vraag) { $('vraag').focus(); return; }
     const mog = mogelijkheden(inst);
     const wat = gekozen();
+    markeerAiGezien();
 
     zetBezig(true);
     let verzameld;
@@ -241,7 +258,7 @@ export async function startPaneel(omg) {
       gesprek.push({ rol: 'ai', tekst: antwoord });
       wacht.classList.remove('denkt');
       zetInhoud(wacht, antwoord, true);
-      wacht.querySelector('.bericht-wie').textContent = t('viaGlimp', dienst.kort);
+      labelAlsAi(wacht, dienst, mogelijkheden(inst).model);
       voegActieToe(wacht, t('kopieer'), async (e) => {
         e.target.textContent = (await kopieer(antwoord)) ? t('gekopieerd') : t('kopierenMislukt');
       });
@@ -328,6 +345,28 @@ export async function startPaneel(omg) {
     verbergMelding();
   }
 
+  // ---------- eenmalige uitleg: je praat met een AI, dit gaat erheen ----------
+  // Per dienst (zonder sleutel: per chat) één keer, uiterlijk vóór de eerste vraag aan die AI.
+
+  const aiSleutel = () => (DIENSTEN[inst.dienst].api ? inst.dienst : 'chat:' + inst.chat);
+
+  function werkAiUitlegBij() {
+    const kaart = $('ai-uitleg');
+    if (!kaart) return;
+    if (inst.aiGezien[aiSleutel()] && kaart.hidden) return;
+    const d = DIENSTEN[inst.dienst];
+    const chat = CHATS[inst.chat] || CHATS.chatgpt;
+    $('ai-uitleg-wie').textContent = d.api ? t('aiUitlegApi', d.kort, mogelijkheden(inst).model) : t('aiUitlegChat', chat.naam);
+    $('ai-uitleg-mee').textContent = t('aiUitlegMee', d.api ? d.kort : chat.naam);
+    kaart.hidden = false;
+  }
+
+  function markeerAiGezien() {
+    if (inst.aiGezien[aiSleutel()]) return;
+    inst.aiGezien[aiSleutel()] = true;
+    bewaar().catch(() => {});
+  }
+
   // ---------- vraagdeel bijwerken na wijziging instellingen ----------
 
   function werkVraagdeelBij() {
@@ -347,6 +386,7 @@ export async function startPaneel(omg) {
       ? t('gaatNaar', dienst.kort, mog.model)
       : t('opentIn', (CHATS[inst.chat] || CHATS.chatgpt).naam);
     $('welkom-dienst').textContent = dienst.api ? t('welkomApi', dienst.kort) : t('welkomEigen', (CHATS[inst.chat] || CHATS.chatgpt).naam);
+    werkAiUitlegBij();
     omg.naVraagdeel?.(mog, inst);
   }
 
@@ -468,7 +508,7 @@ export async function startPaneel(omg) {
       $('sleutel').focus();
       return;
     }
-    inst = { ...concept, meesturen: inst.meesturen };
+    inst = { ...concept, meesturen: inst.meesturen, aiGezien: inst.aiGezien };
     try {
       await bewaar();
     } catch {
@@ -537,6 +577,7 @@ export async function startPaneel(omg) {
     $('mee-' + k)?.addEventListener('change', (e) => { inst.meesturen[k] = e.target.checked; bewaar().catch(() => {}); });
   }
   $('knop-voorbeeld').addEventListener('click', toonVoorbeeld);
+  $('knop-ai-begrepen')?.addEventListener('click', () => { markeerAiGezien(); $('ai-uitleg').hidden = true; $('vraag').focus(); });
   $('knop-nieuw').addEventListener('click', () => { nieuwGesprek(); $('vraag').focus(); });
   $('knop-instellingen').addEventListener('click', () => (concept ? sluitInstellingen() : openInstellingen()));
   $('welkom-koppel').addEventListener('click', openInstellingen);

@@ -69,6 +69,12 @@ try {
         hulp: !!b.querySelector('a[href="app/?hulp"]'),
       };
     }));
+    const verklaring = await p.$$eval('.taalblok', (blokken) => blokken.map((b) => {
+      const kop = b.querySelector('#ai-verklaring-' + b.dataset.taal);
+      return { taal: b.dataset.taal, kop: kop?.tagName, h3: kop?.closest('section')?.querySelectorAll('h3').length,
+        voet: b.querySelector('footer .aiv-voet a')?.getAttribute('href') === '#ai-verklaring-' + b.dataset.taal };
+    }));
+    check(verklaring.every((v) => v.kop === 'H2' && v.h3 === 7 && v.voet), 'elke taal: AI-verklaring (7 vaste koppen) en voetregel met link', JSON.stringify(verklaring));
     check(apparaten.every((a) => a.goed && a.app && a.hulp), 'elke taal: keuze computer / iPhone / Android, knoppen naar de web-app en de uitleg van de Glimp-knop', JSON.stringify(apparaten));
 
     for (const [taal, lang] of Object.entries(TALEN)) {
@@ -120,6 +126,8 @@ try {
   const p = await ctx.newPage();
   await p.goto(basis + '?taal=it');
   check(await p.evaluate(() => document.documentElement.lang) === 'it', '?taal=it in het adres werkt');
+  await p.goto(basis + '?taal=en#ai-verklaring');
+  check(await p.evaluate(() => { const r = document.getElementById('ai-verklaring-en').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }), '#ai-verklaring springt naar de verklaring in de gekozen taal');
   await ctx.close();
 } catch (fout) {
   mislukt++;

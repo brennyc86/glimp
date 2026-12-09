@@ -230,9 +230,6 @@
   "denktNa": {
     "message": "$1 réfléchit"
   },
-  "viaGlimp": {
-    "message": "$1 via Glimp"
-  },
   "kopieer": {
     "message": "Copier"
   },
@@ -493,5 +490,35 @@
   },
   "opslaanMislukt": {
     "message": "L’enregistrement n’a pas fonctionné : le navigateur n’autorise pas le stockage (par exemple en navigation privée)."
+  },
+  "aiBadge": {
+    "message": "IA"
+  },
+  "aiAntwoordVan": {
+    "message": "Réponse de $1 ($2)"
+  },
+  "aiUitlegKop": {
+    "message": "Ici, vous parlez à une IA"
+  },
+  "aiUitlegApi": {
+    "message": "Chaque réponse ici vient de $1 (modèle $2), l’IA que vous avez connectée, et porte l’étiquette IA. Glimp lui-même n’a pas d’IA."
+  },
+  "aiUitlegChat": {
+    "message": "Glimp ouvre $1 avec votre question. Là, vous parlez à une IA. Glimp lui-même n’a pas d’IA."
+  },
+  "aiUitlegMee": {
+    "message": "Ce qui est envoyé : votre question et uniquement ce que vous cochez (adresse, texte sélectionné, texte de la page, capture d’écran). L’envoi se fait seulement après votre clic, directement de votre navigateur vers $1, selon les conditions de ce service. Glimp n’a pas de serveur propre et ne lit rien en arrière-plan."
+  },
+  "aiUitlegFout": {
+    "message": "Les réponses d’une IA peuvent être fausses. Vérifiez vous-même ce qui est important."
+  },
+  "aiBegrepen": {
+    "message": "Compris"
+  },
+  "aiGemaakt": {
+    "message": "Réalisé avec l’IA"
+  },
+  "aiVerklaring": {
+    "message": "Déclaration sur l’IA"
   }
 }

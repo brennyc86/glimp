@@ -190,5 +190,8 @@
   },
   "nietBereikt": {
     "message": "Kon $1 niet bereiken ($2). Controleer je internetverbinding en probeer het opnieuw."
+  },
+  "aiUitlegMee": {
+    "message": "Wat er meegaat: je vraag en alleen wat je aanvinkt (adres, geselecteerde tekst, paginatekst, afbeelding). Dat gaat pas als jij op Vraag tikt rechtstreeks van je browser naar $1, onder de voorwaarden van die dienst. Glimp heeft geen eigen server."
   }
 }

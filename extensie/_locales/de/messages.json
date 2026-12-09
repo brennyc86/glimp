@@ -230,9 +230,6 @@
   "denktNa": {
     "message": "$1 denkt nach"
   },
-  "viaGlimp": {
-    "message": "$1 über Glimp"
-  },
   "kopieer": {
     "message": "Kopieren"
   },
@@ -493,5 +490,35 @@
   },
   "opslaanMislukt": {
     "message": "Speichern hat nicht geklappt: Der Browser erlaubt keine Speicherung (zum Beispiel im privaten Modus)."
+  },
+  "aiBadge": {
+    "message": "KI"
+  },
+  "aiAntwoordVan": {
+    "message": "Antwort von $1 ($2)"
+  },
+  "aiUitlegKop": {
+    "message": "Du sprichst hier mit einer KI"
+  },
+  "aiUitlegApi": {
+    "message": "Jede Antwort hier kommt von $1 (Modell $2), der KI, die du verbunden hast, und ist mit dem Label KI gekennzeichnet. Glimp selbst hat keine KI."
+  },
+  "aiUitlegChat": {
+    "message": "Glimp öffnet $1 mit deiner Frage. Dort sprichst du mit einer KI. Glimp selbst hat keine KI."
+  },
+  "aiUitlegMee": {
+    "message": "Was gesendet wird: deine Frage und nur, was du ankreuzt (Adresse, markierter Text, Seitentext, Bildschirmfoto). Das geht erst nach deinem Klick direkt von deinem Browser an $1, zu den Bedingungen dieses Dienstes. Glimp hat keinen eigenen Server und liest nichts im Hintergrund."
+  },
+  "aiUitlegFout": {
+    "message": "KI-Antworten können falsch sein. Prüfe Wichtiges selbst."
+  },
+  "aiBegrepen": {
+    "message": "Verstanden"
+  },
+  "aiGemaakt": {
+    "message": "Mit KI erstellt"
+  },
+  "aiVerklaring": {
+    "message": "KI-Erklärung"
   }
 }

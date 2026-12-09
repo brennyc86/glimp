@@ -190,5 +190,8 @@
   },
   "nietBereikt": {
     "message": "No se ha podido conectar con $1 ($2). Comprueba tu conexión a internet y vuelve a intentarlo."
+  },
+  "aiUitlegMee": {
+    "message": "Qué se envía: tu pregunta y solo lo que marques (dirección, texto seleccionado, texto de la página, imagen). Se envía solo cuando tocas Preguntar, directamente desde tu navegador a $1, según las condiciones de ese servicio. Glimp no tiene servidor propio."
   }
 }

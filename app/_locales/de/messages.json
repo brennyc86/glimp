@@ -190,5 +190,8 @@
   },
   "nietBereikt": {
     "message": "$1 ist nicht erreichbar ($2). Prüfe deine Internetverbindung und versuche es erneut."
+  },
+  "aiUitlegMee": {
+    "message": "Was gesendet wird: deine Frage und nur, was du ankreuzt (Adresse, markierter Text, Seitentext, Bild). Das geht erst, wenn du auf Fragen tippst, direkt von deinem Browser an $1, zu den Bedingungen dieses Dienstes. Glimp hat keinen eigenen Server."
   }
 }

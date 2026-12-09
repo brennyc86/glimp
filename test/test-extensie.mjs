@@ -148,6 +148,9 @@ try {
   // --- 1. Zonder sleutel: eigen chat openen ---
   console.log('Vangnet (geen sleutel, eigen chat)');
   check(await paneel.isDisabled('#mee-beeld'), 'schermafbeelding uit zonder sleutel');
+  const uitleg0 = await paneel.evaluate(() => ({ zichtbaar: !document.getElementById('ai-uitleg').hidden, tekst: document.getElementById('ai-uitleg').textContent }));
+  check(uitleg0.zichtbaar && uitleg0.tekst.includes('ChatGPT') && uitleg0.tekst.includes('aanvinkt'), 'eerste gebruik: uitleg "je praat met een AI" + wat er meegaat en naar wie', uitleg0.tekst);
+  check(await paneel.locator('.aiv-voet a[href$="#ai-verklaring"]').count() >= 1, 'regel "Gemaakt met AI · AI-verklaring" aanwezig');
   await paneel.fill('#vraag', 'Hoe lang is het luchtschip?');
   const chatBelofte = context.waitForEvent('page');
   await paneel.click('#knop-vraag');
@@ -159,6 +162,9 @@ try {
   check(q.includes('Hoe lang is het luchtschip?') && q.includes('75 meter') && q.includes('Adres: https://voorbeeld.test/artikel'), 'vraag + pagina in ?q=');
   check(await paneel.locator('.bericht.gebruiker').count() === 1, 'vraag staat in paneel');
   await chat.close();
+  check((await paneel.evaluate(() => chrome.storage.local.get('instellingen'))).instellingen?.aiGezien?.['chat:chatgpt'] === true, 'uitleg als gezien bewaard na de eerste vraag');
+  await paneel.click('#knop-ai-begrepen');
+  check(await paneel.isHidden('#ai-uitleg'), 'Begrepen verbergt de uitleg');
 
   // --- 2. Gemini koppelen ---
   console.log('Gemini (nagebootst)');
@@ -174,6 +180,8 @@ try {
   if (plaatjes) await paneel.screenshot({ path: path.join(plaatjes, '2-instellingen-gemini.png'), fullPage: true });
   await paneel.click('#knop-opslaan');
   check(!(await paneel.isDisabled('#mee-beeld')), 'schermafbeelding beschikbaar met Gemini');
+  const uitleg1 = await paneel.evaluate(() => ({ zichtbaar: !document.getElementById('ai-uitleg').hidden, tekst: document.getElementById('ai-uitleg').textContent }));
+  check(uitleg1.zichtbaar && uitleg1.tekst.includes('Gemini') && uitleg1.tekst.includes('gemini-2.5-flash'), 'eerste koppeling met Gemini: uitleg opnieuw, met dienst en model', uitleg1.tekst);
   const opgeslagen = await paneel.evaluate(() => chrome.storage.local.get('instellingen'));
   check(opgeslagen.instellingen?.sleutels?.gemini === 'NEP-gemini-sleutel', 'sleutel in chrome.storage.local');
 
@@ -192,6 +200,11 @@ try {
   const antwoordHtml = await paneel.innerHTML('.bericht.ai:last-child .bericht-inhoud');
   check(antwoordHtml.includes('<li>75 meter lang</li>') && antwoordHtml.includes('<code>LUCHTSCHIP-42</code>'), 'Markdown netjes getoond');
   check((await paneel.evaluate(() => [...document.querySelectorAll('.bericht.gebruiker .bericht-mee summary')].at(-1).textContent)).includes('schermafbeelding'), 'paneel toont wat er is meegestuurd');
+  const label = await paneel.evaluate(() => {
+    const li = document.querySelector('.bericht.ai:last-child');
+    return { data: li.dataset.aiGegenereerd, model: li.dataset.aiModel, badge: li.querySelector('.bericht-wie .aiv-badge')?.textContent, wie: li.querySelector('.bericht-wie').textContent };
+  });
+  check(label.data === 'ja' && label.model === 'gemini-2.5-flash' && label.badge === 'AI' && label.wie.includes('Gemini'), 'antwoord heeft label AI + dienst en data-ai-gegenereerd="ja"', JSON.stringify(label));
   if (plaatjes) await paneel.screenshot({ path: path.join(plaatjes, '3-antwoord-gemini.png') });
 
   // Gevolgvraag zonder pagina; ook test op onveilige HTML in het antwoord.
